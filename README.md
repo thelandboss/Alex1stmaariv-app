@@ -1,2 +1,42 @@
-# Alex1stmaariv-app
-Maariv service with Hebrew, transliteration and English.
+# Siddur on Screen
+
+A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.
+
+Developed by M. Alex Westbrooks.
+
+**Open the app:** https://thelandboss.github.io/Alex1stmaariv-app/
+**Android app (APK):** https://github.com/thelandboss/Alex1stmaariv-app/releases/download/latest-apk/Siddur-on-Screen.apk
+
+## Prayers and services
+
+- Weekday Shacharit, Mincha and Maariv
+- Shabbat: Friday night, Shabbat morning with Musaf, and Shabbat afternoon
+- Rosh Hashanah and Yom Kippur
+- Pesach, Shavuot and Sukkot, plus Hallel
+- Chanukah, Purim and Tisha B'Av
+- Kiddush and Havdalah
+- Daily blessings: Asher Yatzar, food blessings, Birkat Hamazon, the traveler's prayer, bedtime Shema and the prayer for the State of Israel
+
+Each line shows Hebrew, transliteration in Modern Israeli, Ashkenazi or Sephardic pronunciation, and English in modern or traditional wording. Words where you bow, bend the knee or straighten up are highlighted with an icon beneath them.
+
+## Learning and translation
+
+- **Dictionary** of more than 400 prayer and everyday words, each with the Hebrew, transliteration, a "sounds like" spelling, the meaning and a Listen button.
+- **Tap any word** in a service to see what it means.
+- **Letter by letter:** every Hebrew word can be broken into its letters, joined by hyphens, with each letter's name, sound and vowel.
+- **Letters and vowels guide** for beginners.
+- **Speak and translate:** speak or type, then translate between Hebrew, English and more than 20 other languages. When Hebrew is on either side, you also see it in Modern Israeli, Sephardic and Ashkenazi sounds, slowly sounded out, and letter by letter.
+- **Translate the English** of any service into another language.
+- **Listen** buttons read Hebrew aloud with the phone's Hebrew voice.
+
+## Daily tools
+
+- Hebrew date, with sunrise, sunset, nightfall and candle-lighting times for your location
+- Suggests the right service for the time of day and the holiday
+- Text size, themes including Night neon, Mount Carmel background, page or whole-service view, portrait and landscape
+- Print, email or download a copy of a service
+- Works offline, except for translation and voice input
+
+## A note on accuracy
+
+Check the Hebrew against a printed siddur, and ask your rabbi about the customs of your community. Translations come from an online service and are a guide, not a replacement for study.

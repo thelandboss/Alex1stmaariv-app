@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.">
 <meta name="theme-color" content="#0b2a5b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -160,6 +161,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 .ent{flex-wrap:wrap}.ent-l{flex:1 1 100%;border-top:1px dashed var(--line);margin-top:6px}
 #sLet{margin-top:8px}#wcard .lt-l{font-size:34px}#wcard{max-height:62vh;overflow-y:auto}
 [data-theme="neon"] .lt-l{text-shadow:0 0 8px rgba(0,240,255,.8)}
+.about{font-size:14px;line-height:1.5;color:var(--muted)}.about b{color:var(--fg);font-size:16px}.hf td:first-child{color:var(--muted);font-size:14px;text-align:left}.hf td+td{font-size:17px}.hf-he{font-size:24px!important;font-family:"Noto Serif Hebrew","Times New Roman",serif}
 </style>
 </head>
 <body>
@@ -194,6 +196,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
 <div class="row"><label>Translate English into</label><select id="lang" aria-label="Translate into"></select><div class="dnote">Needs internet. Tap a Hebrew or English word to see what it means.</div></div>
 <div class="row"><label>Listen buttons</label><button data-aud="true">Show</button><button data-aud="false">Hide</button></div>
+<div class="row"><label>About</label><div class="about"><b>Siddur on Screen</b><br>A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.<br><br>Prayers for weekdays, Shabbat, the festivals and the High Holy Days, in Hebrew with Modern Israeli, Ashkenazi and Sephardic transliteration and English. A dictionary of more than 400 words with sounds and a letter by letter guide. Speak or type to translate between Hebrew, English and more than 20 other languages. Bowing cues, Hebrew date and prayer times. Works offline except for translation.<br><br>Developed by M. Alex Westbrooks.<br>Please check the Hebrew against a printed siddur and ask your rabbi about local custom.</div></div>
 <div class="row"><label>Share this service</label>
 <button id="print">Print</button><button id="email">Email a copy</button><button id="download" class="w">Download a copy</button></div>
 </div>
@@ -209,9 +212,9 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <div class="srow"><select id="sFrom" aria-label="From"></select><button id="sSwap" aria-label="Swap">⇄</button><select id="sTo" aria-label="To"></select></div>
 <textarea id="sIn" placeholder="Speak, or type here" aria-label="Text to translate"></textarea>
 <div class="brow"><button id="sMic">🎤 Speak</button><button id="sGo" class="big">Translate</button><button id="sClr">Clear</button></div>
-<div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sLet"></div>
+<div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sEn" class="dnote"></div><div id="sLet"></div>
 <div class="brow"><button id="sSay">🔊 Listen</button><button id="sCopy">Copy</button></div>
-<p class="dnote">Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div>
+<p class="dnote">Translate between any two of <span id="nL"></span> languages. When Hebrew is on either side you also see it in Modern, Sephardic and Ashkenazi sounds, and letter by letter. Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div>
 <div id="ovNow" class="ov"><div class="ovh"><h2>Today</h2><button data-close="ovNow">Close</button></div><div id="nowBody"></div></div>
 <div id="toast" role="status"></div>
 <div id="printarea"></div>
@@ -1151,8 +1154,8 @@ if(a==="let"){var x2=$("wcx");x2.innerHTML=letterStrip(c.dataset.he||c.dataset.w
 if(a==="tx"){var x=$("wcx");x.textContent="Translating…";var to=st.lang!=="off"?st.lang:"en";xl1(c.dataset.w,"he",to).then(function(r){x.textContent=r.t;}).catch(function(){x.textContent="Needs internet.";});}});
 
 /* Translation engine */
-var RTLS={he:1,ar:1,yi:1};
-var LANGS=[["he","Hebrew","he-IL"],["en","English","en-US"],["es","Spanish","es-ES"],["fr","French","fr-FR"],["ru","Russian","ru-RU"],["uk","Ukrainian","uk-UA"],["pt","Portuguese","pt-BR"],["de","German","de-DE"],["it","Italian","it-IT"],["ar","Arabic","ar-SA"],["am","Amharic","am-ET"],["yi","Yiddish","yi"],["hi","Hindi","hi-IN"],["zh-CN","Chinese","zh-CN"],["pl","Polish","pl-PL"],["hu","Hungarian","hu-HU"]];
+var RTLS={he:1,ar:1,yi:1,fa:1};
+var LANGS=[["he","Hebrew","he-IL"],["en","English","en-US"],["es","Spanish","es-ES"],["fr","French","fr-FR"],["ru","Russian","ru-RU"],["uk","Ukrainian","uk-UA"],["pt","Portuguese","pt-BR"],["de","German","de-DE"],["it","Italian","it-IT"],["ar","Arabic","ar-SA"],["am","Amharic","am-ET"],["yi","Yiddish","yi"],["hi","Hindi","hi-IN"],["zh-CN","Chinese","zh-CN"],["pl","Polish","pl-PL"],["hu","Hungarian","hu-HU"],["fa","Persian (Farsi)","fa-IR"],["tr","Turkish","tr-TR"],["nl","Dutch","nl-NL"],["ro","Romanian","ro-RO"],["ka","Georgian","ka-GE"],["ja","Japanese","ja-JP"],["ko","Korean","ko-KR"],["sw","Swahili","sw-KE"],["ht","Haitian Creole","ht-HT"],["tl","Filipino","fil-PH"]];
 function LG(c){for(var i=0;i<LANGS.length;i++){if(LANGS[i][0]===c)return LANGS[i];}return LANGS[1];}
 var TXC={};try{TXC=JSON.parse(localStorage.getItem("tx-cache")||"{}");}catch(x){}
 var txT=null;
@@ -1199,6 +1202,11 @@ ws.forEach(function(w){var cells=letterCells(w);if(!cells.length)return;var r=lo
 h+='<div class="lt-w">'+cells.map(function(c,i){return (i?'<span class="lt-h">-</span>':'')+'<div class="lt-c"><div class="lt-l" lang="he">'+esc(c.c)+'</div><div class="lt-n">'+esc(c.n)+'</div><div class="lt-s">'+esc(c.s)+'</div>'+(c.v?'<div class="lt-v">'+esc(c.v)+'</div>':'')+'</div>';}).join("")+'</div>'
 +'<div class="lt-t">'+(r?esc(r.d[1])+' ('+esc(phon(r.d[1]))+'), '+esc(r.d[2]):'')+'</div>';});
 return h?h+'<p class="dnote">Read from right to left. Everyday Hebrew is often written without vowel marks, so b/v, k/kh and p/f depend on the word.</p>':"";}
+function ashk(t){return t.split(/(\s+)/).map(function(w){return w.replace(/([aeiou])t\b/gi,"$1s").replace(/([aeiou])th\b/gi,"$1s").replace(/o(?![iy])/g,"oi").replace(/O(?![iy])/g,"Oi");}).join("");}
+function heTr(he,rom){if(rom)return rom;var ws=he.split(/\s+/),out=[],ok=0;ws.forEach(function(w){var r=lookupHe(w.replace(/[^א-ת֑-ׇ]/g,""));if(r){ok++;out.push(r.d[1]);}else out.push("["+hkey(w)+"]");});return ok?out.join(" "):"";}
+function heForms(he,rom){var tr=heTr(he,rom),rows=[["Hebrew letters (as written)",hkey(he),1]];
+if(tr){rows.push(["Modern Israeli sounds",tr],["Sephardic sounds",sep(tr)],["Ashkenazi sounds (approximate)",ashk(tr)],["Say it slowly",phon(tr)]);}
+return '<h3>Forms of Hebrew</h3><table class="ztab hf">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td'+(r[2]?' lang="he" dir="rtl" class="hf-he"':'')+'>'+esc(r[1])+'</td></tr>';}).join("")+'</table>';}
 /* Overlays */
 function openOv(id){$(id).classList.add("open");document.body.style.overflow="hidden";}
 function closeOv(id){$(id).classList.remove("open");if(!document.querySelector(".ov.open"))document.body.style.overflow="";}
@@ -1228,12 +1236,13 @@ $("lang").innerHTML='<option value="off">Off</option>'+LANGS.filter(function(l){
 function smsg(m){$("sMsg").textContent=m||"";}
 var listening=false,rec=null;
 function setMic(){var b=$("sMic");b.textContent=listening?"■ Stop":"🎤 Speak";b.classList.toggle("on",listening);}
-function sGo(){var t=$("sIn").value.trim();if(!t)return;var f=$("sFrom").value,to=$("sTo").value;smsg("");$("sOut").textContent="Translating…";$("sRom").textContent="";$("sLet").innerHTML="";
+function sGo(){var t=$("sIn").value.trim();if(!t)return;var f=$("sFrom").value,to=$("sTo").value;smsg("");$("sOut").textContent="Translating…";$("sRom").textContent="";$("sLet").innerHTML="";$("sEn").textContent="";
 xl1(t.slice(0,900),f,to).then(function(r){var o=$("sOut");o.textContent=r.t;o.setAttribute("dir",RTLS[to]?"rtl":"ltr");o.setAttribute("lang",to);
 var he=f==="he"?t:(to==="he"?r.t:"");
 $("sRom").textContent=r.r?(he?"Hebrew sounds like: ":"Sounds like: ")+r.r:"";
-if(he){$("sLet").innerHTML='<h3>Hebrew, letter by letter</h3>'+letterStrip(he);}}).catch(function(){$("sOut").textContent="";smsg("Translation needs an internet connection.");});}
-$("sGo").onclick=sGo;
+if(he){$("sLet").innerHTML=heForms(he,r.r)+'<h3>Hebrew, letter by letter</h3>'+letterStrip(he);}
+if(to!=="en"&&f!=="en"){var en=$("sEn");en.textContent="English: …";xl1(t.slice(0,900),f,"en").then(function(q){en.textContent="English: "+q.t;}).catch(function(){en.textContent="";});}}).catch(function(){$("sOut").textContent="";smsg("Translation needs an internet connection.");});}
+$("sGo").onclick=sGo;$("nL").textContent=LANGS.length;
 $("sClr").onclick=function(){$("sIn").value="";$("sOut").textContent="";$("sRom").textContent="";$("sLet").innerHTML="";smsg("");};
 $("sSay").onclick=function(){var t=$("sOut").textContent;if(t)say(t,LG($("sTo").value)[2]);};
 $("sCopy").onclick=function(){var t=$("sOut").textContent;if(!t)return;try{navigator.clipboard.writeText(t);smsg("Copied.");}catch(x){smsg("Copy is not available here.");}};

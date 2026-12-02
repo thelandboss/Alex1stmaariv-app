@@ -67,11 +67,13 @@ jobs:
         env:
           HAS_KEY: ${{ secrets.KEYSTORE_BASE64 != '' }}
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_B64B: ${{ secrets.KEYSTORE_BASE64_PART2 }}
           KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           O=android-app/android/app/build/outputs
           if [ "$HAS_KEY" != "true" ]; then cp $O/apk/debug/app-debug.apk Siddur-on-Screen.apk; echo "No signing key yet, debug build"; exit 0; fi
+          KS_B64="$KS_B64$KS_B64B"
           echo "Pasted key length: $(printf "%s" "$KS_B64" | wc -c), non-key characters: $(printf "%s" "$KS_B64" | tr -d "A-Za-z0-9+/=" | wc -c), expected length 5880"
           echo "Password length: $(printf "%s" "$KS_PASS" | wc -c), expected 28"
           printf "%s" "$KS_B64" | tr -cd "A-Za-z0-9+/=" | base64 -d > "$RUNNER_TEMP/ks.jks"

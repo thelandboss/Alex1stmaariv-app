@@ -132,13 +132,14 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .wc-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.wc-he{font-size:30px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.wc-tr{font-size:18px;color:var(--accent)}
 .wc-ph{font-size:16px;margin:2px 0}.ent-ph{color:var(--muted);font-style:normal;font-size:14px}.wc-en{font-size:20px;margin:2px 0}.wc-note,.wc-mv{font-size:14px;color:var(--muted);margin:3px 0}.wc-x{font-size:17px;margin:4px 0}
 .wc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.wc-btns button{min-height:38px}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 12px 10px}#tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:4px}#tools b{font-size:22px;font-weight:400;line-height:1}#tools span{font-size:13px}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div><div id="veil"></div><div id="cap">Mount Carmel</div>
 <header>
 <h1 id="h1">Siddur on Screen</h1>
-<button id="bNow" class="ib" aria-label="Today, times and suggestions">🕯</button><button id="bDict" class="ib" aria-label="Dictionary">📖</button><button id="bSpeak" class="ib" aria-label="Speak and translate">🎤</button><button id="full" aria-label="Full screen">⛶</button>
+
 <button id="gear" aria-label="Settings">Settings</button>
 </header>
 <div id="panel">
@@ -173,6 +174,7 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 <div id="cue" class="cue"></div>
 <div id="txt"></div>
 <div class="dots" id="dots"></div>
+<div id="tools"><button id="bNow" aria-label="Today, times and suggestions"><b>🕯</b><span>Today</span></button><button id="bDict" aria-label="Dictionary"><b>📖</b><span>Words</span></button><button id="bSpeak" aria-label="Speak and translate"><b>🎤</b><span>Speak</span></button><button id="full" aria-label="Full screen"><b>⛶</b><span>Full screen</span></button></div>
 <nav><button id="bk">‹ Back</button><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button><button id="nx">Next ›</button></nav>
 <div id="wcard" role="dialog" aria-label="Word meaning"></div>
 <div id="ovDict" class="ov"><div class="ovh"><h2>Words</h2><button data-close="ovDict">Close</button></div><div class="tabs"><button data-dt="words">Dictionary</button><button data-dt="alpha">Letters and vowels</button></div><input id="dq" type="search" placeholder="Search Hebrew, sound or English" autocomplete="off"><div id="dlist"></div></div>

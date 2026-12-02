@@ -11,65 +11,135 @@
 <meta name="apple-mobile-web-app-title" content="Siddur">
 <title>Siddur on Screen</title>
 <style>
-:root{--bg:#0b2a5b;--fg:#ffffff;--muted:#c9d9f5;--accent:#8fbaff;--card:#13367a;--line:#2d5299;--cue:#1d4590;--size:20}
-[data-theme="white"]{--bg:#ffffff;--fg:#14161c;--muted:#4a5060;--accent:#1a4fb0;--card:#f3f5fa;--line:#cfd5e3;--cue:#e4ebfa}
-[data-theme="scarlet"]{--bg:#7a0c16;--fg:#ffffff;--muted:#f6cfd3;--accent:#ffb3b9;--card:#97121f;--line:#b8323f;--cue:#a8202d}
-[data-theme="purple"]{--bg:#2e1a5c;--fg:#ffffff;--muted:#dacdf5;--accent:#d2b8ff;--card:#3f2680;--line:#5f43a6;--cue:#4b2f94}
+:root{--bg:#0b2a5b;--fg:#ffffff;--muted:#d3e1f8;--accent:#9cc3ff;--card:rgba(15,46,104,.78);--solid:#13367a;--line:rgba(140,180,255,.35);--cue:rgba(29,69,144,.82);--size:18;--veil:.62}
+[data-theme="white"]{--bg:#ffffff;--fg:#14161c;--muted:#3e4557;--accent:#1a4fb0;--card:rgba(255,255,255,.82);--solid:#f3f5fa;--line:rgba(60,80,130,.25);--cue:rgba(228,235,250,.9)}
+[data-theme="scarlet"]{--bg:#7a0c16;--fg:#ffffff;--muted:#f8d8dc;--accent:#ffbcc1;--card:rgba(120,12,24,.78);--solid:#97121f;--line:rgba(255,170,180,.35);--cue:rgba(168,32,45,.85)}
+[data-theme="purple"]{--bg:#2e1a5c;--fg:#ffffff;--muted:#e0d5f8;--accent:#d6c0ff;--card:rgba(50,30,105,.78);--solid:#3f2680;--line:rgba(200,170,255,.35);--cue:rgba(75,47,148,.85)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100vh;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 12px)}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px}
-h1{font-size:18px;font-weight:600;margin:0}
-button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+html{background:var(--bg);overflow-x:hidden}
+html,body{margin:0;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{background:transparent;overflow-x:hidden;min-height:100vh;padding:env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 76px)}
+#bg{position:fixed;inset:0;z-index:-2}
+#bg svg{width:100%;height:100%;display:block}
+#veil{position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:var(--veil);pointer-events:none}
+#cap{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;pointer-events:none;z-index:-1}
+header{display:flex;align-items:center;gap:8px;padding:8px 0 6px;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+h1{font-size:17px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:0 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+select{max-width:100%}
+select option{background:var(--solid);color:var(--fg)}
 button:active{opacity:.7}
-button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-#panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+#panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #panel.open{display:block}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
-.row label{width:100%;font-size:13px;color:var(--muted)}
-.row button{flex:1;min-width:30%}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.row label{width:100%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.row button{flex:1;min-width:30%;padding:0 6px;font-size:15px}
+.row button.w{min-width:100%}
 .sz{display:flex;gap:8px;align-items:center;width:100%}
-.sz button{width:54px;flex:none;min-width:0;font-size:20px}
-.sz input{flex:1;height:44px}
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin:4px 2px 8px}
-.cue{background:var(--cue);border-radius:12px;padding:10px 12px;font-size:calc(var(--size)*.7px);margin:0 0 10px}
-#txt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.he{direction:rtl;text-align:right;font-size:calc(var(--size)*1.35px);line-height:1.8;margin:0 0 6px}
-.tr{font-size:calc(var(--size)*px);font-size:calc(var(--size)*1px);line-height:1.55;font-weight:600;margin:0 0 4px;color:var(--accent)}
-.en{font-size:calc(var(--size)*.82px);line-height:1.55;margin:0;color:var(--muted)}
-.blk{margin:0 0 16px}
-nav{display:flex;gap:8px;margin-top:12px}
-nav button{flex:1;min-height:52px;font-size:18px}
-.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.sz button{width:50px;flex:none;min-width:0;font-size:18px;padding:0}
+.sz input{flex:1;height:42px;accent-color:var(--accent)}
+#szv{width:30px;text-align:center;font-weight:700}
+#legend{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.lg{font-size:12px;padding:4px 8px;border-radius:999px;background:var(--k);color:#111}
+.lg b{font-weight:700}
+.meta{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:2px 0 8px}
+.meta span{white-space:nowrap}
+.meta select{flex:1;min-width:0;width:100%;min-height:36px;font-size:14px;padding:0 8px}
+.cue{background:var(--cue);border-radius:12px;padding:8px 12px;font-size:calc(var(--size)*.72px);line-height:1.4;margin:0 0 10px}
+#txt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.he{direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","SBL Hebrew","Taamey Frank CLM","Times New Roman",serif;font-size:calc(var(--size)*1.4px);line-height:1.75;margin:0 0 4px}
+.tr{font-size:calc(var(--size)*1px);line-height:1.5;font-weight:600;margin:0 0 3px;color:var(--accent)}
+.en{font-size:calc(var(--size)*.86px);line-height:1.5;margin:0;color:var(--muted)}
+.blk{margin:0 0 14px}
+.blk:last-child{margin-bottom:0}
+.sec h2{font-size:calc(var(--size)*.9px);margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line);color:var(--accent)}
+.sec:first-child h2{margin-top:0;padding-top:0;border-top:0}
+/* Movement highlights */
+.k-kneel{--k:#ffa65a}.k-bow,.k-left,.k-right,.k-center{--k:#ffd166}.k-up{--k:#6ee7a0}.k-fwd{--k:#9ad0ff}.k-rise{--k:#7fdcff}.k-eyes{--k:#ffb3d1}.k-heart{--k:#ff8f9c}.k-point,.k-flame,.k-door{--k:#ffcf8a}
+.mv{position:relative;border-radius:5px;padding:0 2px;background:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 0 -3px 0 var(--k);cursor:pointer}
+.mv::after{content:attr(data-i);position:absolute;left:50%;top:100%;transform:translate(-50%,2px);font:700 calc(var(--size)*.58px)/1 system-ui,"Noto Color Emoji",sans-serif;min-width:1.5em;height:1.5em;display:flex;align-items:center;justify-content:center;background:var(--k);color:#111;border-radius:999px;direction:ltr;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.hasmv{line-height:2.1}
+.he.hasmv{line-height:2}
+/* Compact spacing shows more words */
+[data-density="compact"] body{padding-left:6px;padding-right:6px}
+[data-density="compact"] #txt{padding:9px 10px}
+[data-density="compact"] .blk{margin:0 0 7px}
+[data-density="compact"] .he{line-height:1.5;margin:0 0 1px}
+[data-density="compact"] .tr,[data-density="compact"] .en{line-height:1.32;margin:0 0 1px}
+[data-density="compact"] .hasmv{line-height:1.95}
+[data-density="compact"] .cue{padding:5px 9px;margin:0 0 6px}
+[data-density="compact"] .dots{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav button{flex:1;min-height:50px;font-size:17px;font-weight:600}
+[data-layout="scroll"] #bk,[data-layout="scroll"] #nx{display:none}
+#top{display:none}
+[data-layout="scroll"] #top{display:block}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots i.cur{background:var(--accent)}
+[data-layout="scroll"] .dots{display:none}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);background:var(--solid);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;z-index:9;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:none}
+#printarea{display:none}
+@media print{
+html,body{background:#fff!important;color:#111!important;padding:0}
+body>*{display:none!important}
+#printarea{display:block!important;font-family:Georgia,serif;color:#111}
+#printarea h1{font-size:20px;margin:0 0 4px}
+#printarea h2{font-size:15px;margin:18px 0 4px;border-bottom:1px solid #999;color:#111}
+#printarea .cue{background:none;font-style:italic;font-size:11px;color:#444;padding:0;margin:0 0 6px}
+#printarea .he{font-size:18px;line-height:1.7}
+#printarea .tr{font-size:13px;color:#111}
+#printarea .en{font-size:12px;color:#222}
+#printarea .blk{page-break-inside:avoid;margin:0 0 8px}
+#printarea .hasmv{line-height:inherit}
+#printarea .mv{background:#ffe9a8;box-shadow:none;border-bottom:2px solid #b07800}
+#printarea .mv::after{position:static;display:inline;transform:none;content:" [" attr(data-l) "]";background:none;box-shadow:none;padding:0;min-width:0;height:auto;font-size:9px;color:#7a4c00}
+#printarea .foot{margin-top:20px;font-size:10px;color:#555}
+}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div><div id="veil"></div><div id="cap">Mount Carmel</div>
 <header>
-<h1 id="h1">Maariv service</h1>
+<h1 id="h1">Siddur on Screen</h1>
+<button id="full" aria-label="Full screen">⛶</button>
 <button id="gear" aria-label="Settings">Settings</button>
 </header>
 <div id="panel">
 <div class="row"><label>Service</label>
-<button data-sv="shacharit" style="min-width:100%">Shacharit, weekday morning</button><button data-sv="mincha">Mincha, afternoon</button><button data-sv="maariv">Maariv, evening</button><button data-sv="shabbat" style="min-width:100%">Friday night, Shabbat</button><button data-sv="shabbatam" style="min-width:100%">Shabbat morning and Musaf</button><button data-sv="shabbatmincha" style="min-width:100%">Shabbat afternoon Mincha</button><button data-sv="rosh" style="min-width:100%">Rosh Hashanah, Amidah and shofar</button><button data-sv="yk" style="min-width:100%">Yom Kippur</button><button data-sv="festival" style="min-width:100%">Pesach, Shavuot, Sukkot: Amidah</button><button data-sv="hallel">Hallel</button><button data-sv="chanukah">Chanukah</button><button data-sv="purim">Purim</button><button data-sv="tisha">Tisha B'Av</button><button data-sv="kiddush" style="min-width:100%">Kiddush, candles and Havdalah</button></div>
-<div class="row"><label>Colors</label>
-<button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button></div>
+<button data-sv="shacharit" class="w">Shacharit, weekday morning</button><button data-sv="mincha">Mincha, afternoon</button><button data-sv="maariv">Maariv, evening</button><button data-sv="shabbat" class="w">Friday night, Shabbat</button><button data-sv="shabbatam" class="w">Shabbat morning and Musaf</button><button data-sv="shabbatmincha" class="w">Shabbat afternoon Mincha</button><button data-sv="kiddush" class="w">Kiddush, candles and Havdalah</button><button data-sv="rosh" class="w">Rosh Hashanah, Amidah and shofar</button><button data-sv="yk" class="w">Yom Kippur</button><button data-sv="festival" class="w">Pesach, Shavuot, Sukkot: Amidah</button><button data-sv="hallel">Hallel</button><button data-sv="chanukah">Chanukah</button><button data-sv="purim">Purim</button><button data-sv="tisha">Tisha B'Av</button></div>
 <div class="row"><label>Text size</label>
-<div class="sz"><button id="sm" aria-label="Smaller">A-</button><input id="range" type="range" min="12" max="48" step="1"><button id="lg" aria-label="Larger">A+</button></div>
-<button id="fit" style="min-width:100%">Fit text to screen</button></div>
+<div class="sz"><button id="sm" aria-label="Smaller">A−</button><input id="range" type="range" min="12" max="48" step="1" aria-label="Text size"><span id="szv"></span><button id="lg" aria-label="Larger">A+</button></div>
+<button id="normal">Normal size</button><button id="fit">Fit page to screen</button></div>
+<div class="row"><label>Layout</label>
+<button data-lay="page">Page by page</button><button data-lay="scroll">Whole service</button></div>
+<div class="row"><label>Spacing</label>
+<button data-den="normal">Normal</button><button data-den="compact">Compact, more words</button></div>
+<div class="row"><label>Movement cues</label>
+<button data-mv="true">Highlight</button><button data-mv="false">Hide</button>
+<div id="legend"></div></div>
 <div class="row"><label>Show</label>
 <button data-show="he">Hebrew</button><button data-show="tr">Transliteration</button><button data-show="en">English</button></div>
 <div class="row"><label>Pronunciation</label>
 <button data-p="1">Modern Israeli</button><button data-p="2">Ashkenazi</button><button data-p="3">Sephardic</button></div>
 <div class="row"><label>English</label>
 <button data-e="1">Modern</button><button data-e="2">Traditional</button></div>
+<div class="row"><label>Colors</label>
+<button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button></div>
+<div class="row"><label>Mount Carmel background</label>
+<button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
+<div class="row"><label>Share this service</label>
+<button id="print">Print</button><button id="email">Email a copy</button><button id="download" class="w">Download a copy</button></div>
 </div>
-<div class="meta"><span id="cnt"></span><span id="ttl"></span></div>
+<div class="meta"><span id="cnt"></span><select id="toc" aria-label="Jump to a part"></select></div>
 <div id="cue" class="cue"></div>
 <div id="txt"></div>
-<nav><button id="bk">Back</button><button id="nx">Next</button></nav>
 <div class="dots" id="dots"></div>
+<nav><button id="bk">‹ Back</button><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button><button id="nx">Next ›</button></nav>
+<div id="toast" role="status"></div>
+<div id="printarea"></div>
 <script>
 var MAARIV=[
 {t:"Barchu",c:"Bow at the word Barchu. Straighten at Hashem. The congregation does the same when answering.",l:[
@@ -334,7 +404,7 @@ RH[7],RH[8],
 {t:"Ashamnu",c:"Bow and strike the heart lightly at each word, or at each line, as your community does.",l:[
 ["אָשַׁמְנוּ, בָּגַדְנוּ, גָּזַלְנוּ, דִּבַּרְנוּ דֹפִי, הֶעֱוִינוּ, וְהִרְשַׁעְנוּ, זַדְנוּ, חָמַסְנוּ, טָפַלְנוּ שֶׁקֶר, יָעַצְנוּ רָע, כִּזַּבְנוּ, לַצְנוּ, מָרַדְנוּ, נִאַצְנוּ, סָרַרְנוּ, עָוִינוּ, פָּשַׁעְנוּ, צָרַרְנוּ, קִשִּׁינוּ עֹרֶף, רָשַׁעְנוּ, שִׁחַתְנוּ, תִּעַבְנוּ, תָּעִינוּ, תִּעְתָּעְנוּ.","Ashamnu, bagadnu, gazalnu, dibarnu dofi, he'evinu, v'hirshanu, zadnu, chamasnu, tafalnu sheker, ya'atznu ra, kizavnu, latznu, maradnu, ni'atznu, sararnu, avinu, pashanu, tzararnu, kishinu oref, rashanu, shichatnu, ti'avnu, ta'inu, ti'ta'nu.","Oshamnu, bogadnu, gozalnu, dibarnu dofi, he'evinu, v'hirshanu, zadnu, chomasnu, tofalnu sheker, yo'atznu ra, kizavnu, latznu, moradnu, ni'atznu, sorarnu, ovinu, poshanu, tzorarnu, kishinu oref, roshanu, shichasnu, ti'avnu, to'inu, tis'anu.","We are guilty, we have betrayed, we have robbed, we have spoken slander, we have acted perversely, we have done wrong, we have acted with arrogance, we have done violence, we have accused falsely, we have given bad counsel, we have deceived, we have scoffed, we have rebelled, we have provoked, we have turned away, we have been iniquitous, we have transgressed, we have oppressed, we have been stiff-necked, we have acted wickedly, we have corrupted, we have acted abominably, we have gone astray, we have led others astray.","We have trespassed, we have dealt treacherously, we have robbed, we have spoken slander, we have acted perversely, we have done wrong, we have acted presumptuously, we have done violence, we have framed falsehood, we have counselled evil, we have spoken falsely, we have scoffed, we have revolted, we have blasphemed, we have rebelled, we have committed iniquity, we have transgressed, we have oppressed, we have been stiff-necked, we have acted wickedly, we have corrupted, we have committed abomination, we have gone astray, and have led others astray."]]},
 {t:"Al Chet, opening",c:"Continue the full Al Chet list in your siddur. Strike the heart lightly at each Al Chet.",l:[
-["עַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּאֹנֶס וּבְרָצוֹן. וְעַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּאָמְצוּ הַלֵּב. עַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בִּבְלִי דָעַת. וְעַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּבִטּוּי שְׂפָתַיִם.","Al chet shechatanu l'fanecha b'ones uv'ratzon. V'al chet shechatanu l'fanecha b'ometz halev. Al chet shechatanu l'fanecha bivli da'at. V'al chet shechatanu l'fanecha b'vitui s'fatayim.","Al cheit shechotonu l'fonecho b'oines uv'rotzoin. V'al cheit shechotonu l'fonecho b'omtzu haleiv. Al cheit shechotonu l'fonecho bivli do'as. V'al cheit shechotonu l'fonecho b'vitui s'fosayim.","For the sin we sinned before You under compulsion and willingly. And for the sin we sinned before You by hardening the heart. For the sin we sinned before You without knowledge. And for the sin we sinned before You with the utterance of the lips.","For the sin which we have sinned before thee under compulsion or of our own free will. And for the sin which we have sinned before thee by hardening of the heart. For the sin which we have sinned before thee unknowingly. And for the sin which we have sinned before thee with utterance of the lips."],
+["עַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּאֹנֶס וּבְרָצוֹן. וְעַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּאָמְצוּ הַלֵּב. עַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בִּבְלִי דָעַת. וְעַל חֵטְא שֶׁחָטָאנוּ לְפָנֶיךָ בְּבִטּוּי שְׂפָתַיִם.","Al chet shechatanu l'fanecha b'ones uv'ratzon. V'al chet shechatanu l'fanecha b'ometz halev. Al chet shechatanu l'fanecha bivli da'at. V'al chet shechatanu l'fanecha b'vitui s'fatayim.","Al cheit shechotonu l'fonecho b'oines uv'rotzoin. V'al cheit shechotonu l'fonecho b'omtzu haleiv. Al cheit shechotonu l'fonecho bivli do'as. V'al cheit shechotonu l'fonecho b'vitui s'fosayim.","For the sin we sinned before You under compulsion and willingly. And for the sin we sinned before You by hardening the heart. For the sin we sinned before You without knowledge. And for the sin we sinned before You with the utterance of the lips.","For the sin which we have sinned before thee under compulsion or of our own free choice. And for the sin which we have sinned before thee by hardening of the heart. For the sin which we have sinned before thee unknowingly. And for the sin which we have sinned before thee with utterance of the lips."],
 ["וְעַל כֻּלָּם אֱלוֹהַּ סְלִיחוֹת, סְלַח לָנוּ, מְחַל לָנוּ, כַּפֶּר לָנוּ.","V'al kulam Eloha s'lichot, s'lach lanu, m'chal lanu, kaper lanu.","V'al kulom Eloha s'lichos, s'lach lonu, m'chal lonu, kaper lonu.","And for all of them, Power of forgiveness, forgive us, pardon us, grant us atonement.","And for all of them, O Eloha of forgiveness, forgive us, pardon us, grant us atonement."]]},
 RH[13],
 {t:"Ne'ilah, Chotmeinu",c:"At Ne'ilah, the closing service, say these in place of the Zochreinu and Uvsefer chayim lines.",l:[
@@ -360,8 +430,8 @@ var HALLEL=[
 ["הַלְלוּ אֶת ה׳ כָּל גּוֹיִם, שַׁבְּחוּהוּ כָּל הָאֻמִּים. כִּי גָבַר עָלֵינוּ חַסְדּוֹ, וֶאֱמֶת ה׳ לְעוֹלָם, הַלְלוּ יָהּ.","Hal'lu et Hashem kol goyim, shab'chuhu kol ha'umim. Ki gavar aleinu chasdo, ve'emet Hashem l'olam, Hal'lu Yah.","Hal'lu es Hashem kol goyim, shab'chuhu kol ho'umim. Ki govar oleinu chasdo, ve'emes Hashem l'olom, Hal'lu Yoh.","Praise Hashem, all nations; extol Him, all peoples. For His kindness overpowers us, and the truth of Hashem is forever. Praise Yah.","O praise Hashem, all ye nations; laud him, all ye peoples. For his mercy is great toward us, and the truth of Hashem endureth for ever. Praise ye Yah."]]},
 {t:"Psalm 118, Hodu and Pitchu",c:"Stand. The congregation answers each of the first four verses with Hodu laHashem.",l:[
 ["הוֹדוּ לַה׳ כִּי טוֹב, כִּי לְעוֹלָם חַסְדּוֹ. יֹאמַר נָא יִשְׂרָאֵל, כִּי לְעוֹלָם חַסְדּוֹ. יֹאמְרוּ נָא בֵית אַהֲרֹן, כִּי לְעוֹלָם חַסְדּוֹ. יֹאמְרוּ נָא יִרְאֵי ה׳, כִּי לְעוֹלָם חַסְדּוֹ.","Hodu laHashem ki tov, ki l'olam chasdo. Yomar na Yisrael, ki l'olam chasdo. Yomru na veit Aharon, ki l'olam chasdo. Yomru na yirei Hashem, ki l'olam chasdo.","Hoidu laHashem ki toiv, ki l'olom chasdo. Yoimar no Yisroel, ki l'olom chasdo. Yoimru no beis Aharon, ki l'olom chasdo. Yoimru no yirei Hashem, ki l'olom chasdo.","Give thanks to Hashem, for He is good, for His kindness is forever. Let Israel say it: His kindness is forever. Let the house of Aaron say it: His kindness is forever. Let those who revere Hashem say it: His kindness is forever.","O give thanks unto Hashem, for he is good, for his mercy endureth for ever. Let Israel now say, that his mercy endureth for ever. Let the house of Aaron now say, that his mercy endureth for ever. Let them now that fear Hashem say, that his mercy endureth for ever."],
-["פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק, אָבֹא בָם אוֹדֶה יָהּ. זֶה הַשַּׁעַר לַה׳, צַדִּיקִים יָבֹאוּ בוֹ. אוֹדְךָ כִּי עֲנִיתָנִי, וַתְּהִי לִי לִישׁוּעָה. אֶבֶן מָאֲסוּ הַבּוֹנִים, הָיְתָה לְרֹאשׁ פִּנָּה. מֵאֵת ה׳ הָיְתָה זֹּאת, הִיא נִפְלָאת בְּעֵינֵינוּ. זֶה הַיּוֹם עָשָׂה ה׳, נָגִילָה וְנִשְׂמְחָה בוֹ.","Pitchu li sha'arei tzedek, avo vam odeh Yah. Zeh hasha'ar laHashem, tzadikim yavo'u vo. Od'cha ki anitani, vat'hi li lishu'a. Even ma'asu haboneem, hay'ta l'rosh pina. Me'et Hashem hay'ta zot, hi nifla'at b'eineinu. Zeh hayom asa Hashem, nagila v'nism'cha vo.","Pischu li sha'arei tzedek, ovo vom odeh Yoh. Zeh hasha'ar laHashem, tzadikim yovo'u vo. Od'cho ki anisoni, vat'hi li lishuoh. Even mo'asu haboinim, hoy'soh l'roish pinoh. Mei'es Hashem hoy'soh zois, hi nifloas b'eineinu. Zeh hayoim osoh Hashem, nogilah v'nism'chah vo.","Open for me the gates of righteousness; I enter them and thank Yah. This is the gate of Hashem; the righteous enter through it. I thank You, for You answered me and became my salvation. The stone the builders rejected has become the cornerstone. This is from Hashem; it is wondrous in our eyes. This is the day Hashem has made; let us rejoice and be glad in it.","Open to me the gates of righteousness; I will enter into them, I will give thanks unto Yah. This is the gate of Hashem; the righteous shall enter into it. I will give thanks unto thee, for thou hast answered me, and art become my salvation. The stone which the builders rejected is become the chief corner-stone. This is Hashem's doing; it is marvellous in our eyes. This is the day which Hashem hath made; we will rejoice and be glad in it."],
-["אָנָּא ה׳ הוֹשִׁיעָה נָּא. אָנָּא ה׳ הַצְלִיחָה נָּא. בָּרוּךְ הַבָּא בְּשֵׁם ה׳, בֵּרַכְנוּכֶם מִבֵּית ה׳. אֵל ה׳ וַיָּאֶר לָנוּ, אִסְרוּ חַג בַּעֲבֹתִים עַד קַרְנוֹת הַמִּזְבֵּחַ. אֵלִי אַתָּה וְאוֹדֶךָּ, אֱלֹהַי אֲרוֹמְמֶךָּ. הוֹדוּ לַה׳ כִּי טוֹב, כִּי לְעוֹלָם חַסְדּוֹ.","Ana Hashem hoshi'a na. Ana Hashem hatzlicha na. Baruch haba b'shem Hashem, beirachnuchem mibeit Hashem. El Hashem vaya'er lanu, isru chag ba'avotim ad karnot hamizbeach. Eli atah v'odeka, Elohai aromemeka. Hodu laHashem ki tov, ki l'olam chasdo.","Onoh Hashem hoshi'oh no. Onoh Hashem hatzlichoh no. Boruch haboh b'sheim Hashem, beirachnuchem mibeis Hashem. Eil Hashem vayo'er lonu, isru chag ba'avosim ad karnos hamizbeiach. Eili atoh v'odecho, Elohai aromemecho. Hoidu laHashem ki toiv, ki l'olom chasdo.","Please, Hashem, save us. Please, Hashem, grant us success. Blessed is the one who comes in the name of Hashem; we bless you from the house of Hashem. Hashem is Almighty and has given us light; bind the festival offering with cords to the corners of the altar. You are my Almighty and I thank You; You are my Higher Power and I exalt You. Give thanks to Hashem, for He is good, for His kindness is forever.","We beseech thee, O Hashem, save now. We beseech thee, O Hashem, make us now to prosper. Blessed be he that cometh in the name of Hashem; we bless you out of the house of Hashem. Hashem is El, and hath given us light; bind the festival-offering with cords, even unto the horns of the altar. Thou art my El, and I will give thanks unto thee; thou art my Elohim, I will exalt thee. O give thanks unto Hashem, for he is good, for his mercy endureth for ever."]]},
+["פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק, אָבֹא בָם אוֹדֶה יָהּ. זֶה הַשַּׁעַר לַה׳, צַדִּיקִים יָבֹאוּ בוֹ. אוֹדְךָ כִּי עֲנִיתָנִי, וַתְּהִי לִי לִישׁוּעָה. אֶבֶן מָאֲסוּ הַבּוֹנִים, הָיְתָה לְרֹאשׁ פִּנָּה. מֵאֵת ה׳ הָיְתָה זֹּאת, הִיא נִפְלָאת בְּעֵינֵינוּ. זֶה הַיּוֹם עָשָׂה ה׳, נָגִילָה וְנִשְׂמְחָה בוֹ.","Pitchu li sha'arei tzedek, avo vam odeh Yah. Zeh hasha'ar laHashem, tzadikim yavo'u vo. Od'cha ki anitani, vat'hi li lishu'a. Even ma'asu haboneem, hay'ta l'rosh pina. Me'et Hashem hay'ta zot, hi nifla'at b'eineinu. Zeh hayom asa Hashem, nagila v'nism'cha vo.","Pischu li sha'arei tzedek, ovo vom odeh Yoh. Zeh hasha'ar laHashem, tzadikim yovo'u vo. Od'cho ki anisoni, vat'hi li lishuoh. Even mo'asu haboinim, hoy'soh l'roish pinoh. Mei'es Hashem hoy'soh zois, hi nifloas b'eineinu. Zeh hayoim osoh Hashem, nogilah v'nism'chah vo.","Open for me the gates of righteousness; I enter them and thank Yah. This is the gate of Hashem; the righteous enter through it. I thank You, for You answered me and became my salvation. The stone the builders rejected has become the cornerstone. This is from Hashem; it is wondrous in our eyes. This is the day Hashem has made; let us rejoice and be glad in it.","Open to me the gates of righteousness; I shall enter into them, I shall give thanks unto Yah. This is the gate of Hashem; the righteous shall enter into it. I shall give thanks unto thee, for thou hast answered me, and art become my salvation. The stone which the builders rejected is become the chief corner-stone. This is Hashem's doing; it is marvellous in our eyes. This is the day which Hashem hath made; we shall rejoice and be glad in it."],
+["אָנָּא ה׳ הוֹשִׁיעָה נָּא. אָנָּא ה׳ הַצְלִיחָה נָּא. בָּרוּךְ הַבָּא בְּשֵׁם ה׳, בֵּרַכְנוּכֶם מִבֵּית ה׳. אֵל ה׳ וַיָּאֶר לָנוּ, אִסְרוּ חַג בַּעֲבֹתִים עַד קַרְנוֹת הַמִּזְבֵּחַ. אֵלִי אַתָּה וְאוֹדֶךָּ, אֱלֹהַי אֲרוֹמְמֶךָּ. הוֹדוּ לַה׳ כִּי טוֹב, כִּי לְעוֹלָם חַסְדּוֹ.","Ana Hashem hoshi'a na. Ana Hashem hatzlicha na. Baruch haba b'shem Hashem, beirachnuchem mibeit Hashem. El Hashem vaya'er lanu, isru chag ba'avotim ad karnot hamizbeach. Eli atah v'odeka, Elohai aromemeka. Hodu laHashem ki tov, ki l'olam chasdo.","Onoh Hashem hoshi'oh no. Onoh Hashem hatzlichoh no. Boruch haboh b'sheim Hashem, beirachnuchem mibeis Hashem. Eil Hashem vayo'er lonu, isru chag ba'avosim ad karnos hamizbeiach. Eili atoh v'odecho, Elohai aromemecho. Hoidu laHashem ki toiv, ki l'olom chasdo.","Please, Hashem, save us. Please, Hashem, grant us success. Blessed is the one who comes in the name of Hashem; we bless you from the house of Hashem. Hashem is Almighty and has given us light; bind the festival offering with cords to the corners of the altar. You are my Almighty and I thank You; You are my Higher Power and I exalt You. Give thanks to Hashem, for He is good, for His kindness is forever.","We beseech thee, O Hashem, save now. We beseech thee, O Hashem, make us now to prosper. Blessed be he that cometh in the name of Hashem; we bless you out of the house of Hashem. Hashem is El, and hath given us light; bind the festival-offering with cords, even unto the horns of the altar. Thou art my El, and I shall give thanks unto thee; thou art my Elohim, I shall exalt thee. O give thanks unto Hashem, for he is good, for his mercy endureth for ever."]]},
 NOTE("Rest of Hallel and Half Kaddish","Read Psalms 115, 116, 135 and 136 as your congregation does, then Kaddish, from your siddur.","הַמְשֵׁךְ בְּסִדּוּרְךָ: תְּהִלִּים קט״ו, קט״ז וְקַדִּישׁ.","Psalms 115 and 116 and Half Kaddish are read from your siddur. On Rosh Chodesh and the last six days of Pesach, parts of the Hallel are skipped.")];
 var CH=[
 NOTE("Chanukah candles, how to use this page","Light after nightfall, or before Shabbat begins on Friday. One candle the first night, one more each night. Add the new candle at the right and light from left to right.","הַדְלָקַת נֵרוֹת חֲנֻכָּה","Light after nightfall, or before Shabbat begins on Friday. One candle the first night, one more each night. Add the new candle at the right and light from left to right. The pages after the candles hold Al Hanisim for the Amidah and Grace after Meals."),
@@ -374,7 +444,7 @@ RH[10].l[1]]},
 ["וְכָל שְׁמוֹנַת יְמֵי חֲנֻכָּה הַנֵּרוֹת הַלָּלוּ קֹדֶשׁ הֵם, וְאֵין לָנוּ רְשׁוּת לְהִשְׁתַּמֵּשׁ בָּהֶם אֶלָּא לִרְאוֹתָם בִּלְבָד, כְּדֵי לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל עַל יְשׁוּעוֹתֶיךָ וְעַל נִסֶּיךָ וְעַל נִפְלְאוֹתֶיךָ.","V'chol sh'monat y'mei Chanuka haneirot halalu kodesh hem, v'ein lanu r'shut l'hishtamesh bahem ela lir'otam bilvad, k'dei l'hodot ul'halel l'shimcha hagadol al y'shu'otecha v'al nisecha v'al nifl'otecha.","V'chol sh'monas y'mei Chanuka haneiros hallolu koidesh heim, v'ein lonu r'shus l'hishtamesh bohem ellah lir'osom bilvad, k'dei l'hoidos ul'haleil l'shimcho hagodol al y'shuosecho v'al nisecho v'al nifl'osecho.","During all eight days of Chanukah these candles are holy. We may not use them, only look at them, in order to thank and praise Your great name for Your salvations, Your miracles and Your wonders.","And throughout the eight days of Chanukah these lights are sacred, and we are not permitted to make any use of them except to look at them, in order to give thanks and praise unto thy great name for thy miracles, thy deliverances and thy wonders."]]},
 {t:"Al Hanisim",c:"Said in the Modim blessing of the Amidah and in Grace after Meals, all eight days.",l:[
 ["עַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת, שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה.","Al hanisim v'al hapurkan v'al hag'vurot v'al hat'shu'ot v'al hamilchamot, she'asita la'avoteinu bayamim hahem bazman hazeh.","Al hanisim v'al hapurkon v'al hag'vuros v'al hat'shuos v'al hamilchomos, she'osiso la'avoseinu bayomim hohem bazman hazeh.","For the miracles, the redemption, the mighty deeds, the salvations and the wars that You performed for our ancestors in those days, at this season.","For the miracles, and for the redemption, and for the mighty deeds, and for the saving acts, and for the wonders and for the battles, which thou didst perform for our fathers in those days, at this season."],
-["בִּימֵי מַתִּתְיָהוּ בֶּן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנַאי וּבָנָיו, כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶךָ. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם, רַבְתָּ אֶת רִיבָם, דַּנְתָּ אֶת דִּינָם, נָקַמְתָּ אֶת נִקְמָתָם.","Bimei Matityahu ben Yochanan Kohen Gadol Chashmonai uvanav, k'she'amda malchut Yavan harsha'a al amcha Yisrael l'hashkicham Toratecha ul'ha'aviram meichukei r'tzonecha. V'atah b'rachamecha harabim amadta lahem b'eit tzaratam, ravta et rivam, danta et dinam, nakamta et nikmatam.","Bimei Matisyohu ben Yochonon Kohen Godol Chashmonai uvonov, k'she'omdoh malchus Yovon horsho'oh al amcho Yisroel l'hashkichom Torosecho ul'ha'avirom meichukei r'tzonecho. V'atoh b'rachamecho horabim omadto lohem b'eis tzorosom, ravto es rivom, danto es dinom, nokamto es nikmosom.","In the days of Mattityahu, son of Yochanan the High Priest, the Hasmonean, and his sons, when the wicked Greek kingdom rose against Your people Israel to make them forget Your Torah and turn them away from the laws of Your desire, You in Your great mercy stood by them in their time of distress. You fought their fight, judged their case, and avenged their wrong.","In the days of Mattathias, the son of Johanan the High Priest, the Hasmonean, and his sons, when the wicked Hellenic kingdom rose up against thy people Israel to make them forget thy Torah and to turn them away from the statutes of thy will, then thou in thy great mercy didst stand by them in the time of their trouble; thou didst plead their cause, thou didst judge their suit, and thou didst avenge their wrong."],
+["בִּימֵי מַתִּתְיָהוּ בֶּן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנַאי וּבָנָיו, כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶךָ. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם, רַבְתָּ אֶת רִיבָם, דַּנְתָּ אֶת דִּינָם, נָקַמְתָּ אֶת נִקְמָתָם.","Bimei Matityahu ben Yochanan Kohen Gadol Chashmonai uvanav, k'she'amda malchut Yavan harsha'a al amcha Yisrael l'hashkicham Toratecha ul'ha'aviram meichukei r'tzonecha. V'atah b'rachamecha harabim amadta lahem b'eit tzaratam, ravta et rivam, danta et dinam, nakamta et nikmatam.","Bimei Matisyohu ben Yochonon Kohen Godol Chashmonai uvonov, k'she'omdoh malchus Yovon horsho'oh al amcho Yisroel l'hashkichom Torosecho ul'ha'avirom meichukei r'tzonecho. V'atoh b'rachamecho horabim omadto lohem b'eis tzorosom, ravto es rivom, danto es dinom, nokamto es nikmosom.","In the days of Mattityahu, son of Yochanan the High Priest, the Hasmonean, and his sons, when the wicked Greek kingdom rose against Your people Israel to make them forget Your Torah and turn them away from the laws of Your desire, You in Your great mercy stood by them in their time of distress. You fought their fight, judged their case, and avenged their wrong.","In the days of Mattathias, the son of Johanan the High Priest, the Hasmonean, and his sons, when the wicked Hellenic kingdom rose up against thy people Israel to make them forget thy Torah and to turn them away from the statutes of thy pleasure, then thou in thy great mercy didst stand by them in the time of their trouble; thou didst plead their cause, thou didst judge their suit, and thou didst avenge their wrong."],
 ["מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים, וְרַבִּים בְּיַד מְעַטִּים, וּטְמֵאִים בְּיַד טְהוֹרִים, וּרְשָׁעִים בְּיַד צַדִּיקִים, וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ. וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶךָ, וּלְעַמְּךָ יִשְׂרָאֵל עָשִׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה.","Masarta giborim b'yad chalashim, v'rabim b'yad m'atim, ut'meim b'yad t'horim, ur'sha'im b'yad tzadikim, v'zeidim b'yad os'kei Toratecha. Ul'cha asita shem gadol v'kadosh b'olamecha, ul'amcha Yisrael asita t'shu'a g'dola ufurkan k'hayom hazeh.","Mosarto giboirim b'yad chalonshim, v'rabim b'yad m'atim, ut'meim b'yad t'horim, ur'sho'im b'yad tzadikim, v'zeidim b'yad os'kei Torosecho. Ul'cho osiso sheim godol v'kodosh b'olomecho, ul'amcho Yisroel osiso t'shuoh g'doloh ufurkon k'hayoim hazeh.","You delivered the strong into the hands of the weak, the many into the hands of the few, the impure into the hands of the pure, the wicked into the hands of the righteous, and the arrogant into the hands of those devoted to Your Torah. You made Yourself a great and holy name in Your world, and for Your people Israel You brought about a great salvation and redemption to this very day.","Thou didst deliver the strong into the hands of the weak, the many into the hands of the few, the impure into the hands of the pure, the wicked into the hands of the righteous, and the presumptuous into the hands of the diligent students of thy Torah. Thou didst make thyself a great and holy name in thy world, and for thy people Israel thou didst work a great deliverance and redemption unto this very day."],
 ["וְאַחַר כֵּן בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ, וּפִנּוּ אֶת הֵיכָלֶךָ, וְטִהֲרוּ אֶת מִקְדָּשֶׁךָ, וְהִדְלִיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶׁךָ, וְקָבְעוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵלּוּ, לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל.","V'achar kein ba'u vanecha lidvir beitecha, ufinu et heichalecha, v'tiharu et mikdashecha, v'hidliku neirot b'chatzrot kodshecha, v'kav'u sh'monat y'mei Chanuka eilu, l'hodot ul'halel l'shimcha hagadol.","V'achar kein bo'u vonecho lidvir beisecho, ufinu es heichalecho, v'tiharu es mikdoshecho, v'hidliku neiros b'chatzros kodshecho, v'kov'u sh'monas y'mei Chanuka eilu, l'hoidos ul'haleil l'shimcho hagodol.","Afterward Your children came into the inner sanctuary of Your house, cleansed Your temple, purified Your holy place, lit candles in the courtyards of Your sanctuary, and established these eight days of Chanukah to give thanks and praise to Your great name.","And thereafter thy children came into the sanctuary of thy house, cleansed thy temple, purified thy holy place, and lit lights in the courts of thy sanctuary, and appointed these eight days of Chanukah, to give thanks and praise unto thy great name."]]},
 NOTE("Hallel on Chanukah","Hallel is said in full every morning of Chanukah. Open the Hallel service in this app.","הַלֵּל שָׁלֵם בְּכָל יוֹם מִשְּׁמוֹנַת יְמֵי חֲנֻכָּה.","Hallel is said in full every morning of Chanukah. Open the Hallel service in this app for the blessing and the main psalms.")];
@@ -405,7 +475,7 @@ SHABBAT[16],
 {t:"Kiddush, Shabbat day",c:"Said over wine at the Shabbat morning meal.",l:[SHABBAT[8].l[0],
 ["עַל כֵּן בֵּרַךְ ה׳ אֶת יוֹם הַשַּׁבָּת וַיְקַדְּשֵׁהוּ.","Al ken beirach Hashem et yom haShabbat vay'kad'sheihu.","Al kein beirach Hashem es yom haShabbos vay'kad'sheihu.","Therefore Hashem blessed the Shabbat day and made it holy.","Therefore Hashem blessed the Sabbath day and hallowed it."],WINE]},
 {t:"Havdalah, Hinei El yeshuati",c:"Stand. Hold the cup of wine and the spice box. The braided candle is lit.",l:[
-["הִנֵּה אֵל יְשׁוּעָתִי, אֶבְטַח וְלֹא אֶפְחָד, כִּי עָזִּי וְזִמְרָת יָהּ ה׳, וַיְהִי לִי לִישׁוּעָה. וּשְׁאַבְתֶּם מַיִם בְּשָׂשׂוֹן מִמַּעַיְנֵי הַיְשׁוּעָה. לַה׳ הַיְשׁוּעָה, עַל עַמְּךָ בִרְכָתֶךָ סֶּלָה. ה׳ צְבָאוֹת עִמָּנוּ, מִשְׂגָּב לָנוּ אֱלֹהֵי יַעֲקֹב סֶלָה. ה׳ צְבָאוֹת, אַשְׁרֵי אָדָם בֹּטֵחַ בָּךְ. ה׳ הוֹשִׁיעָה, הַמֶּלֶךְ יַעֲנֵנוּ בְיוֹם קָרְאֵנוּ. לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר, כֵּן תִּהְיֶה לָּנוּ. כּוֹס יְשׁוּעוֹת אֶשָּׂא, וּבְשֵׁם ה׳ אֶקְרָא.","Hinei El y'shuati, evtach v'lo efchad, ki ozi v'zimrat Yah Hashem, vay'hi li lishu'a. Ush'avtem mayim b'sasson mima'ayanei hay'shu'a. LaHashem hay'shu'a, al amcha virchatecha selah. Hashem Tz'vaot imanu, misgav lanu Elohei Ya'akov selah. Hashem Tz'vaot, ashrei adam botei'ach bach. Hashem hoshi'a, hamelech ya'aneinu v'yom kor'einu. LaYehudim hay'ta ora v'simcha v'sasson vikar, ken tihyeh lanu. Kos y'shu'ot esa, uv'shem Hashem ekra.","Hinei Eil y'shuosi, evtach v'lo efchod, ki ozi v'zimras Yoh Hashem, vay'hi li lishuoh. Ush'avtem mayim b'soson mima'ayonei hay'shuoh. LaHashem hay'shuoh, al amcho virchosecho selo. Hashem Tz'vaos imonu, misgov lonu Elohei Ya'akov selo. Hashem Tz'vaos, ashrei odom boteich boch. Hashem hoshi'oh, hamelech ya'aneinu v'yom kor'einu. LaYehudim hoy'so oroh v'simchoh v'soson vikor, kein tihyeh lonu. Kos y'shuos esoh, uv'sheim Hashem ekro.","Behold, the Almighty is my salvation; I trust and am not afraid, for my strength and song is Yah, Hashem, and He has become my salvation. You shall draw water with joy from the springs of salvation. Salvation is Hashem's; Your blessing is upon Your people, always. Hashem of Hosts is with us, the Higher Power of Jacob is our stronghold, always. Hashem of Hosts, happy is the one who trusts in You. Hashem, save; the King answers us on the day we call. For the Jews there was light and joy, gladness and honor; so may it be for us. I raise the cup of salvation and call on the name of Hashem.","Behold, El is my salvation; I am confident and shall not be afraid, for Yah Hashem is my strength and my song, and he is become my salvation. Therefore with joy shall ye draw water out of the wells of salvation. Salvation belongeth unto Hashem; thy blessing be upon thy people. Selah. Hashem of hosts is with us; the Elohim of Jacob is our high tower. Selah. O Hashem of hosts, happy is the man that trusteth in thee. Save, Hashem; let the King answer us on the day we call. The Jews had light and gladness, joy and honor; so be it unto us. I will lift up the cup of salvation, and call upon the name of Hashem."]]},
+["הִנֵּה אֵל יְשׁוּעָתִי, אֶבְטַח וְלֹא אֶפְחָד, כִּי עָזִּי וְזִמְרָת יָהּ ה׳, וַיְהִי לִי לִישׁוּעָה. וּשְׁאַבְתֶּם מַיִם בְּשָׂשׂוֹן מִמַּעַיְנֵי הַיְשׁוּעָה. לַה׳ הַיְשׁוּעָה, עַל עַמְּךָ בִרְכָתֶךָ סֶּלָה. ה׳ צְבָאוֹת עִמָּנוּ, מִשְׂגָּב לָנוּ אֱלֹהֵי יַעֲקֹב סֶלָה. ה׳ צְבָאוֹת, אַשְׁרֵי אָדָם בֹּטֵחַ בָּךְ. ה׳ הוֹשִׁיעָה, הַמֶּלֶךְ יַעֲנֵנוּ בְיוֹם קָרְאֵנוּ. לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר, כֵּן תִּהְיֶה לָּנוּ. כּוֹס יְשׁוּעוֹת אֶשָּׂא, וּבְשֵׁם ה׳ אֶקְרָא.","Hinei El y'shuati, evtach v'lo efchad, ki ozi v'zimrat Yah Hashem, vay'hi li lishu'a. Ush'avtem mayim b'sasson mima'ayanei hay'shu'a. LaHashem hay'shu'a, al amcha virchatecha selah. Hashem Tz'vaot imanu, misgav lanu Elohei Ya'akov selah. Hashem Tz'vaot, ashrei adam botei'ach bach. Hashem hoshi'a, hamelech ya'aneinu v'yom kor'einu. LaYehudim hay'ta ora v'simcha v'sasson vikar, ken tihyeh lanu. Kos y'shu'ot esa, uv'shem Hashem ekra.","Hinei Eil y'shuosi, evtach v'lo efchod, ki ozi v'zimras Yoh Hashem, vay'hi li lishuoh. Ush'avtem mayim b'soson mima'ayonei hay'shuoh. LaHashem hay'shuoh, al amcho virchosecho selo. Hashem Tz'vaos imonu, misgov lonu Elohei Ya'akov selo. Hashem Tz'vaos, ashrei odom boteich boch. Hashem hoshi'oh, hamelech ya'aneinu v'yom kor'einu. LaYehudim hoy'so oroh v'simchoh v'soson vikor, kein tihyeh lonu. Kos y'shuos esoh, uv'sheim Hashem ekro.","Behold, the Almighty is my salvation; I trust and am not afraid, for my strength and song is Yah, Hashem, and He has become my salvation. You shall draw water with joy from the springs of salvation. Salvation is Hashem's; Your blessing is upon Your people, always. Hashem of Hosts is with us, the Higher Power of Jacob is our stronghold, always. Hashem of Hosts, happy is the one who trusts in You. Hashem, save; the King answers us on the day we call. For the Jews there was light and joy, gladness and honor; so may it be for us. I raise the cup of salvation and call on the name of Hashem.","Behold, El is my salvation; I am confident and shall not be afraid, for Yah Hashem is my strength and my song, and he is become my salvation. Therefore with joy shall ye draw water out of the wells of salvation. Salvation belongeth unto Hashem; thy blessing be upon thy people. Selah. Hashem of hosts is with us; the Elohim of Jacob is our high tower. Selah. O Hashem of hosts, happy is the man that trusteth in thee. Save, Hashem; let the King answer us on the day we call. The Jews had light and gladness, joy and honor; so be it unto us. I shall lift up the cup of salvation, and call upon the name of Hashem."]]},
 {t:"Havdalah, wine and spices",c:"Say the blessing over wine, then smell the spices.",l:[WINE,
 ["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא מִינֵי בְשָׂמִים.","Baruch atah Hashem Eloheinu melech ha'olam, borei minei v'samim.","Boruch atoh Hashem Eloheinu melech ho'olom, boirei minei v'somim.","Blessed are You, Hashem our God, King of the universe, who creates various kinds of spices.","Blessed art thou, O Hashem our God, King of the universe, who createst divers kinds of spices."]]},
 {t:"Havdalah, flame and separation",c:"Hold your fingers toward the flame, looking at the light reflected in your fingernails. Then drink the wine and extinguish the candle in the wine.",l:[
@@ -437,57 +507,200 @@ var SVC={maariv:MAARIV,mincha:MINCHA,shabbat:SHABBAT,shabbatam:SHABBAT_AM,shabba
 var NAMES={maariv:"Maariv service",mincha:"Mincha service",shabbat:"Friday night, Shabbat",shabbatam:"Shabbat morning and Musaf",shabbatmincha:"Shabbat Mincha",shacharit:"Shacharit, weekday morning",rosh:"Rosh Hashanah, Amidah and shofar",yk:"Yom Kippur",hallel:"Hallel",chanukah:"Chanukah",kiddush:"Kiddush, candles and Havdalah",purim:"Purim",tisha:"Tisha B'Av",festival:"Pesach, Shavuot, Sukkot: Amidah"};
 var SEP=[["chasadim","ḥasadim"],["chasdei","ḥasdei"],["chesed","ḥesed"],["chayim","ḥayim"],["m'chayeh","m'ḥayeh"],["hachayot","haḥayot"],["chayeichon","ḥayeichon"],["chayei","ḥayei"],["Echad","Eḥad"],["chen","ḥen"],["rachamim","raḥamim"],["nechemata","neḥemata"],["tushb'chata","tushb'ḥata"],["yishtabach","yishtabaḥ"],["haruach","haruaḥ"],["Yitzchak","Yitzḥak"],["matzmi'ach","matzmiaḥ"],["shabei'ach","shabeiaḥ"],["l'olam","l'ʿolam"],["va'ed","vaʿed"],["elyon","ʿelyon"],["ma'an","maʿan"],["Ya'akov","Yaʿaqov"],["ya'aseh","yaʿaseh"],["amecha","ʿamecha"],["amo ","ʿamo "],["ba'al","baʿal"],["ba'agala","baʿagala"],["da'amiran","daʿamiran"],["Sh'ma","Shemaʿ"],["Oseh","ʿOseh"],["oseh","ʿoseh"],["ozer","ʿozer"],["Aleinu","ʿAleinu"],["aleinu","ʿaleinu"],[" al "," ʿal "]];
 function sep(s){SEP.forEach(function(p){s=s.split(p[0]).join(p[1]);});return s;}
-var st={i:0,sv:"maariv",th:"blue",size:20,fit:false,he:true,tr:true,en:true,p:1,e:1};
+/* Added text: the bowing line of Aleinu and the opening of Modim */
+MAARIV[10].l.splice(1,0,["וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים, לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא.","Va'anachnu kor'im umishtachavim umodim, lifnei Melech malchei ham'lachim, HaKadosh Baruch Hu.","Va'anachnu kor'im umishtachavim umodim, lifnei Melech malchei ham'lochim, HaKodosh Boruch Hu.","We bend the knee, bow, and give thanks before the King of the kings of kings, the Holy One, blessed is He.","We bend the knee and bow down and give thanks before the supreme King of kings, the Holy One, blessed be he."]);
+var MODIM=["מוֹדִים אֲנַחְנוּ לָךְ, שָׁאַתָּה הוּא ה׳ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ לְעוֹלָם וָעֶד.","Modim anachnu lach, sha'atah hu Hashem Eloheinu v'Elohei avoteinu l'olam va'ed.","Modim anachnu loch, sho'atoh hu Hashem Eloheinu v'Elohei avoseinu l'olom vo'ed.","We give thanks to You, for You are Hashem our God and God of our fathers forever and ever.","We give thanks unto thee, for thou art Hashem our God and the God of our fathers for ever and ever."];
+[MAARIV[8],SHABBAT[14],RH[7]].forEach(function(s){s.l.push(MODIM);});
+
+/* Movement cues: which words get highlighted, and how */
+var K={
+kneel:{i:"⤓\uFE0E",l:"bend knees",d:"Bend your knees on this word."},
+bow:{i:"↓\uFE0E",l:"bow",d:"Bow from the waist on this word."},
+up:{i:"↑\uFE0E",l:"straighten",d:"Stand up straight by this word."},
+left:{i:"↖\uFE0E",l:"bow left",d:"After three steps back, bow to your left."},
+right:{i:"↗\uFE0E",l:"bow right",d:"Bow to your right."},
+center:{i:"↓\uFE0E",l:"bow forward",d:"Bow forward. When you finish, take three steps forward."},
+fwd:{i:"→\uFE0E",l:"3 steps forward",d:"Take three small steps forward and stand with feet together."},
+rise:{i:"⇑\uFE0E",l:"rise on toes",d:"Rise up on your toes."},
+eyes:{i:"🤚",l:"cover eyes",d:"Cover your eyes with your right hand."},
+heart:{i:"✊",l:"tap heart",d:"Tap your chest lightly over the heart with your right hand."},
+point:{i:"☝",l:"point",d:"Point toward the Torah as it is lifted."},
+flame:{i:"🔥",l:"hands to flame",d:"Hold your fingers toward the flame and look at the light on your fingernails."},
+door:{i:"↺\uFE0E",l:"turn and bow",d:"Turn toward the entrance and bow to welcome Shabbat."}};
+var RULES=[
+{ln:/^Barchu et Hashem/,q:[[["Barchu","Borchu","בָּרְכוּ","Bless ye","Bless"],"bow"],[["Hashem","ה׳"],"up"]]},
+{ln:/^Baruch Hashem ham'vorach/,q:[[["Baruch","Boruch","בָּרוּךְ","Blessed"],"bow"],[["Hashem","ה׳"],"up"]]},
+{s:/^Amidah, blessing 1/,ln:/^Baruch atah Hashem/,q:[[["Baruch","Boruch","בָּרוּךְ","Blessed"],"kneel"],[["atah","atoh","אַתָּה","are You","art thou"],"bow"],[["Hashem","ה׳"],"up"]]},
+{ln:/^Modim anachnu/,q:[[["Modim","מוֹדִים","We give thanks"],"bow"],[["Hashem","ה׳"],"up"]]},
+{ln:/^Oseh shalom bimromav/,q:[[["Oseh shalom","ʿOseh shalom","Oseh sholom","עֹשֶׂה שָׁלוֹם","He who makes peace","He that maketh peace"],"left"],[["hu ya'aseh","hu yaʿaseh","הוּא יַעֲשֶׂה","may He make","may he make"],"right"],[["v'al kol Yisrael","v'al kol Yisroel","וְעַל כָּל יִשְׂרָאֵל","and for all Israel"],"center"]]},
+{ln:/^Hashem s'fatai/,q:[[["Hashem s'fatai","Hashem s'fosai","ה׳ שְׂפָתַי","Hashem, open my lips","O Hashem, open thou my lips"],"fwd"]]},
+{ln:/^Va'anachnu kor'im/,q:[[["Va'anachnu kor'im","וַאֲנַחְנוּ כּוֹרְעִים","We bend the knee"],"kneel"],[["umishtachavim","וּמִשְׁתַּחֲוִים","bow"],"bow"],[["lifnei Melech","לִפְנֵי מֶלֶךְ","before"],"up"]]},
+{ln:/^Kadosh, kadosh, kadosh/,q:[[["Kadosh, kadosh, kadosh","Kodosh, kodosh, kodosh","קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ","Holy, holy, holy"],"rise"]]},
+{ln:/^Baruch k'vod/,q:[[["Baruch k'vod","Boruch k'vod","בָּרוּךְ כְּבוֹד","Blessed is the glory","Blessed be the glory"],"rise"]]},
+{ln:/^Yimloch Hashem l'olam, Elohayich/,q:[[["Yimloch","יִמְלֹךְ","Hashem reigns","Hashem shall reign"],"rise"]]},
+{ln:/^Sh'ma Yisrael, Hashem Eloheinu, Hashem Echad\.$/,q:[[["Sh'ma Yisrael","Sh'ma Yisroel","Shemaʿ Yisrael","שְׁמַע יִשְׂרָאֵל","Hear, O Israel","Hear, Israel"],"eyes"]]},
+{ln:/^Bo'i v'shalom/,all:1,q:[[["bo'i kalah","bo'i kalo","בּוֹאִי כַלָּה","Enter, bride","enter, bride","come, O bride"],"door"]]},
+{ln:/^Ashamnu/,q:[[["Ashamnu","Oshamnu","אָשַׁמְנוּ","We are guilty","We have trespassed"],"heart"]]},
+{ln:/^Al chet/,all:1,q:[[["Al chet","al chet","Al cheit","al cheit","עַל חֵטְא","For the sin","for the sin"],"heart"]]},
+{ln:/^V'zot haTorah/,q:[[["V'zot haTorah","V'zos haTorah","וְזֹאת הַתּוֹרָה","This is the Torah","And this is the Torah"],"point"]]},
+{ln:/m'orei ha'esh/,q:[[["borei m'orei ha'esh","boirei m'orei ho'eish","בּוֹרֵא מְאוֹרֵי הָאֵשׁ","who creates the lights of the fire","who createst the lights of the fire"],"flame"]]}];
+function isL(c){return !!c&&/[A-Za-z]/.test(c);}
+function findTok(t,alts,from){var best=null;alts.forEach(function(a){var p=from;while(true){var i=t.indexOf(a,p);if(i<0)break;var latin=/[A-Za-z]/.test(a);if(!latin||(!isL(t[i-1])&&!isL(t[i+a.length]))){if(!best||i<best[0])best=[i,i+a.length];break;}p=i+1;}});return best;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function markup(t,rules){
+if(!st.mv||!rules.length)return esc(t);
+var r=[];rules.forEach(function(R){var pos=0;do{var got=0;for(var j=0;j<R.q.length;j++){var m=findTok(t,R.q[j][0],pos);if(!m){if(j===0){got=-1;}break;}r.push([m[0],m[1],R.q[j][1]]);pos=m[1];got=1;}}while(R.all&&got===1);});
+if(!r.length)return esc(t);
+r.sort(function(a,b){return a[0]-b[0];});
+var out="",p=0;r.forEach(function(x){if(x[0]<p)return;var k=K[x[2]];out+=esc(t.slice(p,x[0]))+'<span class="mv k-'+x[2]+'" data-k="'+x[2]+'" data-i="'+k.i+'" data-l="'+k.l+'">'+esc(t.slice(x[0],x[1]))+'</span>';p=x[1];});
+return out+esc(t.slice(p));}
+function rulesFor(sec,x){return RULES.filter(function(R){return (!R.s||R.s.test(sec.t))&&R.ln.test(x[1]);});}
+function hp(s){return s.replace(/\bGod\b/g,"Higher Power");}
+
+/* Settings */
+var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft"};
 try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");for(var k in sv){if(k!=="i")st[k]=sv[k];}}catch(x){}
 if(!SVC[st.sv])st.sv="maariv";S=SVC[st.sv];
 function save(){try{localStorage.setItem("maariv-state",JSON.stringify(st));}catch(x){}}
 var root=document.documentElement,txt=document.getElementById("txt");
+function $(id){return document.getElementById(id);}
 function applyTheme(){root.setAttribute("data-theme",st.th);var m={blue:"#0b2a5b",white:"#ffffff",scarlet:"#7a0c16",purple:"#2e1a5c"};document.querySelector('meta[name="theme-color"]').setAttribute("content",m[st.th]);}
-function setSize(n){st.size=Math.max(12,Math.min(48,n));root.style.setProperty("--size",st.size);document.getElementById("range").value=st.size;}
-function fitNow(){if(!st.fit)return;var n=48;setSize(n);while(n>12&&document.documentElement.scrollHeight>window.innerHeight+2){n-=1;setSize(n);}}
+function setSize(n){st.size=Math.max(12,Math.min(48,n));root.style.setProperty("--size",st.size);$("range").value=st.size;$("szv").textContent=st.size;}
+function fitNow(){if(!st.fit||st.lay!=="page")return;var n=48;setSize(n);while(n>12&&document.documentElement.scrollHeight>window.innerHeight+2){n-=1;setSize(n);}}
+
+/* Mount Carmel background */
+var TIME={shacharit:"dawn",shabbatam:"dawn",rosh:"dawn",festival:"dawn",hallel:"dawn",mincha:"day",shabbatmincha:"day"};
+function smooth(pts){var d="M"+pts[0][0]+","+pts[0][1];for(var i=1;i<pts.length-1;i++){var mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;d+=" Q"+pts[i][0]+","+pts[i][1]+" "+mx+","+my;}var L=pts[pts.length-1];return d+" L"+L[0]+","+L[1];}
+function yAt(pts,x){for(var i=0;i<pts.length-1;i++){if(x>=pts[i][0]&&x<=pts[i+1][0]){var f=(x-pts[i][0])/(pts[i+1][0]-pts[i][0]);return pts[i][1]+f*(pts[i+1][1]-pts[i][1]);}}return pts[pts.length-1][1];}
+function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280;};}
+var lastScene="";
+function scene(){
+var tm=TIME[st.sv]||"night";if(tm===lastScene)return;lastScene=tm;
+var P={dawn:{sky:["#1c2550","#5d4a86","#e58f6a","#ffd39a"],sea:["#3e4f86","#1d2a52"],far:"#3a2f55",mid:"#2a2343",near:"#17132a",tree:"#120f22",mist:"#ffc9a0"},
+day:{sky:["#2f6db3","#6ea6dc","#bcd9ef","#f4e3b8"],sea:["#2f78b4","#1a4f80"],far:"#5c7d6c",mid:"#3f5f4c",near:"#25402f",tree:"#1b3123",mist:"#ffffff"},
+night:{sky:["#03081a","#0a1636","#16284f","#22355f"],sea:["#14254a","#08122a"],far:"#141d39",mid:"#0e152b",near:"#080d1c",tree:"#060a16",mist:"#6d83b8"}}[tm];
+var ridge=[[0,1250],[90,1246],[140,1222],[180,1170],[230,1110],[290,1064],[360,1036],[440,1022],[520,1024],[620,1036],[740,1056],[860,1078],[1000,1100]];
+var mid=[[330,1600],[360,1400],[430,1310],[520,1270],[640,1258],[760,1262],[880,1244],[1000,1236]];
+var near=[[0,1600],[0,1470],[120,1440],[260,1452],[420,1420],[600,1438],[780,1408],[900,1420],[1000,1400]];
+var g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMax slice"><defs>'+
+'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.sky[0]+'"/><stop offset=".45" stop-color="'+P.sky[1]+'"/><stop offset=".72" stop-color="'+P.sky[2]+'"/><stop offset="1" stop-color="'+P.sky[3]+'"/></linearGradient>'+
+'<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.sea[0]+'"/><stop offset="1" stop-color="'+P.sea[1]+'"/></linearGradient>'+
+'<linearGradient id="mi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.mist+'" stop-opacity="0"/><stop offset="1" stop-color="'+P.mist+'" stop-opacity=".35"/></linearGradient>'+
+'<radialGradient id="gl"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>'+
+'<radialGradient id="fi"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>'+
+'<rect width="1000" height="1600" fill="url(#sk)"/>';
+var R=rnd(7);
+if(tm==="night"){for(var i=0;i<150;i++){var x=R()*1000,y=R()*950,r=R()*1.6+.4;g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#fff" opacity="'+(R()*.6+.3).toFixed(2)+'"/>';}
+g+='<circle cx="770" cy="430" r="140" fill="url(#gl)" opacity=".5"/><circle cx="770" cy="430" r="44" fill="#f6f1dc"/><circle cx="788" cy="420" r="40" fill="'+P.sky[1]+'"/>';}
+else if(tm==="dawn"){g+='<circle cx="800" cy="1000" r="260" fill="url(#gl)" opacity=".8"/><circle cx="800" cy="1005" r="62" fill="#ffe2a6"/>';}
+else{g+='<circle cx="260" cy="520" r="220" fill="url(#gl)" opacity=".7"/><circle cx="260" cy="520" r="54" fill="#fff7d6"/>';
+for(var c=0;c<4;c++){var cx=R()*900+50,cy=R()*500+250;g+='<ellipse cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" rx="'+(70+R()*90).toFixed(0)+'" ry="'+(14+R()*10).toFixed(0)+'" fill="#fff" opacity=".35"/>';}}
+var seaStart=g.length;
+for(var w=0;w<0;w++){var wy=0,wx=0;g+='<rect x="'+wx.toFixed(0)+'" y="'+wy+'" width="'+(40+R()*90).toFixed(0)+'" height="2" fill="#fff" opacity="'+(tm==="night"?.12:.25)+'"/>';}
+g+='<path d="'+smooth(ridge)+' L1000,1600 L0,1600 Z" fill="'+P.far+'"/>';
+for(var t=0;t<70;t++){var tx=110+R()*880,ty=yAt(ridge,tx)+2,th=10+R()*16;g+='<path d="M'+tx.toFixed(1)+','+(ty-th).toFixed(1)+' l'+(th*.32).toFixed(1)+','+th.toFixed(1)+' l-'+(th*.64).toFixed(1)+',0 Z" fill="'+P.mid+'"/>';}
+var ax=460,ay=yAt(ridge,ax);
+g+='<g transform="translate('+ax+','+(ay-2)+')"><rect x="-14" y="-10" width="28" height="10" fill="'+P.mid+'"/><rect x="-10" y="-18" width="20" height="8" fill="'+P.mid+'"/>'+
+'<circle cx="0" cy="-30" r="'+(tm==="night"?46:30)+'" fill="url(#fi)" opacity="'+(tm==="day"?.5:.85)+'"/><path d="M0,-44 C7,-34 8,-26 0,-18 C-8,-26 -7,-34 0,-44 Z" fill="#ffb347"/></g>';
+if(tm!=="day"){for(var h=0;h<40;h++){var hx=120+R()*180,hy=yAt(ridge,hx)+6+R()*(1248-yAt(ridge,hx)-6);g+='<circle cx="'+hx.toFixed(1)+'" cy="'+hy.toFixed(1)+'" r="'+(R()*1.4+.6).toFixed(2)+'" fill="#ffd98a" opacity="'+(tm==="night"?.9:.5)+'"/>';}}
+g+='<rect x="0" y="1112" width="1000" height="140" fill="url(#mi)"/>';
+g+='<path d="M0,1252 L560,1252 L560,1600 L0,1600 Z" fill="url(#se)"/>';
+for(var w=0;w<12;w++){var wy=1262+w*16,wx=R()*260;g+='<rect x="'+wx.toFixed(0)+'" y="'+wy+'" width="'+(30+R()*70).toFixed(0)+'" height="2" rx="1" fill="#fff" opacity="'+(tm==="night"?.14:.3)+'"/>';}
+g+='<path d="'+smooth(mid)+' L1000,1600 Z" fill="'+P.mid+'"/>';
+g+='<path d="'+smooth(near)+' L1000,1600 Z" fill="'+P.near+'"/>';
+for(var y2=0;y2<9;y2++){var px=R()*1000,py=yAt(near,px)+4,ph=50+R()*60;g+='<path d="M'+px.toFixed(0)+','+(py-ph).toFixed(0)+' C'+(px+9).toFixed(0)+','+(py-ph*.6).toFixed(0)+' '+(px+8).toFixed(0)+','+(py-ph*.2).toFixed(0)+' '+(px+2).toFixed(0)+','+py.toFixed(0)+' L'+(px-2).toFixed(0)+','+py.toFixed(0)+' C'+(px-8).toFixed(0)+','+(py-ph*.2).toFixed(0)+' '+(px-9).toFixed(0)+','+(py-ph*.6).toFixed(0)+' '+px.toFixed(0)+','+(py-ph).toFixed(0)+' Z" fill="'+P.tree+'"/>';}
+g+='</svg>';
+$("bg").innerHTML=g;}
+function applyBg(){var v={off:1,soft:.62,full:.38}[st.bg];root.style.setProperty("--veil",v);$("bg").style.display=st.bg==="off"?"none":"block";$("cap").style.display=st.bg==="off"?"none":"block";}
+
+/* Building the text */
+function lineHTML(x,sec){
+var rs=rulesFor(sec,x),h="";
+if(st.he){var a=markup(x[0],rs);h+='<p class="he'+(a.indexOf('class="mv')>=0?" hasmv":"")+'" lang="he" dir="rtl">'+a+'</p>';}
+if(st.tr){var b=markup(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]),rs);h+='<p class="tr'+(b.indexOf('class="mv')>=0?" hasmv":"")+'">'+b+'</p>';}
+if(st.en){var c=markup(hp(st.e===1?x[3]:x[4]),rs);h+='<p class="en'+(c.indexOf('class="mv')>=0?" hasmv":"")+'">'+c+'</p>';}
+return '<div class="blk">'+h+'</div>';}
+function secHTML(sec,n){return '<section class="sec" id="sec'+n+'"><h2>'+esc(sec.t)+'</h2><div class="cue">'+esc(sec.c)+'</div>'+sec.l.map(function(x){return lineHTML(x,sec);}).join("")+'</section>';}
 function render(){
 S=SVC[st.sv];if(st.i>=S.length)st.i=0;
 var s=S[st.i];
-document.getElementById("h1").textContent=NAMES[st.sv]||"Service";
-document.getElementById("cnt").textContent=(st.i+1)+" of "+S.length;
-document.getElementById("ttl").textContent=s.t;
-document.getElementById("cue").textContent=s.c;
-txt.textContent="";
-s.l.forEach(function(x){
-var d=document.createElement("div");d.className="blk";
-if(st.he){var h=document.createElement("p");h.className="he";h.lang="he";h.dir="rtl";h.textContent=x[0];d.appendChild(h);}
-if(st.tr){var t=document.createElement("p");t.className="tr";t.textContent=st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]);d.appendChild(t);}
-if(st.en){var e=document.createElement("p");e.className="en";e.textContent=st.e===1?x[3]:x[4];d.appendChild(e);}
-txt.appendChild(d);});
-var dots=document.getElementById("dots");dots.textContent="";
-S.forEach(function(_,n){var i=document.createElement("i");if(n===st.i)i.className="cur";dots.appendChild(i);});
-document.getElementById("bk").style.opacity=st.i===0?".4":"1";
-document.getElementById("nx").style.opacity=st.i===S.length-1?".4":"1";
-document.querySelectorAll("[data-th]").forEach(function(b){b.classList.toggle("on",b.dataset.th===st.th);});
-document.querySelectorAll("[data-show]").forEach(function(b){b.classList.toggle("on",!!st[b.dataset.show]);});
-document.querySelectorAll("[data-p]").forEach(function(b){b.classList.toggle("on",+b.dataset.p===st.p);});
-document.querySelectorAll("[data-e]").forEach(function(b){b.classList.toggle("on",+b.dataset.e===st.e);});
-document.querySelectorAll("[data-sv]").forEach(function(b){b.classList.toggle("on",b.dataset.sv===st.sv);});
-document.getElementById("fit").classList.toggle("on",st.fit);
-fitNow();
+$("h1").textContent=NAMES[st.sv]||"Service";
+root.setAttribute("data-layout",st.lay);root.setAttribute("data-density",st.den);
+var toc=$("toc");toc.innerHTML=S.map(function(x,n){return '<option value="'+n+'">'+(n+1)+". "+esc(x.t)+'</option>';}).join("");toc.value=st.i;
+if(st.lay==="page"){
+$("cnt").textContent=(st.i+1)+" of "+S.length;
+$("cue").style.display="";$("cue").textContent=s.c;
+txt.innerHTML=s.l.map(function(x){return lineHTML(x,s);}).join("");
+var dots=$("dots");dots.innerHTML=S.map(function(_,n){return '<i'+(n===st.i?' class="cur"':'')+'></i>';}).join("");
+$("bk").style.opacity=st.i===0?".4":"1";$("nx").style.opacity=st.i===S.length-1?".4":"1";
+}else{
+$("cnt").textContent="Whole service, "+S.length+" parts";
+$("cue").style.display="none";
+txt.innerHTML=S.map(secHTML).join("");
 }
-document.getElementById("gear").onclick=function(){document.getElementById("panel").classList.toggle("open");};
-document.getElementById("bk").onclick=function(){if(st.i>0){st.i--;render();window.scrollTo(0,0);}};
-document.getElementById("nx").onclick=function(){if(st.i<S.length-1){st.i++;render();window.scrollTo(0,0);}};
-document.getElementById("sm").onclick=function(){st.fit=false;setSize(st.size-2);save();render();};
-document.getElementById("lg").onclick=function(){st.fit=false;setSize(st.size+2);save();render();};
-document.getElementById("range").oninput=function(){st.fit=false;setSize(+this.value);save();render();};
-document.getElementById("fit").onclick=function(){st.fit=!st.fit;if(!st.fit)setSize(20);save();render();};
-document.querySelectorAll("[data-th]").forEach(function(b){b.onclick=function(){st.th=b.dataset.th;applyTheme();save();render();};});
-document.querySelectorAll("[data-show]").forEach(function(b){b.onclick=function(){var k=b.dataset.show;st[k]=!st[k];if(!st.he&&!st.tr&&!st.en)st[k]=true;save();render();};});
-document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){st.p=+b.dataset.p;save();render();};});
-document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){st.e=+b.dataset.e;save();render();};});
-document.querySelectorAll("[data-sv]").forEach(function(b){b.onclick=function(){st.sv=b.dataset.sv;st.i=0;save();render();window.scrollTo(0,0);};});
-var tx=null;
-document.addEventListener("touchstart",function(e){tx=(e.target.tagName==="INPUT")?null:e.touches[0].clientX;},{passive:true});
-document.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>80){document.getElementById(dx<0?"nx":"bk").click();}},{passive:true});
+[["th","th"],["show",null],["p","p"],["e","e"],["sv","sv"],["lay","lay"],["den","den"],["bg","bg"],["mv","mv"]].forEach(function(z){
+document.querySelectorAll("[data-"+z[0]+"]").forEach(function(b){var v=b.dataset[z[0]];var on;
+if(z[0]==="show")on=!!st[v];else if(z[0]==="p"||z[0]==="e")on=+v===st[z[0]];else if(z[0]==="mv")on=String(st.mv)===v;else on=v===st[z[0]];
+b.classList.toggle("on",on);});});
+$("fit").classList.toggle("on",st.fit);
+scene();applyBg();fitNow();
+}
+function go(n){if(n<0||n>=S.length)return;st.i=n;render();window.scrollTo(0,0);}
+
+/* Toast for tapping a highlighted word */
+var tt=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},3200);}
+txt.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest(".mv");if(m){var k=K[m.dataset.k];toast(k.i+"  "+k.l.charAt(0).toUpperCase()+k.l.slice(1)+". "+k.d);}});
+
+/* Print, email and download */
+var CSS_OUT='body{font-family:Georgia,serif;color:#111;margin:24px;max-width:760px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}.cue{font-style:italic;font-size:12px;color:#444;margin:0 0 8px}.he{direction:rtl;text-align:right;font-size:20px;line-height:1.8;margin:0 0 4px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.tr{font-weight:bold;font-size:14px;margin:0 0 2px}.en{font-size:13px;margin:0}.blk{margin:0 0 10px;page-break-inside:avoid}.mv{background:#ffe9a8;border-bottom:2px solid #b07800}.mv::after{content:" [" attr(data-i) " " attr(data-l) "]";font-size:10px;font-weight:bold;color:#7a4c00;font-family:system-ui,sans-serif}.foot{margin-top:24px;font-size:11px;color:#555}';
+function docBody(){var title=NAMES[st.sv]||"Service";return '<h1>'+esc(title)+'</h1><div class="cue">Siddur on Screen. Hebrew, transliteration and English. Highlighted words show when to bow, bend or rise.</div>'+S.map(secHTML).join("")+'<div class="foot">Open the app: '+location.href.split("#")[0]+'</div>';}
+function fullDoc(){var title=NAMES[st.sv]||"Service";return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+CSS_OUT+'</style></head><body>'+docBody()+'</body></html>';}
+function fname(){return (NAMES[st.sv]||"Service").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";}
+function plainText(){var out=(NAMES[st.sv]||"Service")+"\n\n";S.forEach(function(s){out+=s.t.toUpperCase()+"\n("+s.c+")\n";s.l.forEach(function(x){if(st.tr)out+=(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]))+"\n";if(st.en)out+=hp(st.e===1?x[3]:x[4])+"\n";out+="\n";});});return out;}
+$("print").onclick=function(){$("printarea").innerHTML=docBody();setTimeout(function(){window.print();},50);};
+window.addEventListener("afterprint",function(){$("printarea").innerHTML="";});
+$("download").onclick=function(){var b=new Blob([fullDoc()],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);toast("Saved "+fname()+" to your downloads.");};
+$("email").onclick=function(){
+var title=NAMES[st.sv]||"Service";
+try{var f=new File([fullDoc()],fname(),{type:"text/html"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:title,text:title+" from Siddur on Screen. Open the attached file to read it. App: "+location.href.split("#")[0]}).catch(function(){});return;}}catch(x){}
+var body=plainText();if(body.length>1800)body=body.slice(0,1800)+"\n...\n\nThe full service is in the app: "+location.href.split("#")[0];
+location.href="mailto:?subject="+encodeURIComponent(title+" from Siddur on Screen")+"&body="+encodeURIComponent(body);};
+$("full").onclick=function(){try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(x){toast("Full screen is not available in this browser.");}};
+
+/* Keep the screen awake while praying */
+var wl=null;
+function wake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"){navigator.wakeLock.request("screen").then(function(l){wl=l;}).catch(function(){});}}catch(x){}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")wake();});
+
+/* Controls */
+$("gear").onclick=function(){$("panel").classList.toggle("open");};
+$("bk").onclick=function(){go(st.i-1);};
+$("nx").onclick=function(){go(st.i+1);};
+$("toc").onchange=function(){var n=+this.value;if(st.lay==="page"){go(n);}else{var el=$("sec"+n);if(el)el.scrollIntoView({behavior:"smooth"});}};
+$("sm").onclick=function(){st.fit=false;setSize(st.size-1);save();render();};
+$("lg").onclick=function(){st.fit=false;setSize(st.size+1);save();render();};
+$("range").oninput=function(){st.fit=false;setSize(+this.value);save();render();};
+$("normal").onclick=function(){st.fit=false;setSize(18);save();render();};
+$("fit").onclick=function(){st.fit=!st.fit;if(st.fit&&st.lay!=="page"){st.lay="page";}if(!st.fit)setSize(18);save();render();};
+function bind(attr,fn){document.querySelectorAll("[data-"+attr+"]").forEach(function(b){b.onclick=function(){fn(b.dataset[attr]);save();render();};});}
+bind("th",function(v){st.th=v;applyTheme();});
+bind("show",function(v){st[v]=!st[v];if(!st.he&&!st.tr&&!st.en)st[v]=true;});
+bind("p",function(v){st.p=+v;});
+bind("e",function(v){st.e=+v;});
+bind("sv",function(v){st.sv=v;st.i=0;window.scrollTo(0,0);});
+bind("lay",function(v){st.lay=v;if(v!=="page")st.fit=false;window.scrollTo(0,0);});
+bind("den",function(v){st.den=v;});
+bind("bg",function(v){st.bg=v;});
+bind("mv",function(v){st.mv=v==="true";});
+$("legend").innerHTML=Object.keys(K).map(function(k){return '<span class="lg k-'+k+'"><b>'+K[k].i+'</b> '+K[k].l+'</span>';}).join("");
+var tx=null,ty0=0;
+document.addEventListener("touchstart",function(e){var tg=e.target.tagName;tx=(tg==="INPUT"||tg==="SELECT"||st.lay!=="page")?null:e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty0;tx=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.5){go(st.i+(dx<0?1:-1));}},{passive:true});
+document.addEventListener("keydown",function(e){if(st.lay!=="page")return;if(e.key==="ArrowRight")go(st.i+1);if(e.key==="ArrowLeft")go(st.i-1);});
 window.addEventListener("resize",fitNow);
-applyTheme();setSize(st.size);render();
+applyTheme();setSize(st.size);render();wake();
 try{if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}}catch(e){}
 </script>
 </body>

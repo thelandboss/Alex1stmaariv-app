@@ -3,5 +3,12 @@
   "appName": "Siddur on Screen",
   "webDir": "www",
   "backgroundColor": "#0b2a5b",
-  "server": { "androidScheme": "https" }
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "captureInput": true
+  }
 }

@@ -21,7 +21,7 @@ Each line shows Hebrew, transliteration in Modern Israeli, Ashkenazi or Sephardi
 
 ## Learning and translation
 
-- **Dictionary** of more than 400 prayer and everyday words, each with the Hebrew, transliteration, a "sounds like" spelling, the meaning and a Listen button.
+- **Dictionary** of nearly 700 prayer and everyday words, each with the Hebrew, transliteration, a "sounds like" spelling, the meaning and a Listen button.
 - **Tap any word** in a service to see what it means.
 - **Letter by letter:** every Hebrew word can be broken into its letters, joined by hyphens, with each letter's name, sound and vowel.
 - **Letters and vowels guide** for beginners.
@@ -33,7 +33,7 @@ Each line shows Hebrew, transliteration in Modern Israeli, Ashkenazi or Sephardi
 
 - **Encyclopedia** of 60 articles on texts, prayers, holidays, objects, places, people, communities and life events, each with a Listen button, the Hebrew name read aloud, and translation into other languages.
 - **Timeline of Jewish history**, from Abraham and Sarah to today, with Listen and translation on every entry.
-- **Almanac** of the coming twelve months: holidays, fasts and each new month, with both the Hebrew and the everyday date.
+- **Almanac** of the next two years: a countdown to the next holiday, an illustrated card for every holiday, fast and new month with both the Hebrew and the everyday date, Listen, Read more, and Add to calendar.
 
 ## Historic sites
 
@@ -50,3 +50,14 @@ Choose a background: Mount Carmel, the Temple Mount and Western Wall, Mount Sina
 ## A note on accuracy
 
 Check the Hebrew against a printed siddur, and ask your rabbi about the customs of your community. Translations come from an online service and are a guide, not a replacement for study.
+
+## Privacy and security
+
+- No accounts, ads, tracking or analytics. Settings stay on your device.
+- Location is used only on the device, only when you ask for it.
+- Text leaves the device only when you press Translate, over HTTPS.
+- A strict Content Security Policy limits the app to its own files and the two translation services.
+- Saved settings are checked before use, and all displayed text is escaped.
+- The Android build turns off WebView debugging, mixed content and cloud backup of app data.
+
+See the [privacy policy](privacy.html).

@@ -1,5 +1,5 @@
-var CACHE="siddur-v12";
-var FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
+var CACHE="siddur-v13";
+var FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./privacy.html"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));
 });
@@ -10,6 +10,7 @@ self.addEventListener("activate",function(e){
 });
 self.addEventListener("fetch",function(e){
   if(e.request.method!=="GET"){return;}
+  if(new URL(e.request.url).origin!==self.location.origin){return;}
   e.respondWith(
     fetch(e.request).then(function(r){
       var copy=r.clone();

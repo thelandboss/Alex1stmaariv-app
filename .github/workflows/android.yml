@@ -33,7 +33,7 @@ jobs:
       - name: Copy the web app into the Android project
         run: |
           mkdir -p android-app/www
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png android-app/www/
+          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png privacy.html android-app/www/
       - name: Install and create the Android project
         working-directory: android-app
         run: |
@@ -48,6 +48,8 @@ jobs:
           sed -i 's#<activity#<activity android:screenOrientation="fullSensor"#' $M
           grep -c RECORD_AUDIO $M
           grep -c fullSensor $M
+          sed -i 's#android:allowBackup="true"#android:allowBackup="false"#' $M
+          grep -n allowBackup $M || true
       - name: Build the APK
         working-directory: android-app/android
         run: ./gradlew assembleDebug --no-daemon

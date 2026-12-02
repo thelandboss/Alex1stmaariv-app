@@ -144,6 +144,13 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 #txt{padding:10px}
 .ov{padding-top:6px}
 }
+[data-theme="neon"]{--bg:#000;--fg:#00f0ff;--muted:#ff5fe0;--accent:#39ff14;--card:rgba(0,0,0,.88);--solid:#0a0a0f;--line:rgba(57,255,20,.55);--cue:rgba(30,0,50,.92)}
+[data-theme="neon"] .he{text-shadow:0 0 6px rgba(0,240,255,.75),0 0 14px rgba(0,240,255,.35)}
+[data-theme="neon"] .tr{text-shadow:0 0 6px rgba(57,255,20,.8),0 0 14px rgba(57,255,20,.35)}
+[data-theme="neon"] .en{text-shadow:0 0 6px rgba(255,95,224,.7)}
+[data-theme="neon"] h1,[data-theme="neon"] h2{color:#fff35c;text-shadow:0 0 8px rgba(255,243,92,.7)}
+[data-theme="neon"] button,[data-theme="neon"] select{box-shadow:0 0 8px rgba(57,255,20,.35)}
+[data-theme="neon"] button.on{border-color:#fff35c;box-shadow:0 0 12px rgba(255,243,92,.6)}
 </style>
 </head>
 <body>
@@ -173,7 +180,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <div class="row"><label>English</label>
 <button data-e="1">Modern</button><button data-e="2">Traditional</button></div>
 <div class="row"><label>Colors</label>
-<button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button></div>
+<button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button><button data-th="neon">Night neon</button></div>
 <div class="row"><label>Mount Carmel background</label>
 <button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
 <div class="row"><label>Translate English into</label><select id="lang" aria-label="Translate into"></select><div class="dnote">Needs internet. Tap a Hebrew or English word to see what it means.</div></div>
@@ -933,7 +940,7 @@ if(!SVC[st.sv])st.sv="maariv";S=SVC[st.sv];
 function save(){try{localStorage.setItem("maariv-state",JSON.stringify(st));}catch(x){}}
 var root=document.documentElement,txt=document.getElementById("txt");
 function $(id){return document.getElementById(id);}
-function applyTheme(){root.setAttribute("data-theme",st.th);var m={blue:"#0b2a5b",white:"#ffffff",scarlet:"#7a0c16",purple:"#2e1a5c"};document.querySelector('meta[name="theme-color"]').setAttribute("content",m[st.th]);}
+function applyTheme(){root.setAttribute("data-theme",st.th);var m={blue:"#0b2a5b",white:"#ffffff",scarlet:"#7a0c16",purple:"#2e1a5c",neon:"#000000"};document.querySelector('meta[name="theme-color"]').setAttribute("content",m[st.th]);}
 function setSize(n){st.size=Math.max(12,Math.min(48,n));root.style.setProperty("--size",st.size);$("range").value=st.size;$("szv").textContent=st.size;}
 function fitNow(){if(!st.fit||st.lay!=="page")return;var n=48;setSize(n);while(n>12&&document.documentElement.scrollHeight>window.innerHeight+2){n-=1;setSize(n);}}
 

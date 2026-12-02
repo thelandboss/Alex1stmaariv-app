@@ -98,18 +98,52 @@ body>*{display:none!important}
 #printarea .mv::after{position:static;display:inline;transform:none;content:" [" attr(data-l) "]";background:none;box-shadow:none;padding:0;min-width:0;height:auto;font-size:9px;color:#7a4c00}
 #printarea .foot{margin-top:20px;font-size:10px;color:#555}
 }
+
+header .ib{min-width:42px;padding:0 8px;font-size:18px}
+.blk{position:relative}
+.say{position:absolute;top:2px;left:0;min-height:30px;width:30px;padding:0;font-size:14px;opacity:.75;border-radius:8px}
+.tx{margin:2px 0 6px;font-size:.92em;color:var(--muted);border-top:1px dashed var(--line);padding-top:4px}
+.tx.ph{opacity:.6}.tx.err{color:#ffb4b4;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding:12px 14px calc(env(safe-area-inset-bottom) + 24px)}
+.ov.open{display:block}
+.ov .ovh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ov .ovh h2{flex:1;margin:0;font-size:20px}
+.ov h3{margin:16px 0 6px;font-size:16px;color:var(--accent)}
+.dnote{font-size:14px;color:var(--muted);margin:6px 0}
+#dq{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 12px;margin:8px 0}
+.tabs{display:flex;gap:8px}.tabs button.on,#wcard button.on,.big{border-color:var(--accent)}
+.tabs button.on{background:var(--cue)}
+.ent{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ent-he{font-size:26px;min-width:84px;text-align:center;line-height:1.3;font-family:"Noto Serif Hebrew","Times New Roman",serif}
+.ent-m{flex:1;min-width:0}.ent-tr{color:var(--accent)}.ent-nt{font-size:13px;color:var(--muted);margin-top:2px}
+.ent-s{min-height:36px;width:40px;padding:0}
+#sFrom,#sTo,#lang{max-width:100%}
+.srow{display:flex;gap:8px;align-items:center;margin:8px 0}.srow select{flex:1;min-width:0}
+#sIn{width:100%;box-sizing:border-box;min-height:96px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px}
+#sOut{min-height:70px;font-size:20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+#sRom{font-size:15px;color:var(--muted);margin:6px 0}#sMsg{font-size:14px;color:var(--accent);min-height:20px}
+#sMic.on{background:#b3202e;border-color:#ff9aa4}
+.brow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nowdate{text-align:center;margin:6px 0}.nd-he{font-size:28px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.nd-en{font-size:18px}.nd-g{font-size:14px;color:var(--muted)}
+.sgrow{display:flex;flex-wrap:wrap;gap:8px}.sgrow button{min-height:48px}.sgrow small{display:block;font-size:12px;color:var(--muted)}
+.ztab{width:100%;border-collapse:collapse}.ztab td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:16px}.ztab td+td{text-align:right}
+.cl{font-size:14px;display:flex;gap:8px;align-items:center}#nCl{width:70px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 8px;font-size:16px}
+#wcard{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 70px);background:var(--solid);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;z-index:15;display:none;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#wcard.show{display:block}
+.wc-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.wc-he{font-size:30px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.wc-tr{font-size:18px;color:var(--accent)}
+.wc-en{font-size:20px;margin:2px 0}.wc-note,.wc-mv{font-size:14px;color:var(--muted);margin:3px 0}.wc-x{font-size:17px;margin:4px 0}
+.wc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.wc-btns button{min-height:38px}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div><div id="veil"></div><div id="cap">Mount Carmel</div>
 <header>
 <h1 id="h1">Siddur on Screen</h1>
-<button id="full" aria-label="Full screen">⛶</button>
+<button id="bNow" class="ib" aria-label="Today, times and suggestions">🕯</button><button id="bDict" class="ib" aria-label="Dictionary">📖</button><button id="bSpeak" class="ib" aria-label="Speak and translate">🎤</button><button id="full" aria-label="Full screen">⛶</button>
 <button id="gear" aria-label="Settings">Settings</button>
 </header>
 <div id="panel">
 <div class="row"><label>Service</label>
-<button data-sv="shacharit" class="w">Shacharit, weekday morning</button><button data-sv="mincha">Mincha, afternoon</button><button data-sv="maariv">Maariv, evening</button><button data-sv="shabbat" class="w">Friday night, Shabbat</button><button data-sv="shabbatam" class="w">Shabbat morning and Musaf</button><button data-sv="shabbatmincha" class="w">Shabbat afternoon Mincha</button><button data-sv="kiddush" class="w">Kiddush, candles and Havdalah</button><button data-sv="rosh" class="w">Rosh Hashanah, Amidah and shofar</button><button data-sv="yk" class="w">Yom Kippur</button><button data-sv="festival" class="w">Pesach, Shavuot, Sukkot: Amidah</button><button data-sv="hallel">Hallel</button><button data-sv="chanukah">Chanukah</button><button data-sv="purim">Purim</button><button data-sv="tisha">Tisha B'Av</button></div>
+<button data-sv="shacharit" class="w">Shacharit, weekday morning</button><button data-sv="mincha">Mincha, afternoon</button><button data-sv="maariv">Maariv, evening</button><button data-sv="daily" class="w">Daily blessings: food, travel, bedtime</button><button data-sv="shabbat" class="w">Friday night, Shabbat</button><button data-sv="shabbatam" class="w">Shabbat morning and Musaf</button><button data-sv="shabbatmincha" class="w">Shabbat afternoon Mincha</button><button data-sv="kiddush" class="w">Kiddush, candles and Havdalah</button><button data-sv="rosh" class="w">Rosh Hashanah, Amidah and shofar</button><button data-sv="yk" class="w">Yom Kippur</button><button data-sv="festival" class="w">Pesach, Shavuot, Sukkot: Amidah</button><button data-sv="hallel">Hallel</button><button data-sv="chanukah">Chanukah</button><button data-sv="purim">Purim</button><button data-sv="tisha">Tisha B'Av</button></div>
 <div class="row"><label>Text size</label>
 <div class="sz"><button id="sm" aria-label="Smaller">A−</button><input id="range" type="range" min="12" max="48" step="1" aria-label="Text size"><span id="szv"></span><button id="lg" aria-label="Larger">A+</button></div>
 <button id="normal">Normal size</button><button id="fit">Fit page to screen</button></div>
@@ -130,6 +164,8 @@ body>*{display:none!important}
 <button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button></div>
 <div class="row"><label>Mount Carmel background</label>
 <button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
+<div class="row"><label>Translate English into</label><select id="lang" aria-label="Translate into"></select><div class="dnote">Needs internet. Tap a Hebrew or English word to see what it means.</div></div>
+<div class="row"><label>Listen buttons</label><button data-aud="true">Show</button><button data-aud="false">Hide</button></div>
 <div class="row"><label>Share this service</label>
 <button id="print">Print</button><button id="email">Email a copy</button><button id="download" class="w">Download a copy</button></div>
 </div>
@@ -138,6 +174,16 @@ body>*{display:none!important}
 <div id="txt"></div>
 <div class="dots" id="dots"></div>
 <nav><button id="bk">‹ Back</button><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button><button id="nx">Next ›</button></nav>
+<div id="wcard" role="dialog" aria-label="Word meaning"></div>
+<div id="ovDict" class="ov"><div class="ovh"><h2>Words</h2><button data-close="ovDict">Close</button></div><div class="tabs"><button data-dt="words">Dictionary</button><button data-dt="alpha">Letters and vowels</button></div><input id="dq" type="search" placeholder="Search Hebrew, sound or English" autocomplete="off"><div id="dlist"></div></div>
+<div id="ovSpeak" class="ov"><div class="ovh"><h2>Speak and translate</h2><button data-close="ovSpeak">Close</button></div>
+<div class="srow"><select id="sFrom" aria-label="From"></select><button id="sSwap" aria-label="Swap">⇄</button><select id="sTo" aria-label="To"></select></div>
+<textarea id="sIn" placeholder="Speak, or type here" aria-label="Text to translate"></textarea>
+<div class="brow"><button id="sMic">🎤 Speak</button><button id="sGo" class="big">Translate</button><button id="sClr">Clear</button></div>
+<div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div>
+<div class="brow"><button id="sSay">🔊 Listen</button><button id="sCopy">Copy</button></div>
+<p class="dnote">Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div>
+<div id="ovNow" class="ov"><div class="ovh"><h2>Today</h2><button data-close="ovNow">Close</button></div><div id="nowBody"></div></div>
 <div id="toast" role="status"></div>
 <div id="printarea"></div>
 <script>
@@ -503,8 +549,307 @@ NOTE("Tisha B'Av, how to use this page","Said sitting on the floor or on a low s
 {t:"Hashivenu, the closing verse",c:"Said at the end of Eicha, and the verse before is repeated.",l:[
 ["הֲשִׁיבֵנוּ ה׳ אֵלֶיךָ וְנָשׁוּבָה, חַדֵּשׁ יָמֵינוּ כְּקֶדֶם.","Hashivenu Hashem eilecha v'nashuva, chadesh yameinu k'kedem.","Hashiveinu Hashem eilecho v'noshuvoh, chadeish yomeinu k'kedem.","Return us to You, Hashem, and we return; renew our days as of old.","Turn thou us unto thee, O Hashem, and we shall return; renew our days as of old."]]},
 MAARIV[10]];
-var SVC={maariv:MAARIV,mincha:MINCHA,shabbat:SHABBAT,shabbatam:SHABBAT_AM,shabbatmincha:SHABBAT_MINCHA,shacharit:SHACHARIT,rosh:RH,yk:YK,hallel:HALLEL,chanukah:CH,festival:FEST_AM,kiddush:KID,purim:PURIM,tisha:TISHA};var S=MAARIV;
-var NAMES={maariv:"Maariv service",mincha:"Mincha service",shabbat:"Friday night, Shabbat",shabbatam:"Shabbat morning and Musaf",shabbatmincha:"Shabbat Mincha",shacharit:"Shacharit, weekday morning",rosh:"Rosh Hashanah, Amidah and shofar",yk:"Yom Kippur",hallel:"Hallel",chanukah:"Chanukah",kiddush:"Kiddush, candles and Havdalah",purim:"Purim",tisha:"Tisha B'Av",festival:"Pesach, Shavuot, Sukkot: Amidah"};
+/* ===== Dictionary: [Hebrew, transliteration, English, note] ===== */
+var DICT=[
+["בָּרוּךְ","baruch","blessed","Begins most blessings. Bow at this word."],
+["אַתָּה","atah","You","Said to the Higher Power. Bow at it in the first blessing of the Amidah."],
+["ה׳","Hashem","the Name","The respectful way to say the holy four-letter name aloud."],
+["אֲדֹנָי","Adonai","my Master","Said in place of the holy name when reading Scripture."],
+["אֱלֹהֵינוּ","Eloheinu","our Higher Power",""],
+["אֱלֹהִים","Elohim","the Higher Power","A name for the Creator. Also means judges or powers."],
+["אֱלוֹהַּ","Eloha","the Higher Power","Singular form of Elohim."],
+["אֵל","El","Almighty","A short name for the Creator."],
+["יָהּ","Yah","Yah","Short form of the divine name. In Halleluyah, it means praise Yah."],
+["צְבָאוֹת","Tz'vaot","hosts, legions","As in Hashem Tz'vaot, Hashem of hosts."],
+["מֶלֶךְ","melech","king",""],
+["מַלְכֵּנוּ","malkeinu","our King",""],
+["מַלְכוּת","malchut","kingdom, sovereignty",""],
+["אָבִינוּ","avinu","our Father",""],
+["אָב","av","father",""],
+["אָבוֹת","avot","fathers, patriarchs","The first blessing of the Amidah is called Avot."],
+["אִמָּהוֹת","imahot","mothers, matriarchs","Added to the first blessing in some communities."],
+["אֲבוֹתֵינוּ","avoteinu","our fathers",""],
+["עוֹלָם","olam","world, universe, eternity","L'olam means forever."],
+["וָעֶד","va'ed","and ever","L'olam va'ed means forever and ever."],
+["אֲשֶׁר","asher","who, which, that",""],
+["קִדְּשָׁנוּ","kid'shanu","made us holy",""],
+["מִצְוָה","mitzvah","commandment","Plural: mitzvot."],
+["מִצְוֺת","mitzvot","commandments",""],
+["בְּמִצְוֺתָיו","b'mitzvotav","with His commandments",""],
+["וְצִוָּנוּ","v'tzivanu","and commanded us",""],
+["שְׁמַע","Sh'ma","hear, listen","The first word of the central declaration of faith."],
+["יִשְׂרָאֵל","Yisrael","Israel","Means one who wrestles with the Higher Power. Also the people and the land."],
+["אֶחָד","echad","one",""],
+["אָמֵן","amen","so be it, truly","Say it after a blessing to agree with it."],
+["תְּפִלָּה","t'filah","prayer",""],
+["עֲמִידָה","Amidah","standing","The silent standing prayer of the weekday, with 19 blessings."],
+["שְׁמוֹנֶה עֶשְׂרֵה","Shemoneh Esrei","eighteen","Another name for the Amidah."],
+["קַדִּישׁ","Kaddish","holy","A praise prayer said at the end of sections. Also said by mourners."],
+["קְדֻשָּׁה","Kedushah","sanctification","Said in the repetition of the Amidah. Rise on your toes at each Kadosh."],
+["קָדוֹשׁ","kadosh","holy",""],
+["קְדוֹשִׁים","k'doshim","holy ones",""],
+["שַׁבָּת","Shabbat","the Sabbath","The seventh day. Also called Shabbos in Ashkenazi speech."],
+["שָׁלוֹם","shalom","peace, hello, goodbye",""],
+["תּוֹרָה","Torah","teaching, the Five Books of Moses",""],
+["סֵפֶר","sefer","book, scroll",""],
+["סִדּוּר","siddur","prayer book",""],
+["מַחְזוֹר","machzor","festival prayer book","Used on Rosh Hashanah, Yom Kippur and the festivals."],
+["טַלִּית","tallit","prayer shawl",""],
+["צִיצִית","tzitzit","fringes","The knotted fringes on the corners of the tallit."],
+["תְּפִלִּין","t'filin","phylacteries","Small boxes with Scripture, worn on the arm and head at weekday morning prayer."],
+["מִנְיָן","minyan","prayer quorum of ten",""],
+["שַׁחֲרִית","Shacharit","morning service",""],
+["מִנְחָה","Mincha","afternoon service",""],
+["מַעֲרִיב","Maariv","evening service",""],
+["עַרְבִית","Arvit","evening service","Another name for Maariv."],
+["מוּסָף","Musaf","additional service","Said after the morning service on Shabbat and festivals."],
+["נְעִילָה","N'ilah","closing","The closing service of Yom Kippur."],
+["הַלֵּל","Hallel","praise","Psalms 113 to 118, said on festivals, Rosh Chodesh and Chanukah."],
+["הַלְלוּיָהּ","Halleluyah","praise Yah",""],
+["הַלְלוּ","hal'lu","praise!",""],
+["תְּהִלִּים","Tehillim","Psalms",""],
+["תְּהִלָּה","t'hilah","praise",""],
+["אַשְׁרֵי","ashrei","happy are, fortunate are","Psalm 145 begins with this word."],
+["בָּרְכוּ","Barchu","bless!","The call to prayer. Bow at this word."],
+["וְאָהַבְתָּ","v'ahavta","and you shall love",""],
+["לְבָבְךָ","l'vavcha","your heart",""],
+["נַפְשְׁךָ","nafshecha","your soul, your life",""],
+["מְאֹדֶךָ","m'odecha","your strength, your all",""],
+["מִי","mi","who",""],
+["כָמוֹכָה","chamocha","like You","Mi chamocha means who is like You."],
+["גָּאַל","ga'al","redeemed",""],
+["גְּאֻלָּה","g'ulah","redemption",""],
+["עֶרֶב","erev","evening, the eve of",""],
+["בֹּקֶר","boker","morning",""],
+["יוֹם","yom","day",""],
+["לַיְלָה","laila","night",""],
+["חַיִּים","chayim","life","L'chayim means to life."],
+["רַחֲמִים","rachamim","mercy, compassion",""],
+["חֶסֶד","chesed","kindness, loving kindness",""],
+["אֱמֶת","emet","truth",""],
+["אֱמוּנָה","emunah","faith, faithfulness",""],
+["תְּשׁוּבָה","t'shuvah","return, repentance",""],
+["סְלִיחָה","s'lichah","forgiveness, excuse me",""],
+["כַּפָּרָה","kapparah","atonement",""],
+["כִּפּוּר","Kippur","atonement",""],
+["שָׁנָה","shanah","year",""],
+["רֹאשׁ","rosh","head, beginning","Rosh Hashanah means head of the year."],
+["שׁוֹפָר","shofar","ram's horn",""],
+["תְּקִיעָה","t'kiah","long blast of the shofar",""],
+["שְׁבָרִים","sh'varim","broken blasts, three short",""],
+["תְּרוּעָה","t'ruah","alarm blast, nine very short",""],
+["חֲנֻכָּה","Chanukah","dedication","The eight day festival of lights."],
+["פּוּרִים","Purim","lots","The festival of Esther and Mordechai."],
+["מְגִלָּה","Megillah","scroll","Usually means the Scroll of Esther."],
+["פֶּסַח","Pesach","Passover",""],
+["מַצָּה","matzah","unleavened bread",""],
+["שָׁבוּעוֹת","Shavuot","weeks","The festival of the giving of the Torah."],
+["סֻכּוֹת","Sukkot","booths",""],
+["סֻכָּה","sukkah","booth, temporary hut",""],
+["הַבְדָּלָה","Havdalah","separation","The service that ends Shabbat."],
+["קִדּוּשׁ","Kiddush","sanctification","The blessing over wine that begins Shabbat and festivals."],
+["נֵר","ner","candle, light",""],
+["נֵרוֹת","nerot","candles, lights",""],
+["יַיִן","yayin","wine",""],
+["גֶּפֶן","gefen","vine, grapevine",""],
+["לֶחֶם","lechem","bread",""],
+["הַמּוֹצִיא","hamotzi","who brings forth","The blessing over bread."],
+["מָזוֹן","mazon","food, nourishment",""],
+["בִּרְכַּת","birkat","blessing of",""],
+["בְּרָכָה","bracha","blessing",""],
+["דָּוִד","David","David",""],
+["אַבְרָהָם","Avraham","Abraham",""],
+["יִצְחָק","Yitzchak","Isaac",""],
+["יַעֲקֹב","Ya'akov","Jacob",""],
+["מֹשֶׁה","Moshe","Moses",""],
+["אַהֲרֹן","Aharon","Aaron",""],
+["יְרוּשָׁלַיִם","Yerushalayim","Jerusalem",""],
+["יְרוּשָׁלָיִם","Yerushalayim","Jerusalem",""],
+["צִיּוֹן","Tzion","Zion",""],
+["מָשִׁיחַ","Mashiach","anointed one, Messiah",""],
+["כֹּהֵן","kohen","priest, descendant of Aaron",""],
+["לֵוִי","Levi","Levite",""],
+["מִקְדָּשׁ","mikdash","sanctuary, the Temple",""],
+["הַר","har","mountain",""],
+["בַּיִת","bayit","house",""],
+["עַם","am","people, nation",""],
+["גּוֹי","goy","nation","In prayer it means a nation, not an insult."],
+["מָגֵן","magen","shield","Magen Avraham means shield of Abraham."],
+["גְּבוּרָה","g'vurah","might, strength",""],
+["גָּדוֹל","gadol","great, big",""],
+["נוֹרָא","nora","awesome, awe-inspiring",""],
+["הוֹדוּ","hodu","give thanks",""],
+["מוֹדִים","modim","we give thanks","The blessing of thanks in the Amidah. Bow at the word."],
+["תּוֹדָה","todah","thanks, thank you",""],
+["שִׁיר","shir","song",""],
+["זָכְרֵנוּ","zochreinu","remember us","Added in the Ten Days of Repentance."],
+["כָּתְבֵנוּ","kotveinu","inscribe us",""],
+["חָתְמֵנוּ","chotmeinu","seal us",""],
+["עֲבוֹדָה","avodah","service, work, worship",""],
+["רָצוֹן","ratzon","favor, desire",""],
+["אָשַׁמְנוּ","ashamnu","we are guilty","The start of the confession. Tap your heart."],
+["חָטָאנוּ","chatanu","we have sinned",""],
+["וִדּוּי","vidui","confession",""],
+["חֵטְא","chet","sin",""],
+["עָוֹן","avon","iniquity, wrongdoing",""],
+["פֶּשַׁע","pesha","transgression, rebellion",""],
+["מְחַל","m'chal","pardon",""],
+["הוֹשִׁיעָה","hoshia","save",""],
+["הוֹשַׁעְנָא","hoshana","please save","Said at Sukkot."],
+["נָא","na","please, now",""],
+["אָנָּא","ana","please",""],
+["עֲנֵנוּ","aneinu","answer us",""],
+["שָׁמַיִם","shamayim","heavens, sky",""],
+["אֶרֶץ","eretz","earth, land",""],
+["מַיִם","mayim","water",""],
+["רוּחַ","ruach","wind, spirit",""],
+["גֶּשֶׁם","geshem","rain",""],
+["טַל","tal","dew",""],
+["נְשָׁמָה","n'shamah","soul, breath",""],
+["לֵב","lev","heart",""],
+["פֶּה","peh","mouth",""],
+["שְׂפָתַי","s'fatai","my lips",""],
+["שָׂפָה","safah","lip, language",""],
+["עֵינַיִם","einayim","eyes",""],
+["יָד","yad","hand",""],
+["שֵׁם","shem","name",""],
+["כָּבוֹד","kavod","glory, honor",""],
+["אֲנַחְנוּ","anachnu","we",""],
+["אֲנִי","ani","I",""],
+["לָנוּ","lanu","to us, for us",""],
+["עָלֵינוּ","aleinu","upon us, it is our duty","Also the name of the closing prayer."],
+["עַל","al","on, upon, for",""],
+["עִם","im","with",""],
+["כָּל","kol","all, every, voice","Kol can also mean voice."],
+["כִּי","ki","because, for, that",""],
+["לֹא","lo","no, not",""],
+["הוּא","hu","he, He",""],
+["הִיא","hi","she, it",""],
+["הֵם","hem","they",""],
+["זֶה","zeh","this",""],
+["זֹאת","zot","this (female)",""],
+["טוֹב","tov","good","Yom tov means good day, a festival. Mazal tov means good luck."],
+["חַג","chag","festival, holiday",""],
+["שָׂמֵחַ","sameach","happy, joyful","Chag sameach means happy festival."],
+["שִׂמְחָה","simchah","joy, a joyous event",""],
+["תִּקְוָה","tikvah","hope",""],
+["יְשׁוּעָה","y'shuah","salvation, rescue",""],
+["נֵס","nes","miracle",""],
+["נִסִּים","nisim","miracles",""],
+["נִפְלָאוֹת","nifla'ot","wonders",""],
+["שֶׁהֶחֱיָנוּ","shehecheyanu","who has kept us alive","The blessing for new and special times."],
+["וְקִיְּמָנוּ","v'kiy'manu","and sustained us",""],
+["וְהִגִּיעָנוּ","v'higianu","and brought us to",""],
+["זְמַן","z'man","time, season",""],
+["יִתְגַּדַּל","yitgadal","may it be magnified","The first word of the Kaddish."],
+["שְׁמֵהּ","sh'mei","His name (Aramaic)",""],
+["רַבָּא","rabba","great (Aramaic)",""],
+["יְהֵא","y'hei","may it be (Aramaic)",""],
+["עֹשֶׂה","oseh","maker, who makes","Oseh shalom means who makes peace."],
+["בִּמְרוֹמָיו","bimromav","in His heights",""],
+["וְאִמְרוּ","v'imru","and say",""],
+["רַב","rav","master, great, rabbi",""],
+["רַבִּי","rabbi","my master, rabbi",""],
+["גַּבַּאי","gabbai","synagogue officer","Organizes who is called to the Torah."],
+["חַזָּן","chazzan","cantor, prayer leader",""],
+["עֲלִיָּה","aliyah","going up","Being called to the Torah, or moving to Israel."],
+["הַגְבָּהָה","hagbah","lifting","Lifting the Torah scroll for all to see."],
+["גְּלִילָה","g'lilah","rolling, dressing the Torah",""],
+["פָּרָשָׁה","parashah","weekly Torah portion",""],
+["הַפְטָרָה","haftarah","prophetic reading",""],
+["יִזְכּוֹר","Yizkor","may He remember","The memorial prayer for the departed."],
+["שִׁבְעָה","shiva","seven","The seven days of mourning."],
+["מִקְוֶה","mikveh","ritual bath",""],
+["כָּשֵׁר","kasher","fit, kosher",""],
+["סוֹפֵר","sofer","scribe",""],
+["מְזוּזָה","mezuzah","doorpost scroll",""],
+["לוּלָב","lulav","palm branch","Held with the etrog at Sukkot."],
+["אֶתְרוֹג","etrog","citron",""],
+["תַּשְׁלִיךְ","tashlich","you shall cast","The Rosh Hashanah custom of casting away sins by flowing water."],
+["נִדְרֵי","nidrei","vows of","Kol Nidrei means all vows."],
+["קָרְבָּן","korban","offering",""],
+["שְׁכִינָה","Shechinah","divine presence",""],
+["סְגֻלָּה","s'gulah","treasure, treasured",""],
+["כַּלָּה","kalah","bride",""],
+["דּוֹדִי","dodi","my beloved",""],
+["לְכָה","l'cha","come",""],
+["בּוֹאִי","bo'i","come (to a woman)","Said to Shabbat the bride in Lecha Dodi."],
+["לִקְרַאת","likrat","toward, to greet",""],
+["תִּפְאֶרֶת","tiferet","splendor, beauty",""],
+["עֲטֶרֶת","ateret","crown",""],
+["וַיְכֻלּוּ","vay'chulu","and they were completed","Said on Friday night about the finishing of creation."],
+["בְּרֵאשִׁית","b'reshit","in the beginning",""],
+["מַעֲשֶׂה","ma'aseh","deed, work",""],
+["זֵכֶר","zecher","remembrance",""],
+["זִכָּרוֹן","zikaron","remembrance, memorial",""],
+["יְצִיאַת","y'tzi'at","going out of",""],
+["מִצְרַיִם","Mitzrayim","Egypt",""],
+["חֵרוּת","cheirut","freedom",""],
+["מוֹעֲדִים","mo'adim","appointed times, festivals",""],
+["אוֹר","or","light",""],
+["חֹשֶׁךְ","choshech","darkness",""],
+["תָּמִיד","tamid","always, continually",""],
+["סֶלָה","selah","always, forever","A word marking a pause or emphasis in Psalms."],
+["יַעֲלֶה","ya'aleh","may it rise","Ya'aleh v'yavo is added on festivals and Rosh Chodesh."],
+["וְיָבֹא","v'yavo","and may it come",""],
+["הַקָּדוֹשׁ","hakadosh","the Holy One",""],
+["בָּרוּךְ הוּא","baruch hu","blessed is He","HaKadosh Baruch Hu means the Holy One, blessed is He."],
+["כּוֹרְעִים","kor'im","bending the knee","In Aleinu: va'anachnu kor'im, we bend the knee."],
+["מִשְׁתַּחֲוִים","mishtachavim","bowing down",""],
+["הַיּוֹם","hayom","today, this day",""],
+["יִמְלֹךְ","yimloch","shall reign","Yimloch Hashem l'olam, Hashem reigns forever."],
+["הַמֶּלֶךְ","hamelech","the King",""],
+["עֵץ","etz","tree, wood","Etz chayim means tree of life."],
+["אָדָם","adam","human being, person",""],
+["אָרוֹן","aron","ark, chest","The Holy Ark holds the Torah scrolls."],
+["חַסְדּוֹ","chasdo","His kindness",""],
+["חֲנוּן","chanun","gracious",""],
+["רַחוּם","rachum","compassionate",""],
+["אֶרֶךְ אַפַּיִם","erech apayim","slow to anger",""],
+["תַּחֲנוּן","tachanun","supplication","Prayers of pleading said after the Amidah on ordinary weekdays."],
+["סְלִיחוֹת","s'lichot","forgiveness prayers","Prayers said before and during the High Holy Days."]
+];
+
+/* ===== Hebrew letters and vowels ===== */
+var LETTERS=[["א","aleph","silent, carries a vowel"],["ב","bet","b, or v without a dot"],["ג","gimel","g"],["ד","dalet","d"],["ה","hey","h"],["ו","vav","v, or a vowel o or oo"],["ז","zayin","z"],["ח","chet","ch, like in Bach"],["ט","tet","t"],["י","yod","y, or a vowel ee"],["כ ך","kaf","k, or ch without a dot. ך at the end"],["ל","lamed","l"],["מ ם","mem","m. ם at the end"],["נ ן","nun","n. ן at the end"],["ס","samech","s"],["ע","ayin","silent, carries a vowel"],["פ ף","pe","p, or f without a dot. ף at the end"],["צ ץ","tzadi","ts. ץ at the end"],["ק","kuf","k"],["ר","resh","r"],["שׁ שׂ","shin, sin","sh with the right dot, s with the left dot"],["ת","tav","t"]];
+var VOWELS=[["◌ָ","kamatz","ah (oh in Ashkenazi)"],["◌ַ","patach","ah"],["◌ֶ","segol","eh"],["◌ֵ","tzere","ay or eh (ei in Ashkenazi)"],["◌ִ","chirik","ee"],["◌ֹ","cholam","oh (oy in Ashkenazi)"],["◌ֻ","kubutz","oo"],["וּ","shuruk","oo"],["◌ְ","sh'va","a very short e, or silent"],["◌ֲ","chataf patach","a very short ah"],["◌ֱ","chataf segol","a very short eh"],["◌ּ","dagesh","a dot that hardens the letter, or doubles it"]];
+
+/* ===== Daily blessings service ===== */
+var HAMOTZI=["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ.","Baruch atah Hashem Eloheinu melech ha'olam, hamotzi lechem min ha'aretz.","Boruch atoh Hashem Eloheinu melech ho'olom, hamoitzi lechem min ho'oretz.","Blessed are You, Hashem our God, King of the universe, who brings forth bread from the earth.","Blessed art thou, O Hashem our God, King of the universe, who bringest forth bread from the earth."];
+var MEZONOT=["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא מִינֵי מְזוֹנוֹת.","Baruch atah Hashem Eloheinu melech ha'olam, borei minei m'zonot.","Boruch atoh Hashem Eloheinu melech ho'olom, boirei minei m'zoinos.","Blessed are You, Hashem our God, King of the universe, who creates various kinds of nourishment. (Cake, pasta, cereal)","Blessed art thou, O Hashem our God, King of the universe, who createst various kinds of nourishment. (Cake, pasta, cereal)"];
+var HAETZ=["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הָעֵץ.","Baruch atah Hashem Eloheinu melech ha'olam, borei p'ri ha'etz.","Boruch atoh Hashem Eloheinu melech ho'olom, boirei p'ri ho'eitz.","Blessed are You, Hashem our God, King of the universe, who creates the fruit of the tree. (Fruit that grows on trees)","Blessed art thou, O Hashem our God, King of the universe, who createst the fruit of the tree. (Fruit that grows on trees)"];
+var HAADAMA=["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הָאֲדָמָה.","Baruch atah Hashem Eloheinu melech ha'olam, borei p'ri ha'adama.","Boruch atoh Hashem Eloheinu melech ho'olom, boirei p'ri ho'adomoh.","Blessed are You, Hashem our God, King of the universe, who creates the fruit of the ground. (Vegetables)","Blessed art thou, O Hashem our God, King of the universe, who createst the fruit of the ground. (Vegetables)"];
+var SHEHAKOL=["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ.","Baruch atah Hashem Eloheinu melech ha'olam, shehakol nih'yeh bidvaro.","Boruch atoh Hashem Eloheinu melech ho'olom, shehakoil nih'yeh bidvoroi.","Blessed are You, Hashem our God, King of the universe, by whose word everything came to be. (Meat, fish, water, drinks)","Blessed art thou, O Hashem our God, King of the universe, by whose word all things come into being. (Meat, fish, water, drinks)"];
+var DAILY=[
+{t:"Asher Yatzar, after the restroom",c:"Say after using the restroom, and in the morning prayers.",l:[
+["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר יָצַר אֶת הָאָדָם בְּחָכְמָה, וּבָרָא בוֹ נְקָבִים נְקָבִים, חֲלוּלִים חֲלוּלִים. גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ, שֶׁאִם יִפָּתֵחַ אֶחָד מֵהֶם, אוֹ יִסָּתֵם אֶחָד מֵהֶם, אִי אֶפְשַׁר לְהִתְקַיֵּם וְלַעֲמוֹד לְפָנֶיךָ. בָּרוּךְ אַתָּה ה׳, רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת.","Baruch atah Hashem Eloheinu melech ha'olam, asher yatzar et ha'adam b'chochma, uvara vo n'kavim n'kavim, chalulim chalulim. Galui v'yadua lifnei chisei ch'vodecha, she'im yipatei'ach echad meihem, o yisatem echad meihem, i efshar l'hitkayem v'la'amod l'fanecha. Baruch atah Hashem, rofei chol basar umafli la'asot.","Boruch atoh Hashem Eloheinu melech ho'olom, asher yotzar es ho'odom b'chochmoh, uvoro vo n'kovim n'kovim, chalulim chalulim. Golui v'yodua lifnei chisei ch'vodecho, she'im yipoteiach echod meihem, oy yisoseim echod meihem, i efshar l'hiskayeim v'la'amod l'fonecho. Boruch atoh Hashem, rofei chol bosor umafli la'asos.","Blessed are You, Hashem our God, King of the universe, who formed the human being with wisdom and created within it many openings and cavities. It is revealed and known before Your glorious throne that if one of them were opened, or one of them were blocked, it would be impossible to survive and stand before You. Blessed are You, Hashem, who heals all flesh and acts wondrously.","Blessed art thou, O Hashem our God, King of the universe, who hast formed man in wisdom and created in him many orifices and cavities. It is well known before thy throne of glory that if one of them be opened, or one of them be closed, it would be impossible to exist and to stand before thee. Blessed art thou, O Hashem, who healest all flesh and doest wondrously."]]},
+{t:"Blessings before eating and drinking",c:"Say before the first bite or sip. Wash hands first before bread. Choose the line that fits the food.",l:[HAMOTZI,MEZONOT,WINE,HAETZ,HAADAMA,SHEHAKOL]},
+{t:"Shehecheyanu, new things and special times",c:"Say on a festival, on tasting a new season's fruit, on wearing something new, or on a first.",l:[RH[10].l[1]]},
+{t:"Birkat Hamazon, Zimun",c:"Grace after meals. With three or more, the leader invites the others. Alone, begin at the first blessing.",l:[
+["רַבּוֹתַי נְבָרֵךְ.","Rabotai n'varech.","Rabosai n'vorech.","Friends, let us bless.","Gentlemen, let us say grace."],
+["יְהִי שֵׁם ה׳ מְבֹרָךְ מֵעַתָּה וְעַד עוֹלָם.","Y'hi shem Hashem m'vorach me'ata v'ad olam.","Y'hi sheim Hashem m'vorach mei'atoh v'ad olom.","May the name of Hashem be blessed from now and forever.","Blessed be the name of Hashem from this time forth and for evermore."],
+["נְבָרֵךְ אֱלֹהֵינוּ שֶׁאָכַלְנוּ מִשֶּׁלּוֹ.","N'varech Eloheinu she'achalnu mishelo.","N'vorech Eloheinu she'achalnu mishelo.","Let us bless our God, whose food we have eaten.","Let us bless our God, of whose bounty we have eaten."],
+["בָּרוּךְ אֱלֹהֵינוּ שֶׁאָכַלְנוּ מִשֶּׁלּוֹ וּבְטוּבוֹ חָיִינוּ.","Baruch Eloheinu she'achalnu mishelo uv'tuvo chayinu.","Boruch Eloheinu she'achalnu mishelo uv'tuvo chayinu.","Blessed is our God, whose food we have eaten and by whose goodness we live.","Blessed be our God, of whose bounty we have eaten and through whose goodness we live."]]},
+{t:"Birkat Hamazon, the first blessing",c:"The blessing for the food. The middle blessings are in your siddur.",l:[
+["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַזָּן אֶת הָעוֹלָם כֻּלּוֹ בְּטוּבוֹ בְּחֵן בְּחֶסֶד וּבְרַחֲמִים, הוּא נוֹתֵן לֶחֶם לְכָל בָּשָׂר כִּי לְעוֹלָם חַסְדּוֹ. וּבְטוּבוֹ הַגָּדוֹל תָּמִיד לֹא חָסַר לָנוּ וְאַל יֶחְסַר לָנוּ מָזוֹן לְעוֹלָם וָעֶד, בַּעֲבוּר שְׁמוֹ הַגָּדוֹל, כִּי הוּא אֵל זָן וּמְפַרְנֵס לַכֹּל וּמֵטִיב לַכֹּל וּמֵכִין מָזוֹן לְכָל בְּרִיּוֹתָיו אֲשֶׁר בָּרָא. בָּרוּךְ אַתָּה ה׳, הַזָּן אֶת הַכֹּל.","Baruch atah Hashem Eloheinu melech ha'olam, hazan et ha'olam kulo b'tuvo b'chen b'chesed uv'rachamim, hu noten lechem l'chol basar ki l'olam chasdo. Uv'tuvo hagadol tamid lo chasar lanu v'al yechsar lanu mazon l'olam va'ed, ba'avur sh'mo hagadol, ki hu El zan um'farnes lakol umeitiv lakol umeichin mazon l'chol briyotav asher bara. Baruch atah Hashem, hazan et hakol.","Boruch atoh Hashem Eloheinu melech ho'olom, hozon es ho'olom kulo b'tuvo b'chein b'chesed uv'rachamim, hu noisein lechem l'chol bosor ki l'olom chasdo. Uv'tuvo hagodol tomid lo chosar lonu v'al yechsar lonu mozon l'olom vo'ed, ba'avur sh'mo hagodol, ki hu Eil zon um'farneis lakoil umeitiv lakoil umeichin mozon l'chol briyosov asher boro. Boruch atoh Hashem, hozon es hakoil.","Blessed are You, Hashem our God, King of the universe, who feeds the whole world with His goodness, with grace, kindness and mercy. He gives food to all flesh, for His kindness is forever. Through His great goodness we have never lacked, and may we never lack, food, for the sake of His great name. For He is Almighty who feeds and sustains all, does good to all, and prepares food for all the creatures He created. Blessed are You, Hashem, who feeds all.","Blessed art thou, O Hashem our God, King of the universe, who feedest the whole world with thy goodness, with grace, with lovingkindness and with mercy. He giveth food to all flesh, for his mercy endureth for ever. Through his great goodness food hath never failed us, and may it not fail us for ever, for his great name's sake. For he is El who feedeth and sustaineth all, and doeth good to all, and prepareth food for all his creatures which he hath created. Blessed art thou, O Hashem, who feedest all."]]},
+{t:"Birkat Hamazon, the closings",c:"The second, third and fourth blessings end with these lines. Read the long middle paragraphs from your siddur.",l:[
+["וְעַל הַכֹּל ה׳ אֱלֹהֵינוּ אֲנַחְנוּ מוֹדִים לָךְ וּמְבָרְכִים אוֹתָךְ, יִתְבָּרַךְ שִׁמְךָ בְּפִי כָּל חַי תָּמִיד לְעוֹלָם וָעֶד. כַּכָּתוּב: וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ אֶת ה׳ אֱלֹהֶיךָ עַל הָאָרֶץ הַטֹּבָה אֲשֶׁר נָתַן לָךְ. בָּרוּךְ אַתָּה ה׳, עַל הָאָרֶץ וְעַל הַמָּזוֹן.","V'al hakol Hashem Eloheinu anachnu modim lach um'varchim otach, yitbarach shimcha b'fi chol chai tamid l'olam va'ed. Kakatuv: v'achalta v'savata uveirachta et Hashem Elohecha al ha'aretz hatova asher natan lach. Baruch atah Hashem, al ha'aretz v'al hamazon.","V'al hakoil Hashem Eloheinu anachnu moidim loch um'vorchim oisoch, yisborach shimcho b'fi chol chai tomid l'olom vo'ed. Kakosuv: v'achalto v'sovoto uveirachto es Hashem Elohecho al ho'oretz hatovoh asher nosan loch. Boruch atoh Hashem, al ho'oretz v'al hamozoin.","For everything, Hashem our God, we thank You and bless You. May Your name be blessed by every living being, always, forever and ever. As it is written: You shall eat and be satisfied, and bless Hashem your God for the good land He gave you. Blessed are You, Hashem, for the land and for the food.","And for all, O Hashem our God, we thank thee and bless thee; blessed be thy name by the mouth of all living continually and for ever. As it is written: When thou hast eaten and art satisfied, then thou shalt bless Hashem thy God for the good land which he hath given thee. Blessed art thou, O Hashem, for the land and for the food."],
+["בָּרוּךְ אַתָּה ה׳, בּוֹנֵה בְרַחֲמָיו יְרוּשָׁלָיִם. אָמֵן.","Baruch atah Hashem, boneh v'rachamav Yerushalayim. Amen.","Boruch atoh Hashem, boneh v'rachamov Yerusholayim. Omein.","Blessed are You, Hashem, who in His mercy rebuilds Jerusalem. Amen.","Blessed art thou, O Hashem, who in thy compassion rebuildest Jerusalem. Amen."],
+["בָּרוּךְ אַתָּה ה׳, הַטּוֹב וְהַמֵּטִיב.","Baruch atah Hashem, hatov v'hameitiv.","Boruch atoh Hashem, hatoiv v'hameitiv.","Blessed are You, Hashem, who is good and does good.","Blessed art thou, O Hashem, who art good and dost good to all."],
+MAARIV[9].l[2]]},
+{t:"Tefilat Haderech, the traveler's prayer",c:"Say once at the start of a journey, after leaving the city.",l:[
+["יְהִי רָצוֹן מִלְּפָנֶיךָ ה׳ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, שֶׁתּוֹלִיכֵנוּ לְשָׁלוֹם וְתַצְעִידֵנוּ לְשָׁלוֹם וְתַדְרִיכֵנוּ לְשָׁלוֹם, וְתַגִּיעֵנוּ לִמְחוֹז חֶפְצֵנוּ לְחַיִּים וּלְשִׂמְחָה וּלְשָׁלוֹם. וְתַצִּילֵנוּ מִכַּף כָּל אוֹיֵב וְאוֹרֵב וְלִסְטִים וְחַיּוֹת רָעוֹת בַּדֶּרֶךְ, וּמִכָּל מִינֵי פֻּרְעָנֻיּוֹת הַמִּתְרַגְּשׁוֹת לָבוֹא לָעוֹלָם. וְתִשְׁלַח בְּרָכָה בְּמַעֲשֵׂה יָדֵינוּ, וְתִתְּנֵנוּ לְחֵן וּלְחֶסֶד וּלְרַחֲמִים בְּעֵינֶיךָ וּבְעֵינֵי כָל רוֹאֵינוּ, וְתִשְׁמַע קוֹל תַּחֲנוּנֵינוּ, כִּי אֵל שׁוֹמֵעַ תְּפִלָּה וְתַחֲנוּן אָתָּה. בָּרוּךְ אַתָּה ה׳, שׁוֹמֵעַ תְּפִלָּה.","Y'hi ratzon mil'fanecha Hashem Eloheinu v'Elohei avoteinu, shetolicheinu l'shalom v'tatzideinu l'shalom v'tadricheinu l'shalom, v'tagi'einu limchoz cheftzeinu l'chayim ul'simcha ul'shalom. V'tatzileinu mikaf kol oyev v'oreiv v'listim v'chayot ra'ot baderech, umikol minei pur'anuyot hamitragshot lavo la'olam. V'tishlach bracha b'ma'aseh yadeinu, v'titneinu l'chen ul'chesed ul'rachamim b'einecha uv'einei chol ro'einu, v'tishma kol tachanuneinu, ki El shomei'a t'fila v'tachanun atah. Baruch atah Hashem, shomei'a t'fila.","Y'hi rotzon mil'fonecho Hashem Eloheinu v'Elohei avoseinu, shetolicheinu l'sholom v'tatzideinu l'sholom v'tadricheinu l'sholom, v'tagi'einu limchoz cheftzeinu l'chayim ul'simchoh ul'sholom. V'tatzileinu mikaf kol oyeiv v'oreiv v'listim v'chayos ro'os baderech, umikol minei pur'onuyos hamisragshos lovo lo'olom. V'tishlach brochoh b'ma'aseh yodeinu, v'titneinu l'chein ul'chesed ul'rachamim b'einecho uv'einei chol ro'einu, v'tishma koil tachanuneinu, ki Eil shomei'a t'filoh v'tachanun atoh. Boruch atoh Hashem, shomei'a t'filoh.","May it be Your desire, Hashem our God and God of our fathers, to lead us in peace, direct our steps in peace, guide us in peace, and bring us to our destination in life, joy and peace. Rescue us from every enemy and ambush, from robbers and wild animals on the road, and from every kind of trouble that comes to the world. Send blessing on the work of our hands, and let us find grace, kindness and mercy in Your eyes and the eyes of all who see us. Hear the voice of our pleading, for You are Almighty who hears prayer and pleading. Blessed are You, Hashem, who hears prayer.","May it be thy will, O Hashem our God and God of our fathers, that thou lead us in peace and direct our steps in peace, and guide us in peace, and cause us to reach our desired destination in life, gladness and peace. Deliver us from the hand of every enemy and ambush by the way, and from all manner of punishments that assemble to come upon the earth. Send blessing upon the work of our hands, and grant us grace, lovingkindness and mercy in thine eyes and in the eyes of all who behold us. Hear the voice of our supplication, for thou art El who hearest prayer and supplication. Blessed art thou, O Hashem, who hearest prayer."]]},
+{t:"Bedtime Shema, Hamapil",c:"Say in bed before sleeping. Many add the full bedtime Shema from the siddur.",l:[
+["בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַמַּפִּיל חֶבְלֵי שֵׁנָה עַל עֵינָי וּתְנוּמָה עַל עַפְעַפָּי. וִיהִי רָצוֹן מִלְּפָנֶיךָ ה׳ אֱלֹהַי וֵאלֹהֵי אֲבוֹתַי, שֶׁתַּשְׁכִּיבֵנִי לְשָׁלוֹם וְתַעֲמִידֵנִי לְשָׁלוֹם. בָּרוּךְ אַתָּה ה׳, הַמֵּאִיר לָעוֹלָם כֻּלּוֹ בִּכְבוֹדוֹ.","Baruch atah Hashem Eloheinu melech ha'olam, hamapil chevlei sheina al einai ut'numa al af'apai. Vihi ratzon mil'fanecha Hashem Elohai v'Elohei avotai, shetashkiveini l'shalom v'ta'amideini l'shalom. Baruch atah Hashem, hame'ir la'olam kulo bichvodo.","Boruch atoh Hashem Eloheinu melech ho'olom, hamapil chevlei sheinoh al einoi ut'numoh al af'apoi. Vihi rotzon mil'fonecho Hashem Elohai v'Elohei avosai, shetashkiveini l'sholom v'ta'amideini l'sholom. Boruch atoh Hashem, hame'ir lo'olom kulo bichvoido.","Blessed are You, Hashem our God, King of the universe, who lets the bonds of sleep fall on my eyes and slumber on my eyelids. May it be Your desire, Hashem my God and God of my fathers, to lay me down in peace and raise me up in peace. Blessed are You, Hashem, who lights up the whole world with His glory.","Blessed art thou, O Hashem our God, King of the universe, who makest the bands of sleep to fall upon mine eyes and slumber upon mine eyelids. May it be thy will, O Hashem my God and God of my fathers, to lay me down in peace and raise me up in peace. Blessed art thou, O Hashem, who givest light to the whole world with thy glory."]]},
+MAARIV[1],
+{t:"Bedtime, Beyadecha afkid ruchi",c:"The last words before sleep.",l:[
+["בְּיָדְךָ אַפְקִיד רוּחִי, פָּדִיתָ אוֹתִי ה׳ אֵל אֱמֶת.","B'yadcha afkid ruchi, padita oti Hashem El emet.","B'yodcho afkid ruchi, podisoh osi Hashem Eil emes.","Into Your hand I entrust my spirit; You have redeemed me, Hashem, Almighty of truth.","Into thy hand I commit my spirit; thou hast redeemed me, O Hashem, thou El of truth."]]},
+{t:"Prayer for the State of Israel",c:"The opening of the prayer said on Shabbat. Continue in your siddur.",l:[
+["אָבִינוּ שֶׁבַּשָּׁמַיִם, צוּר יִשְׂרָאֵל וְגוֹאֲלוֹ, בָּרֵךְ אֶת מְדִינַת יִשְׂרָאֵל, רֵאשִׁית צְמִיחַת גְּאֻלָּתֵנוּ. הָגֵן עָלֶיהָ בְּאֶבְרַת חַסְדֶּךָ, וּפְרוֹשׂ עָלֶיהָ סֻכַּת שְׁלוֹמֶךָ, וּשְׁלַח אוֹרְךָ וַאֲמִתְּךָ לְרָאשֶׁיהָ, שָׂרֶיהָ וְיוֹעֲצֶיהָ, וְתַקְּנֵם בְּעֵצָה טוֹבָה מִלְּפָנֶיךָ.","Avinu shebashamayim, Tzur Yisrael v'go'alo, bareich et m'dinat Yisrael, reishit tz'michat g'ulatenu. Hagen aleha b'evrat chasdecha, ufros aleha sukkat sh'lomecha, ush'lach orcha va'amitcha l'rosheha, sareha v'yo'atzeha, v'taknem b'eitza tova mil'fanecha.","Ovinu shebashomayim, Tzur Yisroel v'go'olo, boreich es m'dinas Yisroel, reishis tz'michas g'ulosainu. Hogein oleho b'evras chasdecho, ufros oleho sukkas sh'lomecho, ush'lach orcho va'amisecho l'rosheho, soreho v'yo'atzeho, v'taknem b'eitzoh toivoh mil'fonecho.","Our Father in heaven, Rock and Redeemer of Israel, bless the State of Israel, the beginning of the flowering of our redemption. Shield it under the wings of Your kindness and spread over it the shelter of Your peace. Send Your light and Your truth to its leaders, ministers and advisers, and direct them with good counsel from before You.","Our Father in heaven, Rock and Redeemer of Israel, bless the State of Israel, the beginning of the sprouting of our redemption. Shield it beneath the wings of thy lovingkindness, and spread over it the tabernacle of thy peace. Send thy light and thy truth to its leaders, ministers and counselors, and direct them with good counsel before thee."]]}
+];
+
+var SVC={daily:DAILY,maariv:MAARIV,mincha:MINCHA,shabbat:SHABBAT,shabbatam:SHABBAT_AM,shabbatmincha:SHABBAT_MINCHA,shacharit:SHACHARIT,rosh:RH,yk:YK,hallel:HALLEL,chanukah:CH,festival:FEST_AM,kiddush:KID,purim:PURIM,tisha:TISHA};var S=MAARIV;
+var NAMES={daily:"Daily blessings",maariv:"Maariv service",mincha:"Mincha service",shabbat:"Friday night, Shabbat",shabbatam:"Shabbat morning and Musaf",shabbatmincha:"Shabbat Mincha",shacharit:"Shacharit, weekday morning",rosh:"Rosh Hashanah, Amidah and shofar",yk:"Yom Kippur",hallel:"Hallel",chanukah:"Chanukah",kiddush:"Kiddush, candles and Havdalah",purim:"Purim",tisha:"Tisha B'Av",festival:"Pesach, Shavuot, Sukkot: Amidah"};
 var SEP=[["chasadim","ḥasadim"],["chasdei","ḥasdei"],["chesed","ḥesed"],["chayim","ḥayim"],["m'chayeh","m'ḥayeh"],["hachayot","haḥayot"],["chayeichon","ḥayeichon"],["chayei","ḥayei"],["Echad","Eḥad"],["chen","ḥen"],["rachamim","raḥamim"],["nechemata","neḥemata"],["tushb'chata","tushb'ḥata"],["yishtabach","yishtabaḥ"],["haruach","haruaḥ"],["Yitzchak","Yitzḥak"],["matzmi'ach","matzmiaḥ"],["shabei'ach","shabeiaḥ"],["l'olam","l'ʿolam"],["va'ed","vaʿed"],["elyon","ʿelyon"],["ma'an","maʿan"],["Ya'akov","Yaʿaqov"],["ya'aseh","yaʿaseh"],["amecha","ʿamecha"],["amo ","ʿamo "],["ba'al","baʿal"],["ba'agala","baʿagala"],["da'amiran","daʿamiran"],["Sh'ma","Shemaʿ"],["Oseh","ʿOseh"],["oseh","ʿoseh"],["ozer","ʿozer"],["Aleinu","ʿAleinu"],["aleinu","ʿaleinu"],[" al "," ʿal "]];
 function sep(s){SEP.forEach(function(p){s=s.split(p[0]).join(p[1]);});return s;}
 /* Added text: the bowing line of Aleinu and the opening of Modim */
@@ -558,7 +903,7 @@ function rulesFor(sec,x){return RULES.filter(function(R){return (!R.s||R.s.test(
 function hp(s){return s.replace(/\bGod\b/g,"Higher Power");}
 
 /* Settings */
-var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft"};
+var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true};
 try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");for(var k in sv){if(k!=="i")st[k]=sv[k];}}catch(x){}
 if(!SVC[st.sv])st.sv="maariv";S=SVC[st.sv];
 function save(){try{localStorage.setItem("maariv-state",JSON.stringify(st));}catch(x){}}
@@ -619,6 +964,8 @@ var rs=rulesFor(sec,x),h="";
 if(st.he){var a=markup(x[0],rs);h+='<p class="he'+(a.indexOf('class="mv')>=0?" hasmv":"")+'" lang="he" dir="rtl">'+a+'</p>';}
 if(st.tr){var b=markup(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]),rs);h+='<p class="tr'+(b.indexOf('class="mv')>=0?" hasmv":"")+'">'+b+'</p>';}
 if(st.en){var c=markup(hp(st.e===1?x[3]:x[4]),rs);h+='<p class="en'+(c.indexOf('class="mv')>=0?" hasmv":"")+'">'+c+'</p>';}
+if(st.lang!=="off"&&st.en){var et=hp(st.e===1?x[3]:x[4]),ck=TXC["en>"+st.lang+"|"+et],rt=RTLS[st.lang]?' dir="rtl"':'';h+=ck?'<p class="tx" lang="'+st.lang+'"'+rt+'>'+esc(ck)+'</p>':'<p class="tx ph" lang="'+st.lang+'"'+rt+' data-t="'+esc(et).replace(/"/g,"&quot;")+'">…</p>';}
+if(st.aud)h='<button class="say" data-say="'+hkey(x[0]).replace(/"/g,"")+'" aria-label="Listen">🔊</button>'+h;
 return '<div class="blk">'+h+'</div>';}
 function secHTML(sec,n){return '<section class="sec" id="sec'+n+'"><h2>'+esc(sec.t)+'</h2><div class="cue">'+esc(sec.c)+'</div>'+sec.l.map(function(x){return lineHTML(x,sec);}).join("")+'</section>';}
 function render(){
@@ -643,17 +990,23 @@ document.querySelectorAll("[data-"+z[0]+"]").forEach(function(b){var v=b.dataset
 if(z[0]==="show")on=!!st[v];else if(z[0]==="p"||z[0]==="e")on=+v===st[z[0]];else if(z[0]==="mv")on=String(st.mv)===v;else on=v===st[z[0]];
 b.classList.toggle("on",on);});});
 $("fit").classList.toggle("on",st.fit);
-scene();applyBg();fitNow();
+$("lang").value=st.lang;document.querySelectorAll("[data-aud]").forEach(function(b){b.classList.toggle("on",String(st.aud)===b.dataset.aud);});
+scene();applyBg();fitNow();fillTx();
 }
 function go(n){if(n<0||n>=S.length)return;st.i=n;render();window.scrollTo(0,0);}
 
 /* Toast for tapping a highlighted word */
 var tt=null;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},3200);}
-txt.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest(".mv");if(m){var k=K[m.dataset.k];toast(k.i+"  "+k.l.charAt(0).toUpperCase()+k.l.slice(1)+". "+k.d);}});
+txt.addEventListener("click",function(e){var t=e.target;
+var sb=t.closest&&t.closest(".say");if(sb){say(sb.dataset.say,"he-IL");return;}
+var er=t.closest&&t.closest(".tx.err");if(er){er.textContent="…";er.classList.remove("err");er.classList.add("ph");enq(er);return;}
+var pp=t.closest&&t.closest("p.he,p.tr");if(!pp)return;var w=wordAt(e),m=t.closest(".mv");
+if(w){showWord(w,m);return;}
+if(m){var k=K[m.dataset.k];toast(k.i+"  "+k.l.charAt(0).toUpperCase()+k.l.slice(1)+". "+k.d);}});
 
 /* Print, email and download */
-var CSS_OUT='body{font-family:Georgia,serif;color:#111;margin:24px;max-width:760px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}.cue{font-style:italic;font-size:12px;color:#444;margin:0 0 8px}.he{direction:rtl;text-align:right;font-size:20px;line-height:1.8;margin:0 0 4px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.tr{font-weight:bold;font-size:14px;margin:0 0 2px}.en{font-size:13px;margin:0}.blk{margin:0 0 10px;page-break-inside:avoid}.mv{background:#ffe9a8;border-bottom:2px solid #b07800}.mv::after{content:" [" attr(data-i) " " attr(data-l) "]";font-size:10px;font-weight:bold;color:#7a4c00;font-family:system-ui,sans-serif}.foot{margin-top:24px;font-size:11px;color:#555}';
+var CSS_OUT='.tx{font-size:14px;color:#222;margin:0 0 6px}.tx.ph,.say{display:none}body{font-family:Georgia,serif;color:#111;margin:24px;max-width:760px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}.cue{font-style:italic;font-size:12px;color:#444;margin:0 0 8px}.he{direction:rtl;text-align:right;font-size:20px;line-height:1.8;margin:0 0 4px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.tr{font-weight:bold;font-size:14px;margin:0 0 2px}.en{font-size:13px;margin:0}.blk{margin:0 0 10px;page-break-inside:avoid}.mv{background:#ffe9a8;border-bottom:2px solid #b07800}.mv::after{content:" [" attr(data-i) " " attr(data-l) "]";font-size:10px;font-weight:bold;color:#7a4c00;font-family:system-ui,sans-serif}.foot{margin-top:24px;font-size:11px;color:#555}';
 function docBody(){var title=NAMES[st.sv]||"Service";return '<h1>'+esc(title)+'</h1><div class="cue">Siddur on Screen. Hebrew, transliteration and English. Highlighted words show when to bow, bend or rise.</div>'+S.map(secHTML).join("")+'<div class="foot">Open the app: '+location.href.split("#")[0]+'</div>';}
 function fullDoc(){var title=NAMES[st.sv]||"Service";return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+CSS_OUT+'</style></head><body>'+docBody()+'</body></html>';}
 function fname(){return (NAMES[st.sv]||"Service").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";}
@@ -696,10 +1049,198 @@ bind("bg",function(v){st.bg=v;});
 bind("mv",function(v){st.mv=v==="true";});
 $("legend").innerHTML=Object.keys(K).map(function(k){return '<span class="lg k-'+k+'"><b>'+K[k].i+'</b> '+K[k].l+'</span>';}).join("");
 var tx=null,ty0=0;
-document.addEventListener("touchstart",function(e){var tg=e.target.tagName;tx=(tg==="INPUT"||tg==="SELECT"||st.lay!=="page")?null:e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchstart",function(e){var tg=e.target.tagName;tx=(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA"||st.lay!=="page"||document.querySelector(".ov.open"))?null:e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty0;tx=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.5){go(st.i+(dx<0?1:-1));}},{passive:true});
-document.addEventListener("keydown",function(e){if(st.lay!=="page")return;if(e.key==="ArrowRight")go(st.i+1);if(e.key==="ArrowLeft")go(st.i-1);});
+document.addEventListener("keydown",function(e){if(st.lay!=="page"||document.querySelector(".ov.open")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(st.i+1);if(e.key==="ArrowLeft")go(st.i-1);});
 window.addEventListener("resize",fitNow);
+/* ===================== NEW FEATURES ===================== */
+var HMARK=/[֑-ׇֽֿׁׂׅׄ]/g;
+function hkey(s){return s.replace(HMARK,"");}
+function nz(s){s=String(s).toLowerCase().replace(/[’']/g,"").replace(/ʿ/g,"").replace(/ḥ/g,"h").replace(/[^a-z]/g,"");s=s.replace(/tz/g,"z").replace(/ch/g,"h").replace(/kh/g,"h").replace(/ei/g,"e").replace(/(.)\1+/g,"$1").replace(/([aeiou])s$/,"$1t").replace(/o/g,"a");return s;}
+var HI={},LI={};
+DICT.forEach(function(d){var k=hkey(d[0]);if(!HI[k])HI[k]=d;if(d[1].indexOf(" ")<0){var n=nz(d[1]);if(n&&!LI[n])LI[n]=d;}});
+var DSORT=DICT.slice().sort(function(a,b){return nz(a[1]).localeCompare(nz(b[1]));});
+var PFX={"ו":"and","ה":"the","ב":"in, with","ל":"to, for","מ":"from","כ":"like, as","ש":"that, which"};
+function lookupHe(w){var k=hkey(w);if(HI[k])return {d:HI[k]};
+for(var n=1;n<=3&&k.length-n>=2;n++){var pre=k.slice(0,n),rest=k.slice(n),ok=true;
+for(var i=0;i<n;i++){if(!PFX[pre.charAt(i)]){ok=false;break;}}
+if(ok&&HI[rest]){return {d:HI[rest],pre:pre.split("").map(function(c){return c+" ("+PFX[c]+")";}).join(" + ")};}}
+return null;}
+function lookupLa(w){var n=nz(w);if(n&&LI[n])return {d:LI[n]};
+var m=w.match(/^(v|u|l|b|m|k|sh|h|ha)['’](.+)$/i);if(m){var r=nz(m[2]);if(r&&LI[r])return {d:LI[r],pre:m[1]+"'"};}
+return null;}
+var HCH=/[א-ת֑-ׇֽֿׁׂׅׄ׳״]/,LCH=/[A-Za-z'’ʿḥ]/;
+function wordAt(e){var n=null,o=0;
+if(document.caretRangeFromPoint){var r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r){n=r.startContainer;o=r.startOffset;}}
+else if(document.caretPositionFromPoint){var p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){n=p.offsetNode;o=p.offset;}}
+if(!n||n.nodeType!==3)return null;
+var t=n.nodeValue,i=o,re=null;
+if(i<t.length&&HCH.test(t.charAt(i)))re=HCH;else if(i<t.length&&LCH.test(t.charAt(i)))re=LCH;
+else if(i>0&&HCH.test(t.charAt(i-1))){re=HCH;i=i-1;}else if(i>0&&LCH.test(t.charAt(i-1))){re=LCH;i=i-1;}
+if(!re)return null;
+var a=i,b=i+1;while(a>0&&re.test(t.charAt(a-1)))a--;while(b<t.length&&re.test(t.charAt(b)))b++;
+var w=t.slice(a,b);if(re===LCH)w=w.replace(/^['’]+|['’]+$/g,"");
+return w||null;}
+
+/* Speech output */
+function say(text,lang){try{
+var ss=window.speechSynthesis;if(!ss){toast("Reading aloud is not available here.");return;}
+var vs=ss.getVoices(),pf=lang.slice(0,2).toLowerCase(),alt=pf==="he"?"iw":pf;
+if(vs.length&&!vs.some(function(v){var l=v.lang.toLowerCase().replace("_","-");return l.indexOf(pf)===0||l.indexOf(alt)===0;})){toast("Your phone has no "+lang+" voice. Add one in the phone's text to speech settings.");}
+var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.85;ss.cancel();ss.speak(u);
+}catch(x){toast("Reading aloud is not available here.");}}
+
+/* Word card */
+function showWord(w,mvEl){
+var h=/[א-ת]/.test(w),r=h?lookupHe(w):lookupLa(w),card=$("wcard"),html="";
+if(r){var d=r.d;html='<div class="wc-top"><span class="wc-he" lang="he" dir="rtl">'+esc(d[0])+'</span><span class="wc-tr">'+esc(d[1])+'</span></div><div class="wc-en">'+esc(d[2])+'</div>'+(d[3]?'<div class="wc-note">'+esc(d[3])+'</div>':'')+(r.pre?'<div class="wc-note">Prefix: '+esc(r.pre)+'</div>':'');}
+else html='<div class="wc-top"><span class="wc-tr">'+esc(w)+'</span></div><div class="wc-note">Not in the dictionary yet.</div>';
+if(mvEl){var k=K[mvEl.dataset.k];html+='<div class="wc-mv">'+esc(k.i)+' '+esc(k.d)+'</div>';}
+html+='<div class="wc-x" id="wcx"></div><div class="wc-btns">'+(h||r?'<button data-a="say">🔊 Listen</button>':'')+(h?'<button data-a="tx">Translate</button>':'')+'<button data-a="dict">Words</button><button data-a="close">Close</button></div>';
+card.innerHTML=html;card.dataset.w=w;card.dataset.he=r?r.d[0]:(h?w:"");card.dataset.h=h?"1":"";card.classList.add("show");}
+$("wcard").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a,c=$("wcard");
+if(a==="close")c.classList.remove("show");
+if(a==="say"){var t=c.dataset.he||c.dataset.w;if(t)say(t,"he-IL");}
+if(a==="dict"){c.classList.remove("show");openOv("ovDict");$("dq").value=c.dataset.h?hkey(c.dataset.w):c.dataset.w;renderDict();}
+if(a==="tx"){var x=$("wcx");x.textContent="Translating…";var to=st.lang!=="off"?st.lang:"en";xl1(c.dataset.w,"he",to).then(function(r){x.textContent=r.t;}).catch(function(){x.textContent="Needs internet.";});}});
+
+/* Translation engine */
+var RTLS={he:1,ar:1,yi:1};
+var LANGS=[["he","Hebrew","he-IL"],["en","English","en-US"],["es","Spanish","es-ES"],["fr","French","fr-FR"],["ru","Russian","ru-RU"],["uk","Ukrainian","uk-UA"],["pt","Portuguese","pt-BR"],["de","German","de-DE"],["it","Italian","it-IT"],["ar","Arabic","ar-SA"],["am","Amharic","am-ET"],["yi","Yiddish","yi"],["hi","Hindi","hi-IN"],["zh-CN","Chinese","zh-CN"],["pl","Polish","pl-PL"],["hu","Hungarian","hu-HU"]];
+function LG(c){for(var i=0;i<LANGS.length;i++){if(LANGS[i][0]===c)return LANGS[i];}return LANGS[1];}
+var TXC={};try{TXC=JSON.parse(localStorage.getItem("tx-cache")||"{}");}catch(x){}
+var txT=null;
+function txPut(k,v){TXC[k]=v;var ks=Object.keys(TXC);if(ks.length>500){for(var i=0;i<100;i++)delete TXC[ks[i]];}clearTimeout(txT);txT=setTimeout(function(){try{localStorage.setItem("tx-cache",JSON.stringify(TXC));}catch(x){}},800);}
+function chunks(t){if(t.length<=700)return [t];var parts=t.split(/(?<=[.;:!?])\s+/),out=[],cur="";parts.forEach(function(p){if(cur&&(cur+" "+p).length>700){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;});if(cur)out.push(cur);return out;}
+function gtx(q,from,to){
+return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(from)+"&tl="+encodeURIComponent(to)+"&dt=t&dt=rm&q="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw new Error("http");return r.json();}).then(function(j){
+var segs=(j&&j[0])||[],t=segs.filter(function(s){return typeof s[0]==="string"&&s[1]!=null;}).map(function(s){return s[0];}).join(""),rom="";
+segs.forEach(function(s){if(s[0]==null){var v="";for(var i=s.length-1;i>=0;i--){if(typeof s[i]==="string"&&s[i]){v=s[i];break;}}if(v&&v!==q&&/^[\u0000-ɏ\s]+$/.test(v))rom+=(rom?" ":"")+v;}});
+if(!t)throw new Error("empty");return {t:t,r:rom};});}
+function mym(q,from,to){
+return fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+encodeURIComponent(from+"|"+to)).then(function(r){if(!r.ok)throw new Error("http");return r.json();}).then(function(j){
+var t=j&&j.responseData&&j.responseData.translatedText;if(!t||(j.responseStatus&&+j.responseStatus!==200))throw new Error("mm");return {t:t,r:""};});}
+function xl1(q,from,to){return gtx(q,from,to).catch(function(){return mym(q,from,to);});}
+function xl(text,from,to){var key=from+">"+to+"|"+text;if(TXC[key])return Promise.resolve({t:TXC[key],r:""});
+return Promise.all(chunks(text).map(function(p){return xl1(p,from,to);})).then(function(rs){var t=rs.map(function(r){return r.t;}).join(" ");txPut(key,t);return {t:t,r:""};});}
+var TQ=[],TA=0,tio=null;
+function enq(el){if(el.dataset.q)return;el.dataset.q="1";TQ.push(el);pump();}
+function pump(){while(TA<3&&TQ.length){var el=TQ.shift();if(!document.body.contains(el))continue;(function(el){TA++;
+xl(el.dataset.t,"en",st.lang).then(function(r){el.textContent=r.t;el.classList.remove("ph","err");}).catch(function(){el.textContent="⚠ Needs internet. Tap to try again.";el.classList.add("err");delete el.dataset.q;}).then(function(){TA--;pump();});})(el);}}
+function fillTx(){if(tio){tio.disconnect();tio=null;}TQ=[];if(st.lang==="off")return;
+var els=txt.querySelectorAll(".tx.ph");if(!els.length)return;
+if(!("IntersectionObserver" in window)){els.forEach(enq);return;}
+tio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){tio.unobserve(en.target);enq(en.target);}});},{rootMargin:"300px"});
+els.forEach(function(el){tio.observe(el);});}
+
+/* Overlays */
+function openOv(id){$(id).classList.add("open");document.body.style.overflow="hidden";}
+function closeOv(id){$(id).classList.remove("open");if(!document.querySelector(".ov.open"))document.body.style.overflow="";}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){closeOv(b.dataset.close);};});
+
+/* Dictionary */
+var dtab="words";
+function renderDict(){var q=$("dq").value.trim(),out="";
+document.querySelectorAll("[data-dt]").forEach(function(b){b.classList.toggle("on",b.dataset.dt===dtab);});
+$("dq").style.display=dtab==="words"?"":"none";
+if(dtab==="alpha"){
+out='<p class="dnote">The sounds are approximate. Ashkenazi pronunciation differs in some vowels.</p><h3>Letters</h3>'+LETTERS.map(function(l){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div></div>';}).join("")+'<h3>Vowels</h3>'+VOWELS.map(function(l){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div></div>';}).join("")+'<p class="dnote">Hebrew reads from right to left. Most prayer books print the vowels as dots and dashes under the letters.</p>';
+}else{
+var hq=/[א-ת]/.test(q),ql=q.toLowerCase(),nq=nz(q),list=DSORT.filter(function(d){if(!q)return true;if(hq)return hkey(d[0]).indexOf(hkey(q))>=0;return (d[1]+" "+d[2]+" "+d[3]).toLowerCase().indexOf(ql)>=0||(nq&&nz(d[1]).indexOf(nq)>=0);});
+out=list.length?list.map(function(d){var i=DICT.indexOf(d);return '<div class="ent"><div class="ent-he" lang="he" dir="rtl">'+esc(d[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(d[1])+'</b> <span class="ent-en">'+esc(d[2])+'</span>'+(d[3]?'<div class="ent-nt">'+esc(d[3])+'</div>':'')+'</div><button class="ent-s" data-i="'+i+'" aria-label="Listen">🔊</button></div>';}).join(""):'<p class="dnote">No match. Try a Hebrew word, how it sounds, or the English.</p>';
+out='<p class="dnote">'+list.length+' of '+DICT.length+' words. Tap a word in any service to see it here.</p>'+out;}
+$("dlist").innerHTML=out;}
+$("dq").oninput=renderDict;
+document.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){dtab=b.dataset.dt;renderDict();};});
+$("dlist").addEventListener("click",function(e){var b=e.target.closest(".ent-s");if(b){say(DICT[+b.dataset.i][0],"he-IL");}});
+$("bDict").onclick=function(){openOv("ovDict");renderDict();};
+
+/* Speak and translate */
+function fillLangSel(sel,val){sel.innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>';}).join("");sel.value=val;}
+fillLangSel($("sFrom"),st.sf||"he");fillLangSel($("sTo"),st.stt||"en");
+$("lang").innerHTML='<option value="off">Off</option>'+LANGS.filter(function(l){return l[0]!=="en"&&l[0]!=="he";}).map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>';}).join("");
+function smsg(m){$("sMsg").textContent=m||"";}
+var listening=false,rec=null;
+function setMic(){var b=$("sMic");b.textContent=listening?"■ Stop":"🎤 Speak";b.classList.toggle("on",listening);}
+function sGo(){var t=$("sIn").value.trim();if(!t)return;var f=$("sFrom").value,to=$("sTo").value;smsg("");$("sOut").textContent="Translating…";$("sRom").textContent="";
+xl1(t.slice(0,900),f,to).then(function(r){var o=$("sOut");o.textContent=r.t;o.setAttribute("dir",RTLS[to]?"rtl":"ltr");o.setAttribute("lang",to);$("sRom").textContent=r.r?"Sounds like: "+r.r:"";}).catch(function(){$("sOut").textContent="";smsg("Translation needs an internet connection.");});}
+$("sGo").onclick=sGo;
+$("sClr").onclick=function(){$("sIn").value="";$("sOut").textContent="";$("sRom").textContent="";smsg("");};
+$("sSay").onclick=function(){var t=$("sOut").textContent;if(t)say(t,LG($("sTo").value)[2]);};
+$("sCopy").onclick=function(){var t=$("sOut").textContent;if(!t)return;try{navigator.clipboard.writeText(t);smsg("Copied.");}catch(x){smsg("Copy is not available here.");}};
+$("sSwap").onclick=function(){var a=$("sFrom").value;$("sFrom").value=$("sTo").value;$("sTo").value=a;var o=$("sOut").textContent;if(o){$("sIn").value=o;$("sOut").textContent="";$("sRom").textContent="";}st.sf=$("sFrom").value;st.stt=$("sTo").value;save();};
+$("sFrom").onchange=$("sTo").onchange=function(){st.sf=$("sFrom").value;st.stt=$("sTo").value;save();};
+$("sMic").onclick=function(){
+if(listening){try{if(rec)rec.stop();var CPs=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition;if(CPs&&CPs.stop)CPs.stop();}catch(x){}listening=false;setMic();return;}
+smsg("");var lang=LG($("sFrom").value)[2];
+var CP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition;
+if(CP&&typeof CP.start==="function"){listening=true;setMic();smsg("Listening…");
+CP.requestPermissions().then(function(){return CP.start({language:lang,maxResults:1,partialResults:false,popup:false});}).then(function(r){var t=r&&r.matches&&r.matches[0];smsg("");if(t){$("sIn").value=t;sGo();}else smsg("I did not hear anything. Try again.");}).catch(function(){smsg("Could not use the microphone. Allow microphone access for this app, or type instead.");}).then(function(){listening=false;setMic();});return;}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){smsg("Voice input is not available here. Tap the microphone key on your phone's keyboard, or type.");return;}
+rec=new SR();rec.lang=lang;rec.interimResults=true;rec.continuous=false;
+rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++){s+=e.results[i][0].transcript;}$("sIn").value=s;};
+rec.onerror=function(e){smsg(e.error==="not-allowed"?"Microphone permission is off. Allow it for this page.":(e.error==="language-not-supported"?"Voice input does not support this language. Type instead.":"Could not hear you. Try again, or type."));};
+rec.onend=function(){listening=false;setMic();smsg(function(){return $("sMsg").textContent==="Listening…"?"":$("sMsg").textContent;}());if($("sIn").value.trim())sGo();};
+listening=true;setMic();smsg("Listening…");try{rec.start();}catch(x){listening=false;setMic();smsg("Could not start the microphone.");}};
+$("bSpeak").onclick=function(){openOv("ovSpeak");};
+
+/* Today: Hebrew date, times, suggested service */
+var LOC={lat:40.7128,lon:-74.006,n:"New York City (default)"};
+try{var lc=JSON.parse(localStorage.getItem("siddur-loc")||"null");if(lc&&isFinite(lc.lat)&&isFinite(lc.lon))LOC=lc;}catch(x){}
+function sunT(d,lat,lon,zen,rise){var R=Math.PI/180,y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();
+var N=Math.floor(275*m/9)-Math.floor((m+9)/12)*(1+Math.floor((y-4*Math.floor(y/4)+2)/3))+dd-30;
+var lh=lon/15,t=N+((rise?6:18)-lh)/24,M=0.9856*t-3.289;
+var L=M+1.916*Math.sin(M*R)+0.020*Math.sin(2*M*R)+282.634;L=((L%360)+360)%360;
+var RA=Math.atan(0.91764*Math.tan(L*R))/R;RA=((RA%360)+360)%360;RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;
+var sd=0.39782*Math.sin(L*R),cd=Math.cos(Math.asin(sd)),ch=(Math.cos(zen*R)-sd*Math.sin(lat*R))/(cd*Math.cos(lat*R));
+if(ch>1||ch<-1)return null;
+var H=(rise?360-Math.acos(ch)/R:Math.acos(ch)/R)/15,T=H+RA-0.06571*t-6.622,UT=(((T-lh)%24)+24)%24;
+var ms=Date.UTC(y,m-1,dd)+UT*3600000,noon=Date.UTC(y,m-1,dd,12)-lh*3600000;
+while(ms-noon>43200000)ms-=86400000;while(ms-noon<-43200000)ms+=86400000;return new Date(ms);}
+function zm(d){var a=LOC.lat,o=LOC.lon,sr=sunT(d,a,o,90.833,true),ss=sunT(d,a,o,90.833,false);if(!sr||!ss)return null;
+var hr=(ss-sr)/12;return {al:sunT(d,a,o,106.1,true),sr:sr,sh:new Date(+sr+3*hr),ch:new Date((+sr+ +ss)/2),pl:new Date(+ss-1.25*hr),ss:ss,tz:sunT(d,a,o,98.5,false)};}
+function tf(d){return d?d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"none";}
+function hd(d){try{var f=new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long"}),o={};f.formatToParts(d).forEach(function(p){o[p.type]=p.value;});
+return {d:+o.day,m:o.month||"",en:new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(d),he:new Intl.DateTimeFormat("he-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(d)};}catch(x){return null;}}
+function hol(m,d){var M=m.toLowerCase(),r=[];
+if(M==="tishri"&&(d===1||d===2))r.push(["rosh","Rosh Hashanah"]);
+if(M==="tishri"&&d===10)r.push(["yk","Yom Kippur"]);
+if(M==="tishri"&&d>=15&&d<=23)r.push(["festival","Sukkot, Shemini Atzeret"],["hallel","Hallel"]);
+if(M==="nisan"&&d>=15&&d<=22)r.push(["festival","Pesach"],["hallel","Hallel"]);
+if(M==="sivan"&&(d===6||d===7))r.push(["festival","Shavuot"],["hallel","Hallel"]);
+if((M==="kislev"&&d>=25)||(M==="tevet"&&d<=3))r.push(["chanukah","Chanukah"],["hallel","Hallel"]);
+if((M==="adar"||M==="adar ii")&&d===14)r.push(["purim","Purim"]);
+if(M==="av"&&d===9)r.push(["tisha","Tisha B'Av"]);
+if(M!=="tishri"&&(d===1||d===30)&&!r.some(function(x){return x[0]==="hallel";}))r.push(["hallel","Rosh Chodesh, Hallel"]);
+return r;}
+function suggest(now,z){var dow=now.getDay(),out=[];
+function add(sv,why){if(!out.some(function(o){return o.sv===sv;}))out.push({sv:sv,why:why});}
+if(z){var night=now>=z.tz||now<z.al,morn=!night&&now<new Date(+z.ch+1800000),aft=!night&&!morn&&now<z.ss;
+if(dow===5){if(now>=z.pl)add("shabbat","Friday night");else if(aft)add("mincha","Afternoon");else if(morn)add("shacharit","Morning");if(now>=new Date(+z.ss-3600000))add("kiddush","Candles and Kiddush");}
+else if(dow===6){if(night&&now>=z.tz){add("maariv","Evening");add("kiddush","Havdalah");}else if(morn)add("shabbatam","Shabbat morning");else add("shabbatmincha","Shabbat afternoon");}
+else{if(night)add("maariv","Evening");else if(morn)add("shacharit","Morning");else add("mincha","Afternoon");}}
+else add("maariv","Evening");
+return out;}
+function selSv(sv){st.sv=sv;st.i=0;save();closeOv("ovNow");render();window.scrollTo(0,0);}
+function renderNow(){
+var now=new Date(),z=zm(now),after=z&&now>=z.ss,hdte=hd(after?new Date(+now+86400000):now),b="";
+b+='<div class="nowdate">'+(hdte?'<div class="nd-he" lang="he" dir="rtl">'+esc(hdte.he)+'</div><div class="nd-en">'+esc(hdte.en)+'</div>':'')+'<div class="nd-g">'+esc(now.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"}))+'</div></div>';
+var sg=suggest(now,z),hs=hdte?hol(hdte.m,hdte.d):[];
+b+='<h3>Suggested now</h3><div class="sgrow">'+sg.map(function(o){return '<button data-sv2="'+o.sv+'" class="big">'+esc(NAMES[o.sv])+'<small>'+esc(o.why)+'</small></button>';}).join("")+hs.map(function(h){return '<button data-sv2="'+h[0]+'">'+esc(h[1])+'</button>';}).join("")+'<button data-sv2="daily">Blessings: food, travel, bedtime</button></div>';
+if(z){var cl=+(st.cl||18),rows=[["Dawn",z.al],["Sunrise",z.sr],["Latest Shema",z.sh],["Midday",z.ch],["Sunset",z.ss],["Nightfall, Shabbat ends",z.tz],["Candle lighting",new Date(+z.ss-cl*60000)]];
+b+='<h3>Times today</h3><table class="ztab">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+tf(r[1])+'</td></tr>';}).join("")+'</table><p class="dnote">Times are close estimates for the place below. Check with your community for exact practice. Candle lighting is '+cl+' minutes before sunset.</p>';}
+else b+='<p class="dnote">No sunrise or sunset at this place today.</p>';
+b+='<h3>Place</h3><p class="dnote">'+esc(LOC.n)+'</p><div class="brow"><button id="nGeo">Use my location</button><label class="cl">Candle lighting minutes before sunset <input id="nCl" type="number" min="0" max="90" value="'+(st.cl||18)+'"></label></div><p class="dnote">Location stays on your phone. It is only used to work out the times.</p>';
+$("nowBody").innerHTML=b;
+$("nowBody").querySelectorAll("[data-sv2]").forEach(function(x){x.onclick=function(){selSv(x.dataset.sv2);};});
+$("nGeo").onclick=function(){$("nGeo").textContent="Finding you…";if(!navigator.geolocation){$("nGeo").textContent="Not available here";return;}
+navigator.geolocation.getCurrentPosition(function(p){LOC={lat:p.coords.latitude,lon:p.coords.longitude,n:"Your current location"};try{localStorage.setItem("siddur-loc",JSON.stringify(LOC));}catch(x){}renderNow();},function(){$("nGeo").textContent="Could not get location. Using "+LOC.n;},{timeout:12000,maximumAge:3600000});};
+$("nCl").onchange=function(){st.cl=Math.max(0,Math.min(90,+this.value||18));save();renderNow();};}
+$("bNow").onclick=function(){openOv("ovNow");renderNow();};
+
+$("lang").onchange=function(){st.lang=this.value;save();render();};
+document.querySelectorAll("[data-aud]").forEach(function(b){b.onclick=function(){st.aud=b.dataset.aud==="true";save();render();};});
 applyTheme();setSize(st.size);render();wake();
 try{if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}}catch(e){}
 </script>

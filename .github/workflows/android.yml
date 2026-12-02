@@ -72,7 +72,9 @@ jobs:
         run: |
           O=android-app/android/app/build/outputs
           if [ "$HAS_KEY" != "true" ]; then cp $O/apk/debug/app-debug.apk Siddur-on-Screen.apk; echo "No signing key yet, debug build"; exit 0; fi
-          printf "%s" "$KS_B64" | tr -d " \r\n\t" | base64 -d > "$RUNNER_TEMP/ks.jks"
+          echo "Pasted key length: $(printf "%s" "$KS_B64" | wc -c), non-key characters: $(printf "%s" "$KS_B64" | tr -d "A-Za-z0-9+/=" | wc -c), expected length 5880"
+          echo "Password length: $(printf "%s" "$KS_PASS" | wc -c), expected 28"
+          printf "%s" "$KS_B64" | tr -cd "A-Za-z0-9+/=" | base64 -d > "$RUNNER_TEMP/ks.jks"
           echo "Key file bytes: $(wc -c < "$RUNNER_TEMP/ks.jks")"
           keytool -list -keystore "$RUNNER_TEMP/ks.jks" -storepass:env KS_PASS | grep -i "PrivateKeyEntry" || { echo "Key or password does not match"; exit 1; }
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)

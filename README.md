@@ -1,6 +1,6 @@
 # Siddur on Screen
 
-A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.
+A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made for Hebrew learning, and for Jewish beginners and elders alike, to help anyone speak, understand and translate Hebrew.
 
 Developed by M. Alex Westbrooks.
 
@@ -28,6 +28,16 @@ Each line shows Hebrew, transliteration in Modern Israeli, Ashkenazi or Sephardi
 - **Speak and translate:** speak or type, then translate between Hebrew, English and more than 20 other languages. When Hebrew is on either side, you also see it in Modern Israeli, Sephardic and Ashkenazi sounds, slowly sounded out, and letter by letter.
 - **Translate the English** of any service into another language.
 - **Listen** buttons read Hebrew aloud with the phone's Hebrew voice.
+
+## Encyclopedia, timeline and almanac
+
+- **Encyclopedia** of 60 articles on texts, prayers, holidays, objects, places, people, communities and life events, each with a Listen button, the Hebrew name read aloud, and translation into other languages.
+- **Timeline of Jewish history**, from Abraham and Sarah to today, with Listen and translation on every entry.
+- **Almanac** of the coming twelve months: holidays, fasts and each new month, with both the Hebrew and the everyday date.
+
+## Historic sites
+
+Choose a background: Mount Carmel, the Temple Mount and Western Wall, Mount Sinai, Masada and the Dead Sea, or the Sea of Galilee, or show a different site on each page. Each scene changes to dawn, day or night to match the service.
 
 ## Daily tools
 

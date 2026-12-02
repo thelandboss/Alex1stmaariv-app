@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.">
+<meta name="description" content="A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made for Hebrew learning, and for Jewish beginners and elders alike, to help anyone speak, understand and translate Hebrew.">
 <meta name="theme-color" content="#0b2a5b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -112,7 +112,6 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .dnote{font-size:14px;color:var(--muted);margin:6px 0}
 #dq{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 12px;margin:8px 0}
 .tabs{display:flex;gap:8px}.tabs button.on,#wcard button.on,.big{border-color:var(--accent)}
-.tabs button.on{background:var(--cue)}
 .ent{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .ent-he{font-size:26px;min-width:84px;text-align:center;line-height:1.3;font-family:"Noto Serif Hebrew","Times New Roman",serif}
 .ent-m{flex:1;min-width:0}.ent-tr{color:var(--accent)}.ent-nt{font-size:13px;color:var(--muted);margin-top:2px}
@@ -133,7 +132,7 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .wc-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.wc-he{font-size:30px;font-family:"Noto Serif Hebrew","Times New Roman",serif}.wc-tr{font-size:18px;color:var(--accent)}
 .wc-ph{font-size:16px;margin:2px 0}.ent-ph{color:var(--muted);font-style:normal;font-size:14px}.wc-en{font-size:20px;margin:2px 0}.wc-note,.wc-mv{font-size:14px;color:var(--muted);margin:3px 0}.wc-x{font-size:17px;margin:4px 0}
 .wc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.wc-btns button{min-height:38px}
-#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 12px 10px}#tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:4px}#tools b{font-size:22px;font-weight:400;line-height:1}#tools span{font-size:13px}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 12px 10px}#tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:4px}#tools b{font-size:22px;font-weight:400;line-height:1}#tools span{font-size:13px}
 @media (orientation:landscape) and (max-height:560px){
 body{padding-left:calc(env(safe-area-inset-left) + 10px);padding-right:calc(env(safe-area-inset-right) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 56px)}
 header{padding:3px 0}header button{min-height:36px}
@@ -162,6 +161,15 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 #sLet{margin-top:8px}#wcard .lt-l{font-size:34px}#wcard{max-height:62vh;overflow-y:auto}
 [data-theme="neon"] .lt-l{text-shadow:0 0 8px rgba(0,240,255,.8)}
 .about{font-size:14px;line-height:1.5;color:var(--muted)}.about b{color:var(--fg);font-size:16px}.hf td:first-child{color:var(--muted);font-size:14px;text-align:left}.hf td+td{font-size:17px}.hf-he{font-size:24px!important;font-family:"Noto Serif Hebrew","Times New Roman",serif}
+#lq{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 12px;margin:8px 0}
+.art,.tl-i{border-bottom:1px solid var(--line);padding:10px 0}.art p,.tl-i p{margin:6px 0;font-size:16px;line-height:1.5}
+.art-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.art-h b{font-size:18px;color:var(--accent)}.art-h span{font-size:22px;font-family:"Noto Serif Hebrew","Times New Roman",serif}
+.art-x{color:var(--muted)}.art-x button{margin-top:6px}
+.tl{border-left:3px solid var(--accent);margin-left:8px;padding-left:14px}.tl-i{position:relative}.tl-i::before{content:"";position:absolute;left:-22px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl-d{font-size:13px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.tl-i b{font-size:17px}
+.alm th{text-align:left;padding:14px 4px 4px;color:var(--accent);font-size:15px}.alm td{vertical-align:top}.alm td+td{text-align:left}.alm tr.rc b{font-weight:400;color:var(--muted)}
+#tools span{white-space:nowrap}
+@media (max-width:360px){#tools span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -192,11 +200,13 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <button data-e="1">Modern</button><button data-e="2">Traditional</button></div>
 <div class="row"><label>Colors</label>
 <button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button><button data-th="neon">Night neon</button></div>
-<div class="row"><label>Mount Carmel background</label>
+<div class="row"><label>Background</label>
 <button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
+<div class="row"><label>Historic site</label>
+<button data-site="carmel">Mount Carmel</button><button data-site="temple">Temple Mount, Western Wall</button><button data-site="sinai">Mount Sinai</button><button data-site="masada">Masada</button><button data-site="galilee">Sea of Galilee</button><button data-site="cycle" class="w">A different site on each page</button></div>
 <div class="row"><label>Translate English into</label><select id="lang" aria-label="Translate into"></select><div class="dnote">Needs internet. Tap a Hebrew or English word to see what it means.</div></div>
 <div class="row"><label>Listen buttons</label><button data-aud="true">Show</button><button data-aud="false">Hide</button></div>
-<div class="row"><label>About</label><div class="about"><b>Siddur on Screen</b><br>A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.<br><br>Prayers for weekdays, Shabbat, the festivals and the High Holy Days, in Hebrew with Modern Israeli, Ashkenazi and Sephardic transliteration and English. A dictionary of more than 400 words with sounds and a letter by letter guide. Speak or type to translate between Hebrew, English and more than 20 other languages. Bowing cues, Hebrew date and prayer times. Works offline except for translation.<br><br>Developed by M. Alex Westbrooks.<br>Please check the Hebrew against a printed siddur and ask your rabbi about local custom.</div></div>
+<div class="row"><label>About</label><div class="about"><b>Siddur on Screen</b><br>A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.<br><br>Made for Hebrew learning, and for Jewish beginners and elders alike.<br><br>Prayers for weekdays, Shabbat, the festivals and the High Holy Days, in Hebrew with Modern Israeli, Ashkenazi and Sephardic transliteration and English. A dictionary of more than 400 words with sounds and a letter by letter guide. Speak or type to translate between Hebrew, English and more than 20 other languages. An encyclopedia, a timeline of Jewish history and a holiday almanac, all with Listen buttons. Backgrounds of historic sites: Mount Carmel, the Temple Mount and Western Wall, Mount Sinai, Masada and the Sea of Galilee. Bowing cues, Hebrew date and prayer times. Works offline except for translation.<br><br>Developed by M. Alex Westbrooks.<br>Please check the Hebrew against a printed siddur and ask your rabbi about local custom.</div></div>
 <div class="row"><label>Share this service</label>
 <button id="print">Print</button><button id="email">Email a copy</button><button id="download" class="w">Download a copy</button></div>
 </div>
@@ -204,7 +214,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <div id="cue" class="cue"></div>
 <div id="txt"></div>
 <div class="dots" id="dots"></div>
-<div id="tools"><button id="bNow" aria-label="Today, times and suggestions"><b>🕯</b><span>Today</span></button><button id="bDict" aria-label="Dictionary"><b>📖</b><span>Words</span></button><button id="bSpeak" aria-label="Speak and translate"><b>🎤</b><span>Speak</span></button><button id="full" aria-label="Full screen"><b>⛶</b><span>Full screen</span></button></div>
+<div id="tools"><button id="bNow" aria-label="Today, times and suggestions"><b>🕯</b><span>Today</span></button><button id="bDict" aria-label="Dictionary"><b>📖</b><span>Words</span></button><button id="bSpeak" aria-label="Speak and translate"><b>🎤</b><span>Speak</span></button><button id="bLearn" aria-label="Encyclopedia, timeline and almanac"><b>🏛</b><span>Learn</span></button><button id="full" aria-label="Full screen"><b>⛶</b><span>Full screen</span></button></div>
 <nav><button id="bk">‹ Back</button><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button><button id="nx">Next ›</button></nav>
 <div id="wcard" role="dialog" aria-label="Word meaning"></div>
 <div id="ovDict" class="ov"><div class="ovh"><h2>Words</h2><button data-close="ovDict">Close</button></div><div class="tabs"><button data-dt="words">Dictionary</button><button data-dt="alpha">Letters and vowels</button></div><input id="dq" type="search" placeholder="Search Hebrew, sound or English" autocomplete="off"><div id="dlist"></div></div>
@@ -215,6 +225,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sEn" class="dnote"></div><div id="sLet"></div>
 <div class="brow"><button id="sSay">🔊 Listen</button><button id="sCopy">Copy</button></div>
 <p class="dnote">Translate between any two of <span id="nL"></span> languages. When Hebrew is on either side you also see it in Modern, Sephardic and Ashkenazi sounds, and letter by letter. Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div>
+<div id="ovLearn" class="ov"><div class="ovh"><h2>Learn</h2><button data-close="ovLearn">Close</button></div><div class="tabs"><button data-lt="enc">Encyclopedia</button><button data-lt="time">Timeline</button><button data-lt="alm">Almanac</button></div><input id="lq" type="search" placeholder="Search" autocomplete="off"><div id="llist"></div></div>
 <div id="ovNow" class="ov"><div class="ovh"><h2>Today</h2><button data-close="ovNow">Close</button></div><div id="nowBody"></div></div>
 <div id="toast" role="status"></div>
 <div id="printarea"></div>
@@ -853,6 +864,119 @@ DICT.push(
 ["אֲנִי אוֹהֵב אוֹתְךָ","ani ohev otcha","I love you (to a man)",""],["אֲנִי אוֹהֶבֶת אוֹתְךָ","ani ohevet otcha","I love you (said by a woman)",""],["מָה שְׁלוֹמְךָ","ma shlomcha","how are you (to a man)",""],["מָה שְׁלוֹמֵךְ","ma shlomech","how are you (to a woman)",""],["בְּבַקָּשָׁה","b'vakashah","please, you're welcome",""],["סְלִיחָה","slichah","excuse me, sorry",""],["כֵּן","ken","yes",""],["לֹא","lo","no",""],["אוּלַי","ulai","maybe",""],["עַכְשָׁיו","achshav","now",""],["הַיּוֹם","hayom","today",""],["מָחָר","machar","tomorrow",""],["אֶתְמוֹל","etmol","yesterday",""],["אֵיפֹה","eifoh","where",""],["מָתַי","matai","when",""],["לָמָּה","lamah","why",""],["מַה","mah","what",""],["אֵיךְ","eich","how",""],["לֶחֶם","lechem","bread",""],["מַיִם","mayim","water",""],["חָלָב","chalav","milk",""],["בָּשָׂר","basar","meat, flesh",""],["דָּג","dag","fish",""],["פֵּרוֹת","perot","fruit",""],["יְרָקוֹת","yerakot","vegetables",""],["תַּפּוּחַ","tapuach","apple","Eaten with honey on Rosh Hashanah."],["דְּבַשׁ","d'vash","honey",""],["מֶלַח","melach","salt",""],["בַּיִת","bayit","house, home",""],["דֶּרֶךְ","derech","way, road",""],["עִיר","ir","city",""],["אַרְצֵנוּ","artzeinu","our land",""],["יִשְׂרְאֵלִי","Yisre'eli","Israeli",""],["יְהוּדִי","Yehudi","Jew, Jewish",""],["יְהוּדָה","Yehudah","Judah","One of the twelve tribes."],["שָׂרָה","Sarah","Sarah",""],["רִבְקָה","Rivkah","Rebecca",""],["רָחֵל","Rachel","Rachel",""],["לֵאָה","Leah","Leah",""],["אֶסְתֵּר","Esther","Esther",""],["מָרְדֳּכַי","Mordechai","Mordecai",""],["אֵלִיָּהוּ","Eliyahu","Elijah",""],["נֹחַ","Noach","Noah",""],["אַהֲבָה","ahavah","love",""],["אֲנִי מַאֲמִין","ani ma'amin","I believe","The start of the thirteen principles of faith."],["חֶסֶד וֶאֱמֶת","chesed ve'emet","kindness and truth",""],["שָׁמַר","shamar","guarded, kept",""],["זָכוֹר","zachor","remember",""],["שָׁמוֹר","shamor","observe, keep","Zachor and shamor are the two words for keeping Shabbat."]
 );
 
+/* ===== Timeline of Jewish history: [date, title, text] ===== */
+var TIMELINE=[
+["3761 BCE","Year 1 of the Hebrew calendar","The Hebrew calendar counts its years from the creation of the world as taught in Jewish tradition. The year that began in the autumn of 2026 is 5787."],
+["About 1800 BCE","Abraham and Sarah","Abraham leaves Mesopotamia for the land of Canaan at the call of Hashem. He and Sarah are remembered as the first father and mother of the Jewish people, and Abraham enters a covenant with the Higher Power."],
+["About 1700 BCE","Isaac, Jacob and the twelve tribes","Isaac and Rebecca have Jacob, who is given the name Israel. His twelve sons become the twelve tribes of Israel."],
+["About 1600 BCE","Joseph and the descent to Egypt","Joseph rises to power in Egypt. During a famine, Jacob and his family settle there."],
+["About 1300 BCE","The Exodus","After generations of enslavement in Egypt, Moses leads the Israelites to freedom through the Sea of Reeds. Pesach remembers this every spring."],
+["About 1300 BCE","The Torah at Mount Sinai","At Mount Sinai the people receive the Ten Commandments and the Torah. Shavuot celebrates this. The people then journey forty years in the wilderness."],
+["About 1250 BCE","Joshua enters the land","Joshua leads the tribes across the Jordan into the land of Canaan. The tribes settle the land, led for generations by judges such as Deborah and Gideon."],
+["About 1000 BCE","King David","David unites the tribes, makes Jerusalem his capital and brings the Ark of the Covenant there. Many Psalms are credited to him."],
+["About 960 BCE","The First Temple","King Solomon builds the First Temple on Mount Moriah in Jerusalem, the place known today as the Temple Mount."],
+["About 930 BCE","Two kingdoms","After Solomon the land divides into the kingdom of Israel in the north and the kingdom of Judah in the south."],
+["722 BCE","Exile of the northern tribes","Assyria conquers the northern kingdom and exiles its people. These are often called the Ten Lost Tribes."],
+["586 BCE","Destruction of the First Temple","Babylon destroys Jerusalem and the First Temple and exiles much of Judah. The fast of Tisha B'Av mourns this loss."],
+["538 BCE","Return to Zion","Cyrus of Persia allows the exiles to return. The Second Temple is completed around 516 BCE."],
+["About 450 BCE","Ezra, Nehemiah and the Great Assembly","Ezra reads the Torah to the people and Nehemiah rebuilds the walls of Jerusalem. Tradition credits the Men of the Great Assembly with shaping the core of the daily prayers."],
+["Persian period","The story of Purim","Esther and Mordechai save the Jews of Persia from Haman's plot, as told in the Scroll of Esther."],
+["167 to 164 BCE","The Maccabees and Chanukah","Judah Maccabee and his family lead a revolt against the Seleucid Greek rulers and rededicate the Temple. Chanukah remembers the rededication and the miracle of the oil."],
+["About 20 BCE","Herod's Temple","King Herod rebuilds and greatly enlarges the Temple Mount. The Western Wall is part of the retaining wall he built."],
+["70 CE","Destruction of the Second Temple","Roman armies destroy Jerusalem and the Second Temple. Prayer and study become the center of Jewish life in place of the Temple offerings."],
+["73 CE","Masada","The last defenders of the revolt against Rome hold out on the mountain fortress of Masada near the Dead Sea."],
+["132 to 135 CE","The Bar Kochba revolt","A final great revolt against Rome is crushed. Many Jews are scattered and the diaspora grows."],
+["About 200 CE","The Mishnah","Rabbi Judah HaNasi writes down the Mishnah, the core of the Oral Torah."],
+["About 500 CE","The Talmud","The Babylonian Talmud is completed. It remains the main work of Jewish law and study."],
+["1040 to 1105","Rashi","Rabbi Shlomo Yitzchaki of France writes the most widely studied commentary on the Torah and Talmud."],
+["1138 to 1204","Maimonides","Rabbi Moshe ben Maimon, the Rambam, writes the Mishneh Torah and the Thirteen Principles of Faith, sung today in Yigdal."],
+["1492","Expulsion from Spain","Spain expels its Jews. Sephardic Jews settle across North Africa, the Ottoman Empire, the Netherlands and later the Americas."],
+["1565","The Shulchan Aruch","Rabbi Yosef Karo of Safed publishes the Shulchan Aruch, a code of Jewish law still followed today, with notes for Ashkenazi custom by Rabbi Moshe Isserles."],
+["1700s","The Baal Shem Tov and Chasidism","Rabbi Israel Baal Shem Tov teaches joy, prayer from the heart and closeness to the Higher Power. The Chasidic movement spreads across Eastern Europe."],
+["1800s","Emancipation and new movements","Jews in Western Europe gain citizenship. Orthodox, Reform and later Conservative movements take shape, and Hebrew is revived as a spoken language."],
+["1881 to 1924","Great migration","Millions of Jews leave Eastern Europe, many for the United States, building large communities in cities such as New York."],
+["1897","The First Zionist Congress","Theodor Herzl gathers the First Zionist Congress in Basel to work for a Jewish homeland in the Land of Israel."],
+["1933 to 1945","The Holocaust","Nazi Germany and its collaborators murder about six million Jews. Yom HaShoah remembers them each spring."],
+["1948","The State of Israel","Israel declares independence on May 14, 1948. Yom HaAtzmaut celebrates it."],
+["1967","Jerusalem reunited","In the Six-Day War, Israel takes the Old City of Jerusalem, and Jews may pray again at the Western Wall. Yom Yerushalayim marks the day."],
+["1984 and 1991","Ethiopian Jews come home","Operations Moses and Solomon bring thousands of Ethiopian Jews, Beta Israel, to Israel."],
+["Today","A worldwide people","About fifteen million Jews live around the world, most in Israel and North America, with communities on every continent."]
+];
+
+/* ===== Encyclopedia: [title, Hebrew, category, text] ===== */
+var ENCY=[
+["Torah","תּוֹרָה","Texts","The Torah is the Five Books of Moses: Genesis, Exodus, Leviticus, Numbers and Deuteronomy. In a wider sense it means all Jewish teaching. A portion is read from the scroll every Shabbat, finishing the whole Torah each year on Simchat Torah."],
+["Tanakh","תַּנַ״ךְ","Texts","The Tanakh is the Hebrew Bible. Its name joins the first letters of its three parts: Torah, the teaching; Nevi'im, the Prophets; and Ketuvim, the Writings, which include Psalms and Proverbs."],
+["Mishnah and Talmud","מִשְׁנָה","Texts","The Mishnah, written down about 200 CE, gathers the Oral Torah. The Talmud adds the Gemara, centuries of discussion of the Mishnah. Together they are the foundation of Jewish law."],
+["Siddur","סִדּוּר","Prayer","The siddur is the prayer book. Its name means order, because it sets out the order of the prayers for weekdays, Shabbat and holidays."],
+["Shema","שְׁמַע","Prayer","Shema Yisrael, Hear O Israel, Hashem is our Higher Power, Hashem is One. It is the central declaration of Jewish faith, said morning and evening and at bedtime. Many cover their eyes while saying the first line."],
+["Amidah","עֲמִידָה","Prayer","The Amidah is the standing prayer, said quietly facing Jerusalem three times each weekday. On weekdays it has nineteen blessings. One bows at the start and end of the first blessing and at Modim."],
+["Kaddish","קַדִּישׁ","Prayer","The Kaddish praises the Higher Power in Aramaic. It marks the end of sections of the service. Mourners say it for eleven months after losing a parent and on each yahrzeit. It needs a minyan of ten."],
+["Minyan","מִנְיָן","Prayer","A minyan is a quorum of ten adults needed for public prayers such as Kaddish, Kedushah and the Torah reading."],
+["Mitzvah","מִצְוָה","Living","A mitzvah is a commandment. Tradition counts 613 in the Torah. In everyday speech it also means a good deed."],
+["Shabbat","שַׁבָּת","Holidays","Shabbat, the day of rest, runs from sundown on Friday to nightfall on Saturday. It begins with candle lighting and Kiddush and ends with Havdalah. It is a day of prayer, family, study and rest from work."],
+["Kashrut","כַּשְׁרוּת","Living","Kashrut is the set of food laws. Kosher meat comes from permitted animals slaughtered by law, meat and milk are kept apart, and fish must have fins and scales."],
+["Tzedakah","צְדָקָה","Living","Tzedakah is giving to those in need. The word comes from justice, because giving is seen as doing what is right, not only kindness. Maimonides taught that the highest level helps a person become self-supporting."],
+["Teshuvah","תְּשׁוּבָה","Living","Teshuvah means return. It is the path of repentance: recognizing a wrong, regretting it, making amends and resolving not to repeat it. It is the theme of the High Holy Days."],
+["Tikkun Olam","תִּקּוּן עוֹלָם","Living","Tikkun olam means repairing the world. It is the call to work for justice, kindness and peace in society."],
+["Rosh Hashanah","רֹאשׁ הַשָּׁנָה","Holidays","The Jewish New Year, on the first and second of Tishrei in early autumn. The shofar is sounded, and people eat apples in honey for a sweet year. It begins the Ten Days of Repentance."],
+["Yom Kippur","יוֹם כִּפּוּר","Holidays","The Day of Atonement, on the tenth of Tishrei. It is a day of fasting and prayer for forgiveness, ending with the Neilah service and one long blast of the shofar."],
+["Sukkot","סֻכּוֹת","Holidays","A seven day harvest festival when families eat in a sukkah, a booth, remembering the journey in the wilderness. The lulav and etrog are waved each day. It is followed by Shemini Atzeret and Simchat Torah."],
+["Simchat Torah","שִׂמְחַת תּוֹרָה","Holidays","The day the yearly Torah reading ends and begins again, celebrated by dancing with the Torah scrolls."],
+["Chanukah","חֲנֻכָּה","Holidays","The eight day festival of lights, from the twenty fifth of Kislev. It remembers the Maccabees and the rededication of the Temple. One more candle is lit each night."],
+["Tu BiShvat","ט״וּ בִּשְׁבָט","Holidays","The new year for trees, on the fifteenth of Shevat. People eat fruits of the Land of Israel and plant trees."],
+["Purim","פּוּרִים","Holidays","On the fourteenth of Adar, Jews hear the Scroll of Esther, send gifts of food, give to the poor and share a festive meal. Many dress in costume."],
+["Pesach","פֶּסַח","Holidays","Passover, from the fifteenth of Nisan, remembers the Exodus from enslavement in Egypt. It begins with the Seder, where the story is told over matzah, and no leavened bread is eaten for the whole festival."],
+["Seder","סֵדֶר","Holidays","The Seder is the ordered meal on the first night of Pesach, two nights outside Israel. The Haggadah guides the telling of the Exodus, the four questions, the four cups of wine and the symbolic foods."],
+["Counting the Omer","סְפִירַת הָעֹמֶר","Holidays","Each night for forty nine days from the second night of Pesach, the days are counted until Shavuot. Lag BaOmer, the thirty third day, is a day of joy."],
+["Shavuot","שָׁבוּעוֹת","Holidays","Shavuot, on the sixth of Sivan, celebrates the giving of the Torah at Sinai. Many study all night, read the Book of Ruth and eat dairy foods."],
+["Tisha B'Av","תִּשְׁעָה בְּאָב","Holidays","A fast day on the ninth of Av mourning the destruction of both Temples and other tragedies. The Book of Lamentations is read while sitting low."],
+["Rosh Chodesh","רֹאשׁ חֹדֶשׁ","Holidays","The start of each Hebrew month, marked with Hallel and an added prayer. The Hebrew calendar follows the moon, with a leap month added seven times in nineteen years."],
+["Yom HaShoah","יוֹם הַשּׁוֹאָה","Holidays","Holocaust Remembrance Day, on the twenty seventh of Nisan, remembers the six million murdered."],
+["Yom HaAtzmaut","יוֹם הָעַצְמָאוּת","Holidays","Israel Independence Day, on the fifth of Iyar, comes right after Yom HaZikaron, the day of remembrance for fallen soldiers and victims of terror."],
+["Tallit","טַלִּית","Objects","The prayer shawl, worn at morning prayers, with tzitzit, knotted fringes, on its four corners to remind the wearer of the commandments."],
+["Tefillin","תְּפִלִּין","Objects","Two small black leather boxes holding passages of the Torah, including the Shema. They are bound on the arm and the head at weekday morning prayers."],
+["Mezuzah","מְזוּזָה","Objects","A small scroll with the Shema, placed in a case on the right doorpost of a Jewish home. Many touch it when passing."],
+["Kippah","כִּפָּה","Objects","A small head covering worn as a sign of respect before the Higher Power. It is also called a yarmulke."],
+["Menorah","מְנוֹרָה","Objects","The seven branched lamp of the Temple, a symbol of Israel today. The nine branched Chanukah lamp is called a chanukiyah."],
+["Shofar","שׁוֹפָר","Objects","A ram's horn blown on Rosh Hashanah and at the end of Yom Kippur. Its sounds are the tekiah, shevarim and teruah."],
+["Torah scroll","סֵפֶר תּוֹרָה","Objects","The Torah handwritten by a trained scribe on parchment with a quill, without a single error. It is kept in the Holy Ark of the synagogue."],
+["Star of David","מָגֵן דָּוִד","Objects","The Magen David, shield of David, a six pointed star. It became a widely used Jewish symbol in recent centuries and is on the flag of Israel."],
+["Jerusalem","יְרוּשָׁלַיִם","Places","The holy city and capital of King David. Jews face Jerusalem in prayer and end the Seder and Yom Kippur with the words next year in Jerusalem."],
+["Temple Mount","הַר הַבַּיִת","Places","Mount Moriah in Jerusalem, where tradition places the binding of Isaac and where the First and Second Temples stood. It is the holiest place in Judaism."],
+["Western Wall","הַכֹּתֶל הַמַּעֲרָבִי","Places","The Kotel, part of the retaining wall Herod built around the Temple Mount. It is the most visited place of Jewish prayer, where many leave notes between the stones."],
+["Mount Sinai","הַר סִינַי","Places","The mountain in the desert where Moses received the Torah and the people heard the Ten Commandments."],
+["Mount Carmel","הַר הַכַּרְמֶל","Places","The mountain ridge by Haifa where the prophet Elijah challenged the prophets of Baal, and fire came down from heaven. The people cried out: Hashem, He is the Higher Power."],
+["Masada","מְצָדָה","Places","A mountain fortress above the Dead Sea, built by Herod. It was the last stand of the revolt against Rome in 73 CE."],
+["Sea of Galilee","יָם כִּנֶּרֶת","Places","Lake Kinneret in northern Israel. Tiberias on its shore was a great center of Torah study where much of the Jerusalem Talmud was written."],
+["Safed","צְפַת","Places","A mountain town in the Galilee that became a center of Kabbalah and law in the 1500s. Lecha Dodi, sung on Friday night, was written there."],
+["Hebron","חֶבְרוֹן","Places","The city of the Cave of Machpelah, where tradition holds Abraham, Sarah, Isaac, Rebecca, Jacob and Leah are buried."],
+["Moses","מֹשֶׁה","People","The greatest prophet, who led the Israelites out of Egypt and received the Torah at Sinai. He is called Moshe Rabbeinu, Moses our teacher."],
+["King David","דָּוִד הַמֶּלֶךְ","People","Shepherd, warrior, poet and king. Tradition teaches that the Messiah comes from his family line."],
+["Elijah","אֵלִיָּהוּ","People","The prophet who stood up on Mount Carmel. A cup is set for him at the Seder, and he is sung about at Havdalah as the herald of redemption."],
+["Ashkenazim","אַשְׁכְּנַזִּים","Communities","Jews whose families come from Central and Eastern Europe. Many spoke Yiddish. Their pronunciation of Hebrew is the Ashkenazi option in this app."],
+["Sephardim","סְפָרַדִּים","Communities","Jews whose families come from Spain and Portugal before 1492, who then settled around the Mediterranean and beyond. Many spoke Ladino."],
+["Mizrahim","מִזְרָחִים","Communities","Jews from the Middle East and North Africa, such as Iraq, Iran, Yemen and Morocco, with ancient traditions of their own."],
+["Beta Israel","בֵּיתָא יִשְׂרָאֵל","Communities","The Jews of Ethiopia, who kept their faith for many centuries. Most now live in Israel."],
+["Rabbi","רַבִּי","People","A teacher of Torah, trained in Jewish law, who guides a community. The word means my master or my teacher."],
+["Brit Milah","בְּרִית מִילָה","Life","The covenant of circumcision for a baby boy on his eighth day, when he is given his Hebrew name. Girls are named in the synagogue or at a celebration."],
+["Bar and Bat Mitzvah","בַּר מִצְוָה","Life","At thirteen for a boy, and twelve or thirteen for a girl, a young person becomes responsible for the commandments, often marked by reading from the Torah."],
+["Wedding","חֲתֻנָּה","Life","A Jewish wedding takes place under the chuppah, a canopy. The ketubah, the marriage contract, is read, seven blessings are said, and a glass is broken to remember Jerusalem."],
+["Mourning","אֲבֵלוּת","Life","After a burial, close family sit shiva for seven days at home, visited by the community. Kaddish is said, and a candle is lit each year on the yahrzeit."],
+["Conversion","גִּיּוּר","Life","A person who joins the Jewish people through study, commitment to the commandments, and immersion in a mikveh before a rabbinic court is a full Jew, called a ger or giyoret."],
+["Hebrew","עִבְרִית","Language","The language of the Torah and of prayer, revived as a spoken language in the 1800s and 1900s and now the language of Israel. It has twenty two letters, written from right to left, with vowels shown as marks."]
+];
+
+/* ===== Almanac table: [month, day, name, note] ===== */
+var ALM=[
+["Tishri",1,"Rosh Hashanah, day 1","Begins at sundown the evening before."],["Tishri",2,"Rosh Hashanah, day 2",""],["Tishri",3,"Fast of Gedaliah","Moves to Sunday if it falls on Shabbat."],["Tishri",10,"Yom Kippur","Begins at sundown the evening before."],["Tishri",15,"Sukkot begins",""],["Tishri",21,"Hoshana Rabbah",""],["Tishri",22,"Shemini Atzeret","In Israel, also Simchat Torah."],["Tishri",23,"Simchat Torah","Outside Israel."],
+["Kislev",25,"Chanukah, first candle the evening before","Eight nights."],["Tevet",10,"Fast of the Tenth of Tevet",""],["Shevat",15,"Tu BiShvat",""],
+["Adar",13,"Fast of Esther","Moves earlier if it falls on Shabbat."],["Adar",14,"Purim",""],["Adar",15,"Shushan Purim","Jerusalem."],["Adar II",13,"Fast of Esther","Moves earlier if it falls on Shabbat."],["Adar II",14,"Purim",""],["Adar II",15,"Shushan Purim","Jerusalem."],
+["Nisan",15,"Pesach begins, first Seder the evening before",""],["Nisan",21,"Seventh day of Pesach",""],["Nisan",22,"Last day of Pesach","Outside Israel."],["Nisan",27,"Yom HaShoah","Can shift a day around Shabbat."],
+["Iyar",4,"Yom HaZikaron","Can shift around Shabbat."],["Iyar",5,"Yom HaAtzmaut","Can shift around Shabbat."],["Iyar",18,"Lag BaOmer",""],["Iyar",28,"Yom Yerushalayim",""],
+["Sivan",6,"Shavuot","Two days outside Israel."],["Tamuz",17,"Fast of the Seventeenth of Tamuz","Moves to Sunday if it falls on Shabbat."],["Av",9,"Tisha B'Av","Moves to Sunday if it falls on Shabbat."],["Av",15,"Tu B'Av",""],["Elul",1,"Month of Elul begins","The shofar is blown on weekday mornings until Rosh Hashanah."]
+];
+
 /* ===== Hebrew letters and vowels ===== */
 var LETTERS=[["א","aleph","silent, carries a vowel"],["ב","bet","b, or v without a dot"],["ג","gimel","g"],["ד","dalet","d"],["ה","hey","h"],["ו","vav","v, or a vowel o or oo"],["ז","zayin","z"],["ח","chet","ch, like in Bach"],["ט","tet","t"],["י","yod","y, or a vowel ee"],["כ ך","kaf","k, or ch without a dot. ך at the end"],["ל","lamed","l"],["מ ם","mem","m. ם at the end"],["נ ן","nun","n. ן at the end"],["ס","samech","s"],["ע","ayin","silent, carries a vowel"],["פ ף","pe","p, or f without a dot. ף at the end"],["צ ץ","tzadi","ts. ץ at the end"],["ק","kuf","k"],["ר","resh","r"],["שׁ שׂ","shin, sin","sh with the right dot, s with the left dot"],["ת","tav","t"]];
 var VOWELS=[["◌ָ","kamatz","ah (oh in Ashkenazi)"],["◌ַ","patach","ah"],["◌ֶ","segol","eh"],["◌ֵ","tzere","ay or eh (ei in Ashkenazi)"],["◌ִ","chirik","ee"],["◌ֹ","cholam","oh (oy in Ashkenazi)"],["◌ֻ","kubutz","oo"],["וּ","shuruk","oo"],["◌ְ","sh'va","a very short e, or silent"],["◌ֲ","chataf patach","a very short ah"],["◌ֱ","chataf segol","a very short eh"],["◌ּ","dagesh","a dot that hardens the letter, or doubles it"]];
@@ -946,7 +1070,7 @@ function rulesFor(sec,x){return RULES.filter(function(R){return (!R.s||R.s.test(
 function hp(s){return s.replace(/\bGod\b/g,"Higher Power");}
 
 /* Settings */
-var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true};
+var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true,site:"carmel"};
 try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");for(var k in sv){if(k!=="i")st[k]=sv[k];}}catch(x){}
 if(!SVC[st.sv])st.sv="maariv";S=SVC[st.sv];
 function save(){try{localStorage.setItem("maariv-state",JSON.stringify(st));}catch(x){}}
@@ -961,9 +1085,55 @@ var TIME={shacharit:"dawn",shabbatam:"dawn",rosh:"dawn",festival:"dawn",hallel:"
 function smooth(pts){var d="M"+pts[0][0]+","+pts[0][1];for(var i=1;i<pts.length-1;i++){var mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;d+=" Q"+pts[i][0]+","+pts[i][1]+" "+mx+","+my;}var L=pts[pts.length-1];return d+" L"+L[0]+","+L[1];}
 function yAt(pts,x){for(var i=0;i<pts.length-1;i++){if(x>=pts[i][0]&&x<=pts[i+1][0]){var f=(x-pts[i][0])/(pts[i+1][0]-pts[i][0]);return pts[i][1]+f*(pts[i+1][1]-pts[i][1]);}}return pts[pts.length-1][1];}
 function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280;};}
+/* ===== Historic site backgrounds ===== */
+var SITES=["carmel","temple","sinai","masada","galilee"];
+var CAPS={carmel:"Mount Carmel",temple:"The Temple Mount and the Western Wall",sinai:"Mount Sinai",masada:"Masada and the Dead Sea",galilee:"The Sea of Galilee"};
+function curSite(){return st.site==="cycle"?SITES[st.i%SITES.length]:(st.site||"carmel");}
+function sh(c,tm){var k=tm==="night"?.42:(tm==="dawn"?.8:1);var n=parseInt(c.slice(1),16),r=(n>>16)*k,g=((n>>8)&255)*k,b=(n&255)*k;if(tm==="dawn"){r=Math.min(255,r*1.08);b=b*.92;}return "rgb("+(r|0)+","+(g|0)+","+(b|0)+")";}
+var LAND={
+temple:function(P,R,tm){var g='',stone=sh("#d9c49c",tm),dark=sh("#a8916b",tm),wall=sh("#c8b087",tm);
+g+='<path d="'+smooth([[0,1130],[200,1100],[420,1090],[640,1104],[820,1085],[1000,1100]])+' L1000,1600 L0,1600 Z" fill="'+P.far+'"/>';
+g+='<rect x="0" y="1150" width="1000" height="450" fill="'+wall+'"/>';
+for(var x=0;x<1000;x+=40){g+='<rect x="'+x+'" y="1132" width="24" height="20" fill="'+wall+'"/>';}
+[[90,70],[560,90],[880,60]].forEach(function(t){g+='<rect x="'+t[0]+'" y="'+(1150-t[1])+'" width="70" height="'+t[1]+'" fill="'+wall+'"/>';for(var c=0;c<70;c+=18)g+='<rect x="'+(t[0]+c)+'" y="'+(1150-t[1]-14)+'" width="11" height="15" fill="'+wall+'"/>';});
+var y=1240,row=0;while(y<1520){var hgt=row<3?44:34,off=(row%2)*45;for(var bx=-off;bx<1000;bx+=90+((row*7)%30)){g+='<rect x="'+(bx+2)+'" y="'+(y+2)+'" width="'+(86+((row*7)%30))+'" height="'+(hgt-4)+'" rx="5" fill="'+stone+'" stroke="'+dark+'" stroke-width="3"/>';}
+for(var k=0;k<3;k++){g+='<circle cx="'+(R()*1000).toFixed(0)+'" cy="'+(y+hgt-6)+'" r="'+(5+R()*6).toFixed(1)+'" fill="'+sh("#5d7a44",tm)+'"/>';}y+=hgt;row++;}
+g+='<rect x="0" y="1520" width="1000" height="80" fill="'+sh("#e8dcc2",tm)+'"/>';
+if(tm==="night"){for(var l=0;l<12;l++)g+='<circle cx="'+(40+l*85)+'" cy="1236" r="5" fill="#ffd98a" opacity=".9"/><circle cx="'+(40+l*85)+'" cy="1236" r="24" fill="#ffd98a" opacity=".15"/>';}
+return g;},
+sinai:function(P,R,tm){var g='',rock=sh("#a5543a",tm),rock2=sh("#7f3d2b",tm),rock3=sh("#5b2b22",tm),sand=sh("#d8a96c",tm);
+g+='<path d="M0,1180 L120,1080 L200,1130 L300,980 L380,1060 L470,880 L540,960 L600,900 L700,1040 L790,980 L880,1090 L1000,1040 L1000,1600 L0,1600 Z" fill="'+rock+'"/>';
+g+='<path d="M470,880 L540,960 L520,1600 L430,1600 L440,1000 Z" fill="'+rock2+'" opacity=".55"/>';
+g+='<path d="M0,1300 L160,1210 L280,1270 L420,1190 L560,1280 L700,1220 L860,1290 L1000,1240 L1000,1600 L0,1600 Z" fill="'+rock3+'"/>';
+g+='<path d="'+smooth([[0,1440],[250,1410],[520,1450],[780,1420],[1000,1445]])+' L1000,1600 L0,1600 Z" fill="'+sand+'"/>';
+g+='<circle cx="470" cy="880" r="90" fill="url(#gl)" opacity="'+(tm==="night"?.35:.25)+'"/>';
+for(var i=0;i<6;i++){var x=60+R()*880;g+='<path d="M'+x.toFixed(0)+',1440 l8,-40 l8,40 Z" fill="'+sh("#3d5a2e",tm)+'"/>';}
+return g;},
+masada:function(P,R,tm){var g='',cliff=sh("#b88a5c",tm),cliff2=sh("#8c6440",tm),sea=sh("#7fc4c8",tm),desert=sh("#d6b07a",tm);
+g+='<path d="M0,1140 L200,1110 L400,1130 L620,1100 L1000,1120 L1000,1600 L0,1600 Z" fill="'+sh("#c29a6c",tm)+'" opacity=".7"/>';
+g+='<path d="M0,1180 L1000,1180 L1000,1260 L0,1260 Z" fill="'+sea+'"/>';
+for(var w=0;w<8;w++)g+='<rect x="'+(R()*900).toFixed(0)+'" y="'+(1195+w*8)+'" width="'+(40+R()*60).toFixed(0)+'" height="2" fill="#fff" opacity=".3"/>';
+g+='<path d="M240,1600 L300,1180 L340,1020 L360,1000 L700,995 L730,1010 L790,1180 L860,1600 Z" fill="'+cliff+'"/>';
+for(var s=0;s<14;s++){var x=330+s*30;g+='<path d="M'+x+',1010 L'+(x-18+R()*20).toFixed(0)+',1600" stroke="'+cliff2+'" stroke-width="'+(3+R()*5).toFixed(1)+'" opacity=".6"/>';}
+g+='<rect x="400" y="980" width="70" height="18" fill="'+cliff2+'"/><rect x="520" y="984" width="40" height="14" fill="'+cliff2+'"/><rect x="610" y="978" width="60" height="20" fill="'+cliff2+'"/>';
+g+='<path d="M0,1600 L0,1380 L240,1420 L300,1600 Z" fill="'+desert+'"/><path d="M860,1600 L800,1420 L1000,1370 L1000,1600 Z" fill="'+desert+'"/>';
+g+='<path d="'+smooth([[0,1500],[300,1480],[600,1510],[1000,1490]])+' L1000,1600 L0,1600 Z" fill="'+sh("#c9a06a",tm)+'"/>';
+return g;},
+galilee:function(P,R,tm){var g='',hill=sh("#5f7d4c",tm),hill2=sh("#45603a",tm),lake=sh("#3f86b8",tm),lake2=sh("#245b88",tm);
+g+='<path d="'+smooth([[0,1120],[180,1060],[380,1090],[560,1040],[780,1080],[1000,1050]])+' L1000,1600 L0,1600 Z" fill="'+sh("#7a8f6a",tm)+'"/>';
+g+='<defs><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lake+'"/><stop offset="1" stop-color="'+lake2+'"/></linearGradient></defs>';
+g+='<rect x="0" y="1170" width="1000" height="260" fill="url(#lk)"/>';
+for(var w=0;w<18;w++)g+='<rect x="'+(R()*920).toFixed(0)+'" y="'+(1185+w*13)+'" width="'+(30+R()*80).toFixed(0)+'" height="2" rx="1" fill="#fff" opacity="'+(tm==="night"?.15:.35)+'"/>';
+g+='<path d="M560,1290 q40,18 80,0 l-6,10 q-34,12 -68,0 Z" fill="'+sh("#3a2a1a",tm)+'"/><path d="M598,1290 l0,-50 l26,46 Z" fill="'+sh("#efe6d2",tm)+'"/>';
+if(tm==="night"){for(var l=0;l<30;l++)g+='<circle cx="'+(R()*1000).toFixed(0)+'" cy="'+(1100+R()*60).toFixed(0)+'" r="2" fill="#ffd98a" opacity=".85"/>';}
+g+='<path d="'+smooth([[0,1440],[220,1410],[480,1450],[760,1420],[1000,1440]])+' L1000,1600 L0,1600 Z" fill="'+hill2+'"/>';
+[[90,1420],[180,1410],[820,1425],[910,1415]].forEach(function(p){var x=p[0],y=p[1];g+='<path d="M'+x+','+y+' q4,-70 -4,-130" stroke="'+sh("#4a3a28",tm)+'" stroke-width="7" fill="none"/>';
+for(var f=0;f<7;f++){var a=f/7*Math.PI*2;g+='<path d="M'+(x-4)+','+(y-130)+' q'+(Math.cos(a)*30).toFixed(0)+','+(-20+Math.sin(a)*14).toFixed(0)+' '+(Math.cos(a)*56).toFixed(0)+','+(Math.sin(a)*26+10).toFixed(0)+'" stroke="'+hill+'" stroke-width="6" fill="none"/>';}});
+return g;}
+};
 var lastScene="";
 function scene(){
-var tm=TIME[st.sv]||"night";if(tm===lastScene)return;lastScene=tm;
+var tm=TIME[st.sv]||"night",site=curSite();$("cap").textContent=CAPS[site];if(tm+site===lastScene)return;lastScene=tm+site;
 var P={dawn:{sky:["#1c2550","#5d4a86","#e58f6a","#ffd39a"],sea:["#3e4f86","#1d2a52"],far:"#3a2f55",mid:"#2a2343",near:"#17132a",tree:"#120f22",mist:"#ffc9a0"},
 day:{sky:["#2f6db3","#6ea6dc","#bcd9ef","#f4e3b8"],sea:["#2f78b4","#1a4f80"],far:"#5c7d6c",mid:"#3f5f4c",near:"#25402f",tree:"#1b3123",mist:"#ffffff"},
 night:{sky:["#03081a","#0a1636","#16284f","#22355f"],sea:["#14254a","#08122a"],far:"#141d39",mid:"#0e152b",near:"#080d1c",tree:"#060a16",mist:"#6d83b8"}}[tm];
@@ -983,6 +1153,7 @@ g+='<circle cx="770" cy="430" r="140" fill="url(#gl)" opacity=".5"/><circle cx="
 else if(tm==="dawn"){g+='<circle cx="800" cy="1000" r="260" fill="url(#gl)" opacity=".8"/><circle cx="800" cy="1005" r="62" fill="#ffe2a6"/>';}
 else{g+='<circle cx="260" cy="520" r="220" fill="url(#gl)" opacity=".7"/><circle cx="260" cy="520" r="54" fill="#fff7d6"/>';
 for(var c=0;c<4;c++){var cx=R()*900+50,cy=R()*500+250;g+='<ellipse cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" rx="'+(70+R()*90).toFixed(0)+'" ry="'+(14+R()*10).toFixed(0)+'" fill="#fff" opacity=".35"/>';}}
+if(site!=="carmel"){g+=LAND[site](P,R,tm)+'</svg>';$("bg").innerHTML=g;return;}
 var seaStart=g.length;
 for(var w=0;w<0;w++){var wy=0,wx=0;g+='<rect x="'+wx.toFixed(0)+'" y="'+wy+'" width="'+(40+R()*90).toFixed(0)+'" height="2" fill="#fff" opacity="'+(tm==="night"?.12:.25)+'"/>';}
 g+='<path d="'+smooth(ridge)+' L1000,1600 L0,1600 Z" fill="'+P.far+'"/>';
@@ -1028,7 +1199,7 @@ $("cnt").textContent="Whole service, "+S.length+" parts";
 $("cue").style.display="none";
 txt.innerHTML=S.map(secHTML).join("");
 }
-[["th","th"],["show",null],["p","p"],["e","e"],["sv","sv"],["lay","lay"],["den","den"],["bg","bg"],["mv","mv"]].forEach(function(z){
+[["site","site"],["th","th"],["show",null],["p","p"],["e","e"],["sv","sv"],["lay","lay"],["den","den"],["bg","bg"],["mv","mv"]].forEach(function(z){
 document.querySelectorAll("[data-"+z[0]+"]").forEach(function(b){var v=b.dataset[z[0]];var on;
 if(z[0]==="show")on=!!st[v];else if(z[0]==="p"||z[0]==="e")on=+v===st[z[0]];else if(z[0]==="mv")on=String(st.mv)===v;else on=v===st[z[0]];
 b.classList.toggle("on",on);});});
@@ -1309,14 +1480,50 @@ b+='<h3>Suggested now</h3><div class="sgrow">'+sg.map(function(o){return '<butto
 if(z){var cl=+(st.cl||18),rows=[["Dawn",z.al],["Sunrise",z.sr],["Latest Shema",z.sh],["Midday",z.ch],["Sunset",z.ss],["Nightfall, Shabbat ends",z.tz],["Candle lighting",new Date(+z.ss-cl*60000)]];
 b+='<h3>Times today</h3><table class="ztab">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+tf(r[1])+'</td></tr>';}).join("")+'</table><p class="dnote">Times are close estimates for the place below. Check with your community for exact practice. Candle lighting is '+cl+' minutes before sunset.</p>';}
 else b+='<p class="dnote">No sunrise or sunset at this place today.</p>';
-b+='<h3>Place</h3><p class="dnote">'+esc(LOC.n)+'</p><div class="brow"><button id="nGeo">Use my location</button><label class="cl">Candle lighting minutes before sunset <input id="nCl" type="number" min="0" max="90" value="'+(st.cl||18)+'"></label></div><p class="dnote">Location stays on your phone. It is only used to work out the times.</p>';
+b+='<div class="brow"><button id="nAlm">📅 Holidays this year</button></div><h3>Place</h3><p class="dnote">'+esc(LOC.n)+'</p><div class="brow"><button id="nGeo">Use my location</button><label class="cl">Candle lighting minutes before sunset <input id="nCl" type="number" min="0" max="90" value="'+(st.cl||18)+'"></label></div><p class="dnote">Location stays on your phone. It is only used to work out the times.</p>';
 $("nowBody").innerHTML=b;
 $("nowBody").querySelectorAll("[data-sv2]").forEach(function(x){x.onclick=function(){selSv(x.dataset.sv2);};});
 $("nGeo").onclick=function(){$("nGeo").textContent="Finding you…";if(!navigator.geolocation){$("nGeo").textContent="Not available here";return;}
 navigator.geolocation.getCurrentPosition(function(p){LOC={lat:p.coords.latitude,lon:p.coords.longitude,n:"Your current location"};try{localStorage.setItem("siddur-loc",JSON.stringify(LOC));}catch(x){}renderNow();},function(){$("nGeo").textContent="Could not get location. Using "+LOC.n;},{timeout:12000,maximumAge:3600000});};
+$("nAlm").onclick=function(){closeOv("ovNow");ltab="alm";openOv("ovLearn");renderLearn();};
 $("nCl").onchange=function(){st.cl=Math.max(0,Math.min(90,+this.value||18));save();renderNow();};}
 $("bNow").onclick=function(){openOv("ovNow");renderNow();};
 
+/* ===== Learn: encyclopedia, timeline, almanac ===== */
+function sayLong(text,lang){try{var ss=window.speechSynthesis;if(!ss){toast("Reading aloud is not available here.");return;}ss.cancel();
+var parts=String(text).match(/[^.!?]+[.!?]*/g)||[text];parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p.trim());u.lang=lang;u.rate=.92;ss.speak(u);});}catch(x){toast("Reading aloud is not available here.");}}
+var ltab="enc";
+function almanac(){var out=[],now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()),f;
+try{f=new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"});}catch(x){return null;}
+for(var i=0;i<400;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),o={};f.formatToParts(d).forEach(function(p){o[p.type]=p.value;});
+var hm=o.month,dd=+o.day;
+ALM.forEach(function(a){if(a[0]===hm&&a[1]===dd)out.push({d:d,h:dd+" "+hm+" "+o.year,n:a[2],t:a[3],sh:d.getDay()===6});});
+if(dd===1&&hm!=="Tishri")out.push({d:d,h:"1 "+hm+" "+o.year,n:"Rosh Chodesh "+hm,t:"",rc:1});}
+return out;}
+function renderLearn(){var q=($("lq").value||"").trim().toLowerCase(),h="";
+document.querySelectorAll("[data-lt]").forEach(function(b){b.classList.toggle("on",b.dataset.lt===ltab);});
+$("lq").style.display=ltab==="alm"?"none":"";
+if(ltab==="enc"){var cats={};ENCY.forEach(function(e,i){if(q&&(e[0]+" "+e[2]+" "+e[3]).toLowerCase().indexOf(q)<0)return;(cats[e[2]]=cats[e[2]]||[]).push(i);});
+var ks=Object.keys(cats);h='<p class="dnote">'+ENCY.length+' articles. Tap Listen to hear one read aloud.</p>';
+ks.forEach(function(k){h+='<h3>'+esc(k)+'</h3>'+cats[k].map(function(i){var e=ENCY[i];return '<div class="art"><div class="art-h"><b>'+esc(e[0])+'</b><span lang="he" dir="rtl">'+esc(e[1])+'</span></div><p>'+esc(e[3])+'</p><p class="art-x"></p><div class="brow"><button data-ls="e'+i+'">🔊 Listen</button><button data-lh="'+i+'">🔊 Hebrew name</button><button data-lx="e'+i+'">Translate</button></div></div>';}).join("");});
+if(!ks.length)h+='<p class="dnote">No match.</p>';}
+else if(ltab==="time"){h='<p class="dnote">Early dates follow tradition and are approximate.</p><div class="tl">';
+TIMELINE.forEach(function(t,i){if(q&&(t.join(" ")).toLowerCase().indexOf(q)<0)return;h+='<div class="tl-i"><div class="tl-d">'+esc(t[0])+'</div><b>'+esc(t[1])+'</b><p>'+esc(t[2])+'</p><p class="art-x"></p><div class="brow"><button data-ls="t'+i+'">🔊 Listen</button><button data-lx="t'+i+'">Translate</button></div></div>';});h+='</div>';}
+else{var a=almanac();if(!a){h='<p class="dnote">The Hebrew calendar is not available on this device.</p>';}else{
+h='<p class="dnote">The next twelve months of holidays, fasts and new months. Jewish days begin at sundown the evening before the date shown.</p><table class="ztab alm">';var lastM="";
+a.forEach(function(x){var m=x.d.toLocaleDateString([],{month:"long",year:"numeric"});if(m!==lastM){h+='<tr><th colspan="2">'+esc(m)+'</th></tr>';lastM=m;}
+h+='<tr'+(x.rc?' class="rc"':'')+'><td>'+esc(x.d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+'<div class="dnote">'+esc(x.h)+'</div></td><td><b>'+esc(x.n)+'</b>'+(x.t?'<div class="dnote">'+esc(x.t)+'</div>':'')+'</td></tr>';});h+='</table>';}}
+$("llist").innerHTML=h;}
+function lItem(k){var i=+k.slice(1);if(k.charAt(0)==="e"){var e=ENCY[i];return e[0]+". "+e[3];}var t=TIMELINE[i];return t[0]+". "+t[1]+". "+t[2];}
+$("llist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.ls)sayLong(lItem(b.dataset.ls),"en-US");
+if(b.dataset.lh)say(ENCY[+b.dataset.lh][1],"he-IL");
+if(b.dataset.lx){var x=b.closest(".art,.tl-i").querySelector(".art-x"),to=st.lang!=="off"?st.lang:"he";x.textContent="Translating into "+LG(to)[1]+"…";x.setAttribute("dir",RTLS[to]?"rtl":"ltr");
+xl(lItem(b.dataset.lx),"en",to).then(function(r){x.textContent=r.t;var sb=document.createElement("button");sb.textContent="🔊 Listen in "+LG(to)[1];sb.onclick=function(){sayLong(r.t,LG(to)[2]);};x.appendChild(document.createElement("br"));x.appendChild(sb);}).catch(function(){x.textContent="Translation needs internet.";});}});
+$("lq").oninput=renderLearn;
+document.querySelectorAll("[data-lt]").forEach(function(b){b.onclick=function(){ltab=b.dataset.lt;renderLearn();};});
+$("bLearn").onclick=function(){openOv("ovLearn");renderLearn();};
+document.querySelectorAll("[data-site]").forEach(function(b){b.onclick=function(){st.site=b.dataset.site;save();render();};});
 $("lang").onchange=function(){st.lang=this.value;save();render();};
 document.querySelectorAll("[data-aud]").forEach(function(b){b.onclick=function(){st.aud=b.dataset.aud==="true";save();render();};});
 applyTheme();setSize(st.size);render();wake();

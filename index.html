@@ -151,6 +151,15 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 [data-theme="neon"] h1,[data-theme="neon"] h2{color:#fff35c;text-shadow:0 0 8px rgba(255,243,92,.7)}
 [data-theme="neon"] button,[data-theme="neon"] select{box-shadow:0 0 8px rgba(57,255,20,.35)}
 [data-theme="neon"] button.on{border-color:#fff35c;box-shadow:0 0 12px rgba(255,243,92,.6)}
+.lt-w{display:flex;direction:rtl;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin:14px 0 2px}
+.lt-c{flex:1 1 0;min-width:52px;max-width:130px;text-align:center}
+.lt-h{align-self:flex-start;font-size:32px;line-height:1.5;color:var(--accent);padding:0 1px}
+.lt-l{font-size:46px;line-height:1.35;font-family:"Noto Serif Hebrew","Times New Roman",serif}
+.lt-n{font-size:15px;color:var(--accent);font-weight:600}.lt-s{font-size:15px}.lt-v{font-size:12px;color:var(--muted)}
+.lt-t{text-align:center;font-size:15px;color:var(--muted);margin:0 0 8px}
+.ent{flex-wrap:wrap}.ent-l{flex:1 1 100%;border-top:1px dashed var(--line);margin-top:6px}
+#sLet{margin-top:8px}#wcard .lt-l{font-size:34px}#wcard{max-height:62vh;overflow-y:auto}
+[data-theme="neon"] .lt-l{text-shadow:0 0 8px rgba(0,240,255,.8)}
 </style>
 </head>
 <body>
@@ -200,7 +209,7 @@ nav{padding:4px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset
 <div class="srow"><select id="sFrom" aria-label="From"></select><button id="sSwap" aria-label="Swap">⇄</button><select id="sTo" aria-label="To"></select></div>
 <textarea id="sIn" placeholder="Speak, or type here" aria-label="Text to translate"></textarea>
 <div class="brow"><button id="sMic">🎤 Speak</button><button id="sGo" class="big">Translate</button><button id="sClr">Clear</button></div>
-<div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div>
+<div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sLet"></div>
 <div class="brow"><button id="sSay">🔊 Listen</button><button id="sCopy">Copy</button></div>
 <p class="dnote">Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div>
 <div id="ovNow" class="ov"><div class="ovh"><h2>Today</h2><button data-close="ovNow">Close</button></div><div id="nowBody"></div></div>
@@ -1132,12 +1141,13 @@ var h=/[א-ת]/.test(w),r=h?lookupHe(w):lookupLa(w),card=$("wcard"),html="";
 if(r){var d=r.d;html='<div class="wc-top"><span class="wc-he" lang="he" dir="rtl">'+esc(d[0])+'</span><span class="wc-tr">'+esc(d[1])+'</span></div><div class="wc-en">'+esc(d[2])+'</div>'+(d[3]?'<div class="wc-note">'+esc(d[3])+'</div>':'')+(r.pre?'<div class="wc-note">Prefix: '+esc(r.pre)+'</div>':'');}
 else html='<div class="wc-top"><span class="wc-tr">'+esc(w)+'</span></div><div class="wc-note">Not in the dictionary yet.</div>';
 if(mvEl){var k=K[mvEl.dataset.k];html+='<div class="wc-mv">'+esc(k.i)+' '+esc(k.d)+'</div>';}
-html+='<div class="wc-x" id="wcx"></div><div class="wc-btns">'+(h||r?'<button data-a="say">🔊 Listen</button>':'')+(h?'<button data-a="tx">Translate</button>':'')+'<button data-a="dict">Words</button><button data-a="close">Close</button></div>';
+html+='<div class="wc-x" id="wcx"></div><div class="wc-btns">'+(h||r?'<button data-a="say">🔊 Listen</button>':'')+(h?'<button data-a="let">Letters</button><button data-a="tx">Translate</button>':'')+'<button data-a="dict">Words</button><button data-a="close">Close</button></div>';
 card.innerHTML=html;card.dataset.w=w;card.dataset.he=r?r.d[0]:(h?w:"");card.dataset.h=h?"1":"";card.classList.add("show");}
 $("wcard").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a,c=$("wcard");
 if(a==="close")c.classList.remove("show");
 if(a==="say"){var t=c.dataset.he||c.dataset.w;if(t)say(t,"he-IL");}
 if(a==="dict"){c.classList.remove("show");openOv("ovDict");$("dq").value=c.dataset.h?hkey(c.dataset.w):c.dataset.w;renderDict();}
+if(a==="let"){var x2=$("wcx");x2.innerHTML=letterStrip(c.dataset.he||c.dataset.w);}
 if(a==="tx"){var x=$("wcx");x.textContent="Translating…";var to=st.lang!=="off"?st.lang:"en";xl1(c.dataset.w,"he",to).then(function(r){x.textContent=r.t;}).catch(function(){x.textContent="Needs internet.";});}});
 
 /* Translation engine */
@@ -1169,6 +1179,26 @@ if(!("IntersectionObserver" in window)){els.forEach(enq);return;}
 tio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){tio.unobserve(en.target);enq(en.target);}});},{rootMargin:"300px"});
 els.forEach(function(el){tio.observe(el);});}
 
+/* Letter by letter */
+var LT={"א":["aleph","silent"],"ב":["bet","b or v"],"ג":["gimel","g"],"ד":["dalet","d"],"ה":["hey","h"],"ו":["vav","v"],"ז":["zayin","z"],"ח":["chet","kh"],"ט":["tet","t"],"י":["yod","y"],"כ":["kaf","k or kh"],"ל":["lamed","l"],"מ":["mem","m"],"נ":["nun","n"],"ס":["samech","s"],"ע":["ayin","silent"],"פ":["pe","p or f"],"צ":["tzadi","ts"],"ק":["kuf","k"],"ר":["resh","r"],"ש":["shin","sh or s"],"ת":["tav","t"]};
+var FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+var VW={"ְ":"short e","ֱ":"short eh","ֲ":"short ah","ֳ":"short oh","ִ":"ee","ֵ":"ay","ֶ":"eh","ַ":"ah","ָ":"ah","ֹ":"oh","ֺ":"oh","ֻ":"oo"};
+function letterCells(w){var out=[],i=0,cs=Array.from(w);
+while(i<cs.length){var ch=cs[i];if(!/[א-ת]/.test(ch)){i++;continue;}
+var marks="",j=i+1;while(j<cs.length&&/[֑-ׇֽֿׁׂׅׄ]/.test(cs[j])){marks+=cs[j];j++;}
+var fin=!!FIN[ch],b=FIN[ch]||ch,e=LT[b],snd=e[1],vow="";
+var dag=marks.indexOf("ּ")>=0,anyv=/[ְ-ֻ]/.test(marks);
+if(b==="ב")snd=dag?"b":(anyv?"v":snd);if(b==="כ")snd=dag?"k":(anyv?"kh":snd);if(b==="פ")snd=dag?"p":(anyv?"f":snd);
+if(b==="ש")snd=marks.indexOf("ׂ")>=0?"s":(marks.indexOf("ׁ")>=0?"sh":snd);
+if(b==="ו"){if(dag&&!anyv){snd="oo";vow="shuruk";}else if(marks.indexOf("ֹ")>=0){snd="oh";vow="cholam";}}
+for(var k=0;k<marks.length;k++){if(VW[marks.charAt(k)]&&b!=="ו"||(b==="ו"&&VW[marks.charAt(k)]&&marks.charAt(k)!=="ֹ"))vow=VW[marks.charAt(k)];}
+out.push({c:ch+marks,n:(fin?"final ":"")+e[0],s:snd,v:vow&&b!=="ו"?"+ "+vow:vow});i=j;}
+return out;}
+function letterStrip(text){var ws=text.split(/\s+/).filter(function(x){return /[א-ת]/.test(x);}).slice(0,10),h="";
+ws.forEach(function(w){var cells=letterCells(w);if(!cells.length)return;var r=lookupHe(w);
+h+='<div class="lt-w">'+cells.map(function(c,i){return (i?'<span class="lt-h">-</span>':'')+'<div class="lt-c"><div class="lt-l" lang="he">'+esc(c.c)+'</div><div class="lt-n">'+esc(c.n)+'</div><div class="lt-s">'+esc(c.s)+'</div>'+(c.v?'<div class="lt-v">'+esc(c.v)+'</div>':'')+'</div>';}).join("")+'</div>'
++'<div class="lt-t">'+(r?esc(r.d[1])+' ('+esc(phon(r.d[1]))+'), '+esc(r.d[2]):'')+'</div>';});
+return h?h+'<p class="dnote">Read from right to left. Everyday Hebrew is often written without vowel marks, so b/v, k/kh and p/f depend on the word.</p>':"";}
 /* Overlays */
 function openOv(id){$(id).classList.add("open");document.body.style.overflow="hidden";}
 function closeOv(id){$(id).classList.remove("open");if(!document.querySelector(".ov.open"))document.body.style.overflow="";}
@@ -1188,7 +1218,7 @@ out='<p class="dnote">'+list.length+' of '+DICT.length+' words. Tap a word in an
 $("dlist").innerHTML=out;}
 $("dq").oninput=renderDict;
 document.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){dtab=b.dataset.dt;renderDict();};});
-$("dlist").addEventListener("click",function(e){var b=e.target.closest(".ent-s");if(b){say(DICT[+b.dataset.i][0],"he-IL");}});
+$("dlist").addEventListener("click",function(e){var b=e.target.closest(".ent-s");if(b){say(DICT[+b.dataset.i][0],"he-IL");return;}var en=e.target.closest(".ent");if(!en)return;var bt=en.querySelector(".ent-s");if(!bt)return;var lx=en.querySelector(".ent-l");if(lx){lx.remove();return;}lx=document.createElement("div");lx.className="ent-l";lx.innerHTML=letterStrip(DICT[+bt.dataset.i][0]);en.appendChild(lx);});
 $("bDict").onclick=function(){openOv("ovDict");renderDict();};
 
 /* Speak and translate */
@@ -1198,10 +1228,13 @@ $("lang").innerHTML='<option value="off">Off</option>'+LANGS.filter(function(l){
 function smsg(m){$("sMsg").textContent=m||"";}
 var listening=false,rec=null;
 function setMic(){var b=$("sMic");b.textContent=listening?"■ Stop":"🎤 Speak";b.classList.toggle("on",listening);}
-function sGo(){var t=$("sIn").value.trim();if(!t)return;var f=$("sFrom").value,to=$("sTo").value;smsg("");$("sOut").textContent="Translating…";$("sRom").textContent="";
-xl1(t.slice(0,900),f,to).then(function(r){var o=$("sOut");o.textContent=r.t;o.setAttribute("dir",RTLS[to]?"rtl":"ltr");o.setAttribute("lang",to);$("sRom").textContent=r.r?"Sounds like: "+r.r:"";}).catch(function(){$("sOut").textContent="";smsg("Translation needs an internet connection.");});}
+function sGo(){var t=$("sIn").value.trim();if(!t)return;var f=$("sFrom").value,to=$("sTo").value;smsg("");$("sOut").textContent="Translating…";$("sRom").textContent="";$("sLet").innerHTML="";
+xl1(t.slice(0,900),f,to).then(function(r){var o=$("sOut");o.textContent=r.t;o.setAttribute("dir",RTLS[to]?"rtl":"ltr");o.setAttribute("lang",to);
+var he=f==="he"?t:(to==="he"?r.t:"");
+$("sRom").textContent=r.r?(he?"Hebrew sounds like: ":"Sounds like: ")+r.r:"";
+if(he){$("sLet").innerHTML='<h3>Hebrew, letter by letter</h3>'+letterStrip(he);}}).catch(function(){$("sOut").textContent="";smsg("Translation needs an internet connection.");});}
 $("sGo").onclick=sGo;
-$("sClr").onclick=function(){$("sIn").value="";$("sOut").textContent="";$("sRom").textContent="";smsg("");};
+$("sClr").onclick=function(){$("sIn").value="";$("sOut").textContent="";$("sRom").textContent="";$("sLet").innerHTML="";smsg("");};
 $("sSay").onclick=function(){var t=$("sOut").textContent;if(t)say(t,LG($("sTo").value)[2]);};
 $("sCopy").onclick=function(){var t=$("sOut").textContent;if(!t)return;try{navigator.clipboard.writeText(t);smsg("Copied.");}catch(x){smsg("Copy is not available here.");}};
 $("sSwap").onclick=function(){var a=$("sFrom").value;$("sFrom").value=$("sTo").value;$("sTo").value=a;var o=$("sOut").textContent;if(o){$("sIn").value=o;$("sOut").textContent="";$("sRom").textContent="";}st.sf=$("sFrom").value;st.stt=$("sTo").value;save();};

@@ -186,6 +186,38 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 .ac-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ac-b button{min-height:34px;font-size:14px;padding:0 10px}
 .ac-c{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
 .ac.rc{padding:6px 8px;opacity:.8}.ac.rc .ac-ic{width:32px;height:32px;font-size:20px}.ac.rc .ac-n{font-weight:400;font-size:14px}
+.wbw{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 4px;margin:2px 0 10px;direction:rtl}
+.wd{display:inline-flex;flex-direction:column;align-items:center;padding:3px 5px 4px;border-radius:10px;cursor:pointer;min-width:2.2em;max-width:9.5em;text-align:center;transition:background .15s}
+.wd:active,.wd:hover{background:rgba(255,255,255,.08)}
+.w-he{font-size:1.45em;line-height:1.25;font-family:"Noto Serif Hebrew","Times New Roman",serif}
+.w-tr{font-size:.66em;color:var(--accent);line-height:1.2;direction:ltr;font-weight:600}
+.w-gl{font-size:.6em;color:var(--muted);line-height:1.2;direction:ltr;margin-top:1px;border-top:1px solid var(--line);padding-top:2px;min-width:100%}
+.w-gl.ph{opacity:.5}.w-gl.on{font-style:italic}
+.wd.mv{border:1px solid currentColor}.wd.mv::after{position:static;margin-top:2px}
+[data-density="compact"] .w-he{font-size:1.25em}[data-density="compact"] .wbw{gap:2px}
+#tools svg{display:block}
+.say+.wbw{padding-left:36px}
+[data-theme="royal"]{--bg:#040a1e;--fg:#eef1fb;--muted:#b4bdd6;--accent:#f0b429;--card:rgba(12,24,64,.55);--solid:#0b1638;--line:rgba(56,189,248,.28);--cue:rgba(20,40,100,.62)}
+[data-theme="royal"] body{background:radial-gradient(1200px 700px at 85% -10%,rgba(56,189,248,.22),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(36,66,190,.16),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(240,180,41,.12),transparent 60%),#040a1e;background-attachment:fixed}
+[data-theme="royal"] header{background:linear-gradient(90deg,rgba(240,180,41,.9) 0 6px,transparent 6px),rgba(5,12,38,.55);border-bottom:2px solid var(--accent);border-radius:0 0 18px 0;padding-left:12px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+[data-theme="royal"] #txt,[data-theme="royal"] .ov .art,[data-theme="royal"] .ac{background:var(--card);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);border-left:5px solid #5fd0ff;border-radius:6px 22px 22px 6px;box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-theme="royal"] .ac{border-left-color:var(--ac)}
+[data-theme="royal"] .cue{border-left:4px solid var(--accent);border-radius:6px 16px 16px 6px}
+[data-theme="royal"] h2,[data-theme="royal"] h3{color:#f4d98c;letter-spacing:.06em}
+[data-theme="royal"] .sec>h2{text-transform:uppercase;font-size:15px;letter-spacing:.12em}
+[data-theme="royal"] button,[data-theme="royal"] select,[data-theme="royal"] input,[data-theme="royal"] textarea{border-radius:999px;background:rgba(4,10,32,.62);border-color:var(--line)}
+[data-theme="royal"] textarea{border-radius:16px}
+[data-theme="royal"] button.on{background:rgba(240,180,41,.16);border-color:var(--accent);color:#ffe7a3}
+[data-theme="royal"] nav button:last-child,[data-theme="royal"] #sGo{background:linear-gradient(180deg,#f7cc5c,#f0b429);color:#1a0f00;border:0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 18px rgba(240,180,41,.28)}
+[data-theme="royal"] nav button:first-child{background:rgba(56,189,248,.12);color:#5fd0ff;border:1px solid #5fd0ff;text-transform:uppercase;letter-spacing:.08em}
+[data-theme="royal"] #tools button{border-radius:18px;color:#5fd0ff;background:rgba(12,24,64,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="royal"] #tools span{color:#eef1fb;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+[data-theme="royal"] .row label{color:#38bdf8;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+[data-theme="royal"] .tr,[data-theme="royal"] .w-tr{color:#f4d98c}
+[data-theme="royal"] .w-gl{color:#a9e4ff;border-top-color:rgba(240,180,41,.35)}
+[data-theme="royal"] .ov{background:radial-gradient(900px 600px at 90% -10%,rgba(56,189,248,.18),transparent 60%),#040a1e}
+[data-theme="royal"] #wcard{background:rgba(8,16,44,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--accent);border-radius:22px}
+[data-theme="royal"] .hero{border-radius:22px}
 </style>
 </head>
 <body>
@@ -215,14 +247,16 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 <div class="row"><label>English</label>
 <button data-e="1">Modern</button><button data-e="2">Traditional</button></div>
 <div class="row"><label>Colors</label>
-<button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button><button data-th="neon">Night neon</button></div>
+<button data-th="royal">Royal glass</button><button data-th="blue">Blue</button><button data-th="white">White</button><button data-th="scarlet">Scarlet</button><button data-th="purple">Purple</button><button data-th="neon">Night neon</button></div>
 <div class="row"><label>Background</label>
 <button data-bg="off">Off</button><button data-bg="soft">Soft</button><button data-bg="full">Full</button></div>
 <div class="row"><label>Historic site</label>
 <button data-site="carmel">Mount Carmel</button><button data-site="temple">Temple Mount, Western Wall</button><button data-site="sinai">Mount Sinai</button><button data-site="masada">Masada</button><button data-site="galilee">Sea of Galilee</button><button data-site="cycle" class="w">A different site on each page</button></div>
 <div class="row"><label>Translate English into</label><select id="lang" aria-label="Translate into"></select><div class="dnote">Needs internet. Tap a Hebrew or English word to see what it means.</div></div>
+<div class="row"><label>Word by word</label><button data-wbw="true">On</button><button data-wbw="false">Off</button><div class="dnote">Each Hebrew word with its sound and meaning beneath it.</div></div>
+<div class="row"><label>Word meanings in</label><select id="glang" aria-label="Word meanings language"></select><div class="dnote">English works offline for most words. Other languages, and rarer words, need internet.</div></div>
 <div class="row"><label>Listen buttons</label><button data-aud="true">Show</button><button data-aud="false">Hide</button></div>
-<div class="row"><label>About</label><div class="about"><b>Siddur on Screen</b><br>A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.<br><br>Made for Hebrew learning, and for Jewish beginners and elders alike.<br><br>Prayers for weekdays, Shabbat, the festivals and the High Holy Days, in Hebrew with Modern Israeli, Ashkenazi and Sephardic transliteration and English. A dictionary of nearly 700 words with sounds and a letter by letter guide. Speak or type to translate between Hebrew, English and more than 20 other languages. An encyclopedia, a timeline of Jewish history and a holiday almanac, all with Listen buttons. Backgrounds of historic sites: Mount Carmel, the Temple Mount and Western Wall, Mount Sinai, Masada and the Sea of Galilee. Bowing cues, Hebrew date and prayer times. Works offline except for translation.<br><br>Developed by M. Alex Westbrooks.<br>Version 1.2, December 2026.<br>Please check the Hebrew against a printed siddur and ask your rabbi about local custom.<div class="brow"><a class="lnk" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button id="report">Report a problem</button></div></div></div>
+<div class="row"><label>About</label><div class="about"><b>Siddur on Screen</b><br>A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made to help anyone speak, understand and translate Hebrew.<br><br>Made for Hebrew learning, and for Jewish beginners and elders alike.<br><br>Prayers for weekdays, Shabbat, the festivals and the High Holy Days, in Hebrew with Modern Israeli, Ashkenazi and Sephardic transliteration and English. Word by word reading, with the sound and meaning under every Hebrew word. A dictionary of nearly 700 words with sounds and a letter by letter guide. Speak or type to translate between Hebrew, English and more than 20 other languages. An encyclopedia, a timeline of Jewish history and a holiday almanac, all with Listen buttons. Backgrounds of historic sites: Mount Carmel, the Temple Mount and Western Wall, Mount Sinai, Masada and the Sea of Galilee. Bowing cues, Hebrew date and prayer times. Works offline except for translation.<br><br>Developed by M. Alex Westbrooks.<br>Version 1.2, December 2026.<br>Please check the Hebrew against a printed siddur and ask your rabbi about local custom.<div class="brow"><a class="lnk" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button id="report">Report a problem</button></div></div></div>
 <div class="row"><label>Share this service</label>
 <button id="print">Print</button><button id="email">Email a copy</button><button id="download" class="w">Download a copy</button></div>
 </div>
@@ -230,7 +264,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 <div id="cue" class="cue"></div>
 <div id="txt"></div>
 <div class="dots" id="dots"></div>
-<div id="tools"><button id="bNow" aria-label="Today, times and suggestions"><b>🕯</b><span>Today</span></button><button id="bDict" aria-label="Dictionary"><b>📖</b><span>Words</span></button><button id="bSpeak" aria-label="Speak and translate"><b>🎤</b><span>Speak</span></button><button id="bLearn" aria-label="Encyclopedia, timeline and almanac"><b>🏛</b><span>Learn</span></button><button id="full" aria-label="Full screen"><b>⛶</b><span>Full screen</span></button></div>
+<div id="tools"><button id="bNow" aria-label="Today, times and suggestions"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></b><span>Today</span></button><button id="bDict" aria-label="Dictionary"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></b><span>Words</span></button><button id="bSpeak" aria-label="Speak and translate"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></b><span>Speak</span></button><button id="bLearn" aria-label="Encyclopedia, timeline and almanac"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></b><span>Learn</span></button><button id="full" aria-label="Full screen"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></b><span>Full screen</span></button></div>
 <nav><button id="bk">‹ Back</button><button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button><button id="nx">Next ›</button></nav>
 <div id="wcard" role="dialog" aria-label="Word meaning"></div>
 <div id="ovDict" class="ov"><div class="ovh"><h2>Words</h2><button data-close="ovDict">Close</button></div><div class="tabs"><button data-dt="words">Dictionary</button><button data-dt="alpha">Letters and vowels</button></div><input id="dq" type="search" maxlength="60" placeholder="Search Hebrew, sound or English" autocomplete="off"><div id="dlist"></div></div>
@@ -1089,6 +1123,7 @@ var RULES=[
 function isL(c){return !!c&&/[A-Za-z]/.test(c);}
 function findTok(t,alts,from){var best=null;alts.forEach(function(a){var p=from;while(true){var i=t.indexOf(a,p);if(i<0)break;var latin=/[A-Za-z]/.test(a);if(!latin||(!isL(t[i-1])&&!isL(t[i+a.length]))){if(!best||i<best[0])best=[i,i+a.length];break;}p=i+1;}});return best;}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function mvRanges(t,rules){var r=[];if(!st.mv||!rules.length)return r;rules.forEach(function(R){var pos=0;do{var got=0;for(var j=0;j<R.q.length;j++){var m=findTok(t,R.q[j][0],pos);if(!m){if(j===0){got=-1;}break;}r.push([m[0],m[1],R.q[j][1]]);pos=m[1];got=1;}}while(R.all&&got===1);});return r;}
 function markup(t,rules){
 if(!st.mv||!rules.length)return esc(t);
 var r=[];rules.forEach(function(R){var pos=0;do{var got=0;for(var j=0;j<R.q.length;j++){var m=findTok(t,R.q[j][0],pos);if(!m){if(j===0){got=-1;}break;}r.push([m[0],m[1],R.q[j][1]]);pos=m[1];got=1;}}while(R.all&&got===1);});
@@ -1100,15 +1135,15 @@ function rulesFor(sec,x){return RULES.filter(function(R){return (!R.s||R.s.test(
 function hp(s){return s.replace(/\bGod\b/g,"Higher Power");}
 
 /* Settings */
-var st={i:0,sv:"maariv",th:"blue",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true,site:"carmel",sf:"he",stt:"en",cl:18};
-try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");var OK={sv:SVC,th:{blue:1,white:1,scarlet:1,purple:1,neon:1},lay:{page:1,scroll:1},den:{normal:1,compact:1},bg:{off:1,soft:1,full:1},site:{carmel:1,temple:1,sinai:1,masada:1,galilee:1,cycle:1}};
+var st={i:0,sv:"maariv",th:"royal",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true,site:"carmel",sf:"he",stt:"en",cl:18,wbw:true,glang:"en"};
+try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");var OK={sv:SVC,th:{royal:1,blue:1,white:1,scarlet:1,purple:1,neon:1},lay:{page:1,scroll:1},den:{normal:1,compact:1},bg:{off:1,soft:1,full:1},site:{carmel:1,temple:1,sinai:1,masada:1,galilee:1,cycle:1}};
 for(var k in sv){if(k==="i"||!Object.prototype.hasOwnProperty.call(st,k)||typeof sv[k]!==typeof st[k])continue;if(OK[k]&&!Object.prototype.hasOwnProperty.call(OK[k],sv[k]))continue;if(typeof sv[k]==="number"&&!isFinite(sv[k]))continue;st[k]=sv[k];}
 st.size=Math.max(12,Math.min(48,st.size));if([1,2,3].indexOf(st.p)<0)st.p=1;if([1,2].indexOf(st.e)<0)st.e=1;}catch(x){}
 if(!SVC[st.sv])st.sv="maariv";S=SVC[st.sv];
 function save(){try{localStorage.setItem("maariv-state",JSON.stringify(st));}catch(x){}}
 var root=document.documentElement,txt=document.getElementById("txt");
 function $(id){return document.getElementById(id);}
-function applyTheme(){root.setAttribute("data-theme",st.th);var m={blue:"#0b2a5b",white:"#ffffff",scarlet:"#7a0c16",purple:"#2e1a5c",neon:"#000000"};document.querySelector('meta[name="theme-color"]').setAttribute("content",m[st.th]);}
+function applyTheme(){root.setAttribute("data-theme",st.th);var m={royal:"#040a1e",blue:"#0b2a5b",white:"#ffffff",scarlet:"#7a0c16",purple:"#2e1a5c",neon:"#000000"};document.querySelector('meta[name="theme-color"]').setAttribute("content",m[st.th]);}
 function setSize(n){st.size=Math.max(12,Math.min(48,n));root.style.setProperty("--size",st.size);$("range").value=st.size;$("szv").textContent=st.size;}
 function fitNow(){if(!st.fit||st.lay!=="page")return;var n=48;setSize(n);while(n>12&&document.documentElement.scrollHeight>window.innerHeight+2){n-=1;setSize(n);}}
 
@@ -1205,10 +1240,34 @@ $("bg").innerHTML=g;}
 function applyBg(){var v={off:1,soft:.62,full:.38}[st.bg];root.style.setProperty("--veil",v);$("bg").style.display=st.bg==="off"?"none":"block";$("cap").style.display=st.bg==="off"?"none":"block";}
 
 /* Building the text */
+/* Word by word */
+var WPUNCT=/^[\s,.;:׃!?"“”'()\[\]׀|־-]+|[\s,.;:׃!?"“”'()\[\]׀|־-]+$/g;
+function shortG(g){g=String(g).split(/[,;(]/)[0].trim();return g.length>22?g.slice(0,21)+"…":g;}
+function glossOf(w){var c=w.replace(WPUNCT,"");if(!c)return {g:"",k:""};var key=hkey(c);
+if(st.glang==="en"){var r=lookupHe(c);if(r)return {g:shortG(r.d[2])+(r.pre?"":""),k:key,pre:r.pre};}
+var ck=TXC["g:"+st.glang+"|"+key];if(ck)return {g:shortG(ck),k:key,on:1};return {g:"",k:key,miss:1};}
+function wbwHTML(x,rs){var t=x[0],toks=[],re=/[^\s־]+/g,m;while((m=re.exec(t))){toks.push([m[0],m.index]);}
+var trs=(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1])).split(/\s+/).filter(Boolean),al=trs.length===toks.length,rg=mvRanges(t,rs),miss=[];
+var h=toks.map(function(tk,i){var g=glossOf(tk[0]),mv="";rg.forEach(function(r){if(tk[1]<r[1]&&tk[1]+tk[0].length>r[0])mv=r[2];});
+if(g.miss&&g.k&&miss.indexOf(g.k)<0)miss.push(g.k);
+var tr=al?trs[i].replace(/[,.;:!?]+$/,""):"";
+if(!tr&&st.glang==="en"){var r=lookupHe(tk[0].replace(WPUNCT,""));if(r&&!r.pre)tr=r.d[1];}
+return '<span class="wd'+(mv?' mv k-'+mv:'')+'"'+(mv?' data-k="'+mv+'" data-i="'+K[mv].i+'" data-l="'+K[mv].l+'"':'')+' data-w="'+esc(tk[0].replace(WPUNCT,""))+'"><span class="w-he">'+esc(tk[0])+'</span>'+(st.tr&&tr?'<span class="w-tr" dir="ltr">'+esc(tr)+'</span>':'')+'<span class="w-gl'+(g.miss?' ph':'')+'" dir="'+(RTLS[st.glang]?'rtl':'ltr')+'" data-k="'+esc(g.k)+'">'+(g.g?esc(g.g):(g.miss?'·':''))+'</span></span>';}).join(" ");
+return '<div class="wbw'+(miss.length?' wg-pend':'')+'" lang="he" dir="rtl"'+(miss.length?' data-q="'+esc(miss.join("\n"))+'"':'')+'>'+h+'</div>';}
+var GQ=[],GA=0,gio=null;
+function gpump(){while(GA<2&&GQ.length){var el=GQ.shift();if(!document.body.contains(el))continue;(function(el){GA++;var ws=el.dataset.q.split("\n"),lang=st.glang;
+gtx(ws.join("\n"),"he",lang).then(function(r){var out=r.t.split(/\n/);if(out.length!==ws.length){return Promise.all(ws.map(function(w){return gtx(w,"he",lang).then(function(z){return z.t;}).catch(function(){return "";});})).then(function(a){return a;});}return out;}).then(function(out){
+ws.forEach(function(w,i){var v=(out[i]||"").trim();if(v){txPut("g:"+lang+"|"+w,v);}});
+el.querySelectorAll(".w-gl.ph").forEach(function(s){var v=TXC["g:"+lang+"|"+s.dataset.k];if(v){s.textContent=shortG(v);s.classList.remove("ph");s.classList.add("on");}else s.textContent="";});el.classList.remove("wg-pend");
+}).catch(function(){el.querySelectorAll(".w-gl.ph").forEach(function(s){s.textContent="";});}).then(function(){GA--;gpump();});})(el);}}
+function fillGloss(){if(gio){gio.disconnect();gio=null;}GQ=[];if(!st.wbw)return;var els=txt.querySelectorAll(".wbw.wg-pend");if(!els.length)return;
+if(!("IntersectionObserver" in window)){els.forEach(function(e){GQ.push(e);});gpump();return;}
+gio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){gio.unobserve(en.target);GQ.push(en.target);gpump();}});},{rootMargin:"300px"});els.forEach(function(e){gio.observe(e);});}
 function lineHTML(x,sec){
 var rs=rulesFor(sec,x),h="";
-if(st.he){var a=markup(x[0],rs);h+='<p class="he'+(a.indexOf('class="mv')>=0?" hasmv":"")+'" lang="he" dir="rtl">'+a+'</p>';}
-if(st.tr){var b=markup(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]),rs);h+='<p class="tr'+(b.indexOf('class="mv')>=0?" hasmv":"")+'">'+b+'</p>';}
+if(st.he&&st.wbw){h+=wbwHTML(x,rs);}
+else if(st.he){var a=markup(x[0],rs);h+='<p class="he'+(a.indexOf('class="mv')>=0?" hasmv":"")+'" lang="he" dir="rtl">'+a+'</p>';}
+if(st.tr&&!(st.he&&st.wbw)){var b=markup(st.p===2?x[2]:(st.p===3?sep(x[1]):x[1]),rs);h+='<p class="tr'+(b.indexOf('class="mv')>=0?" hasmv":"")+'">'+b+'</p>';}
 if(st.en){var c=markup(hp(st.e===1?x[3]:x[4]),rs);h+='<p class="en'+(c.indexOf('class="mv')>=0?" hasmv":"")+'">'+c+'</p>';}
 if(st.lang!=="off"&&st.en){var et=hp(st.e===1?x[3]:x[4]),ck=TXC["en>"+st.lang+"|"+et],rt=RTLS[st.lang]?' dir="rtl"':'';h+=ck?'<p class="tx" lang="'+st.lang+'"'+rt+'>'+esc(ck)+'</p>':'<p class="tx ph" lang="'+st.lang+'"'+rt+' data-t="'+esc(et).replace(/"/g,"&quot;")+'">…</p>';}
 if(st.aud)h='<button class="say" data-say="'+hkey(x[0]).replace(/"/g,"")+'" aria-label="Listen">🔊</button>'+h;
@@ -1236,8 +1295,8 @@ document.querySelectorAll("[data-"+z[0]+"]").forEach(function(b){var v=b.dataset
 if(z[0]==="show")on=!!st[v];else if(z[0]==="p"||z[0]==="e")on=+v===st[z[0]];else if(z[0]==="mv")on=String(st.mv)===v;else on=v===st[z[0]];
 b.classList.toggle("on",on);});});
 $("fit").classList.toggle("on",st.fit);
-$("lang").value=st.lang;document.querySelectorAll("[data-aud]").forEach(function(b){b.classList.toggle("on",String(st.aud)===b.dataset.aud);});
-scene();applyBg();fitNow();fillTx();
+$("lang").value=st.lang;if($("glang"))$("glang").value=st.glang;document.querySelectorAll("[data-wbw]").forEach(function(b){b.classList.toggle("on",String(st.wbw)===b.dataset.wbw);});document.querySelectorAll("[data-aud]").forEach(function(b){b.classList.toggle("on",String(st.aud)===b.dataset.aud);});
+scene();applyBg();fitNow();fillTx();fillGloss();
 }
 function go(n){if(n<0||n>=S.length)return;st.i=n;render();window.scrollTo(0,0);}
 
@@ -1247,6 +1306,7 @@ function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clear
 txt.addEventListener("click",function(e){var t=e.target;
 var sb=t.closest&&t.closest(".say");if(sb){say(sb.dataset.say,"he-IL");return;}
 var er=t.closest&&t.closest(".tx.err");if(er){er.textContent="…";er.classList.remove("err");er.classList.add("ph");enq(er);return;}
+var ws=t.closest&&t.closest(".wd");if(ws){showWord(ws.dataset.w,ws.classList.contains("mv")?ws:null);return;}
 var pp=t.closest&&t.closest("p.he,p.tr");if(!pp)return;var w=wordAt(e),m=t.closest(".mv");
 if(w){showWord(w,m);return;}
 if(m){var k=K[m.dataset.k];toast(k.i+"  "+k.l.charAt(0).toUpperCase()+k.l.slice(1)+". "+k.d);}});
@@ -1585,6 +1645,9 @@ document.querySelectorAll("[data-lt]").forEach(function(b){b.onclick=function(){
 $("bLearn").onclick=function(){openOv("ovLearn");renderLearn();};
 document.querySelectorAll("[data-site]").forEach(function(b){b.onclick=function(){st.site=b.dataset.site;save();render();};});
 $("report").onclick=function(){var b="Describe the problem here:\n\n\nService: "+(NAMES[st.sv]||"")+", page "+(st.i+1)+"\nVersion 1.2\nDevice: "+navigator.userAgent;location.href="mailto:?subject="+encodeURIComponent("Siddur on Screen, problem report")+"&body="+encodeURIComponent(b);};
+$("glang").innerHTML=LANGS.filter(function(l){return l[0]!=="he";}).map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>';}).join("");
+$("glang").onchange=function(){st.glang=this.value;save();render();};
+document.querySelectorAll("[data-wbw]").forEach(function(b){b.onclick=function(){st.wbw=b.dataset.wbw==="true";save();render();};});
 $("lang").onchange=function(){st.lang=this.value;save();render();};
 document.querySelectorAll("[data-aud]").forEach(function(b){b.onclick=function(){st.aud=b.dataset.aud==="true";save();render();};});
 applyTheme();setSize(st.size);render();wake();

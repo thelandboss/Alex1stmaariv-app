@@ -21,6 +21,7 @@ Each line shows Hebrew, transliteration in Modern Israeli, Ashkenazi or Sephardi
 
 ## Learning and translation
 
+- **Word by word reading:** under every Hebrew word, its sound and its meaning, so you learn Hebrew as you pray. Meanings come from the built-in dictionary offline, and from online translation for rarer words or other languages.
 - **Dictionary** of nearly 700 prayer and everyday words, each with the Hebrew, transliteration, a "sounds like" spelling, the meaning and a Listen button.
 - **Tap any word** in a service to see what it means.
 - **Letter by letter:** every Hebrew word can be broken into its letters, joined by hyphens, with each letter's name, sound and vowel.
@@ -43,7 +44,7 @@ Choose a background: Mount Carmel, the Temple Mount and Western Wall, Mount Sina
 
 - Hebrew date, with sunrise, sunset, nightfall and candle-lighting times for your location
 - Suggests the right service for the time of day and the holiday
-- Text size, themes including Night neon, Mount Carmel background, page or whole-service view, portrait and landscape
+- Text size, themes including Royal glass and Night neon, Mount Carmel background, page or whole-service view, portrait and landscape
 - Print, email or download a copy of a service
 - Works offline, except for translation and voice input
 

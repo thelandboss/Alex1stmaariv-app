@@ -62,3 +62,7 @@ Check the Hebrew against a printed siddur, and ask your rabbi about the customs 
 - The Android build turns off WebView debugging, mixed content and cloud backup of app data.
 
 See the [privacy policy](privacy.html).
+
+## Copyright
+
+© 2026 M. Alex Westbrooks. All rights reserved. See LICENSE.

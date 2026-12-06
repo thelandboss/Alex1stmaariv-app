@@ -2,7 +2,7 @@
 
 A complete Jewish Siddur in Hebrew, multi-language, with dictionary and translation support. Made for Hebrew learning, and for Jewish beginners and elders alike, to help anyone speak, understand and translate Hebrew.
 
-Developed by M. Alex Westbrooks.
+Developed by H.E. Alex Judah.
 
 **Open the app:** https://thelandboss.github.io/Alex1stmaariv-app/
 **Android app (APK):** https://github.com/thelandboss/Alex1stmaariv-app/releases/download/latest-apk/Siddur-on-Screen.apk
@@ -65,4 +65,4 @@ See the [privacy policy](privacy.html).
 
 ## Copyright
 
-© 2026 M. Alex Westbrooks. All rights reserved. See LICENSE.
+© 2026 H.E. Alex Judah. All rights reserved. See LICENSE.

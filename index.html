@@ -121,7 +121,7 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .ent{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .ent-he{font-size:26px;min-width:84px;text-align:center;line-height:1.3;font-family:"Noto Serif Hebrew","Times New Roman",serif}
 .ent-m{flex:1;min-width:0}.ent-tr{color:var(--accent)}.ent-nt{font-size:13px;color:var(--muted);margin-top:2px}
-.ent-s{min-height:36px;width:40px;padding:0}
+.ent-s,.ent-a{min-height:36px;width:40px;padding:0}
 #sFrom,#sTo,#lang{max-width:100%}
 .spTabs{margin:6px 0 10px}
 #tkBox{display:flex;flex-direction:column;gap:8px;height:calc(100vh - 190px);height:calc(100dvh - 190px);min-height:440px}
@@ -3481,7 +3481,7 @@ function renderDict(){var q=$("dq").value.trim(),out="";
 document.querySelectorAll("[data-dt]").forEach(function(b){b.classList.toggle("on",b.dataset.dt===dtab);});
 $("dq").style.display=dtab==="words"?"":"none";
 if(dtab==="alpha"){
-out='<p class="dnote">The sounds are approximate. Ashkenazi pronunciation differs in some vowels.</p><h3>Letters</h3>'+LETTERS.map(function(l){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div></div>';}).join("")+'<h3>Vowels</h3>'+VOWELS.map(function(l){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div></div>';}).join("")+'<p class="dnote">Hebrew reads from right to left. Most prayer books print the vowels as dots and dashes under the letters.</p>';
+out='<p class="dnote">The sounds are approximate. Ashkenazi pronunciation differs in some vowels.</p><h3>Letters</h3>'+LETTERS.map(function(l,j){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div><button class="ent-a" data-al="L'+j+'" aria-label="Listen to '+esc(l[1])+'">🔊</button></div>';}).join("")+'<h3>Vowels</h3>'+VOWELS.map(function(l,j){return '<div class="ent"><div class="ent-he" lang="he">'+esc(l[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(l[1])+'</b> <span class="ent-en">'+esc(l[2])+'</span></div><button class="ent-a" data-al="V'+j+'" aria-label="Listen to '+esc(l[1])+'">🔊</button></div>';}).join("")+'<p class="dnote">Hebrew reads from right to left. Most prayer books print the vowels as dots and dashes under the letters.</p>';
 }else{
 var hq=/[א-ת]/.test(q),ql=q.toLowerCase(),nq=nz(q),list=DSORT.filter(function(d){if(!q)return true;if(hq)return hkey(d[0]).indexOf(hkey(q))>=0;return (d[1]+" "+d[2]+" "+d[3]).toLowerCase().indexOf(ql)>=0||(nq&&nz(d[1]).indexOf(nq)>=0);});
 out=list.length?list.map(function(d){var i=DICT.indexOf(d);return '<div class="ent"><div class="ent-he" lang="he" dir="rtl">'+esc(d[0])+'</div><div class="ent-m"><b class="ent-tr">'+esc(d[1])+'</b> <i class="ent-ph">('+esc(phon(d[1]))+')</i> <span class="ent-en">'+esc(d[2])+'</span>'+(d[3]?'<div class="ent-nt">'+esc(d[3])+'</div>':'')+'</div><button class="ent-s" data-i="'+i+'" aria-label="Listen">🔊</button></div>';}).join(""):'<p class="dnote">No match. Try a Hebrew word, how it sounds, or the English.</p>';
@@ -3489,7 +3489,7 @@ out='<p class="dnote">'+list.length+' of '+DICT.length+' words. Tap a word in an
 $("dlist").innerHTML=out;}
 $("dq").oninput=renderDict;
 document.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){dtab=b.dataset.dt;renderDict();};});
-$("dlist").addEventListener("click",function(e){var b=e.target.closest(".ent-s");if(b){say(DICT[+b.dataset.i][0],"he-IL",DICT[+b.dataset.i][1]);return;}var en=e.target.closest(".ent");if(!en)return;var bt=en.querySelector(".ent-s");if(!bt)return;var lx=en.querySelector(".ent-l");if(lx){lx.remove();return;}lx=document.createElement("div");lx.className="ent-l";lx.innerHTML=letterStrip(DICT[+bt.dataset.i][0]);en.appendChild(lx);});
+$("dlist").addEventListener("click",function(e){var ab=e.target.closest(".ent-a");if(ab){var k=ab.dataset.al,j=+k.slice(1);if(k.charAt(0)==="L")say(LETTERS[j][0],"he-IL",LETTERS[j][1]);else{var vn={"kamatz":"קָמָץ","patach":"פַּתָּח","segol":"סֶגּוֹל","tzere":"צֵירֵי","chirik":"חִירִיק","cholam":"חוֹלָם","kubutz":"קֻבּוּץ","shuruk":"שׁוּרוּק","sh'va":"שְׁוָא","chataf patach":"חֲטַף פַּתָּח","chataf segol":"חֲטַף סֶגּוֹל","dagesh":"דָּגֵשׁ"};say(vn[VOWELS[j][1]]||VOWELS[j][1],"he-IL",VOWELS[j][1]);}return;}var b=e.target.closest(".ent-s");if(b){say(DICT[+b.dataset.i][0],"he-IL",DICT[+b.dataset.i][1]);return;}var en=e.target.closest(".ent");if(!en)return;var bt=en.querySelector(".ent-s");if(!bt)return;var lx=en.querySelector(".ent-l");if(lx){lx.remove();return;}lx=document.createElement("div");lx.className="ent-l";lx.innerHTML=letterStrip(DICT[+bt.dataset.i][0]);en.appendChild(lx);});
 $("bDict").onclick=function(){openOv("ovDict");renderDict();};
 
 /* Speak and translate */
@@ -3845,7 +3845,7 @@ document.addEventListener("scroll",upd,true);window.addEventListener("resize",up
 b.addEventListener("click",function(){var o=ov();try{(o||window).scrollTo({top:0,behavior:"smooth"});}catch(x){(o||window).scrollTo(0,0);}});})();
 
 /* ===== Update checks ===== */
-(function(){var APP_RELEASE=31,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
+(function(){var APP_RELEASE=32,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
 UPDATE_URL="https://github.com/thelandboss/Alex1stmaariv-app/releases/download/latest-apk/Siddur-on-Screen.apk";
 var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 var vl=$("verline");if(vl)vl.textContent="Version "+APP_VERSION+" (release "+APP_RELEASE+")";

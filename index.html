@@ -129,7 +129,8 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .tkmsg{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,6vw,30px);line-height:1.3;padding:4px;word-break:break-word}.tkph{font-size:14px;color:var(--muted)}
 .tksaid{font-size:12px;color:var(--muted);min-height:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tkrow{display:flex;gap:6px}.tkrow select{flex:0 0 31%;min-width:0}.tkrow input{flex:1;min-width:0;font-size:16px;min-height:44px;padding:0 10px;color:var(--fg);background:rgba(4,10,32,.5);border:1px solid var(--line);border-radius:10px}.tkrow button{padding:0 10px;min-width:0}.tkrow button.on{background:#b3202e;border-color:#ff9aa4}
-.tkl{align-self:center;min-height:36px;padding:0 14px;font-size:14px}.tkopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
+.tkl{align-self:center;min-height:36px;padding:0 14px;font-size:14px}.lxrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;color:var(--muted)}.lxrow select{flex:1;min-width:0}.spv{margin:14px 0}.spv summary{cursor:pointer;padding:10px 0;color:var(--accent)}.vlist{columns:2;list-style:none;padding:0;margin:6px 0;font-size:14px}
+.tkopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
 .pelb{display:flex;justify-content:space-around;font-size:12px;color:var(--muted);margin:-2px 0 6px}
 .peq{width:100%;box-sizing:border-box;font-size:16px;min-height:44px;padding:0 10px;color:var(--fg);background:rgba(4,10,32,.5);border:1px solid var(--line);border-radius:10px;margin:2px 0 4px}
 .phc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.phm{font-size:14px;color:var(--muted)}.pht{font-size:24px;line-height:1.3;margin:4px 0;font-weight:600}.phr{font-size:15px;color:var(--accent);font-style:italic}
@@ -305,8 +306,8 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 <div class="brow"><button id="sMic">🎤 Speak</button><button id="sGo" class="big">Translate</button><button id="sClr">Clear</button></div>
 <div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sEn" class="dnote"></div><div id="sLet"></div>
 <div class="brow"><button id="sSay">🔊 Listen</button><button id="sCopy">Copy</button></div>
-<p class="dnote">Translate between any two of <span id="nL"></span> languages. When Hebrew is on either side you also see it in Modern, Sephardic and Ashkenazi sounds, and letter by letter. Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div><div id="spC" style="display:none"></div><div id="spE" style="display:none"></div></div><div id="phFull"></div>
-<div id="ovLearn" class="ov"><div class="ovh"><h2>Learn</h2><button data-close="ovLearn">Close</button></div><div class="tabs"><button data-lt="enc">Articles</button><button data-lt="time">Timeline</button><button data-lt="alm">Almanac</button><button data-lt="atl">Atlas</button></div><input id="lq" type="search" maxlength="60" placeholder="Search" autocomplete="off"><div id="llist"></div></div>
+<p class="dnote">Translate between any two of <span id="nL"></span> languages. When Hebrew is on either side you also see it in Modern, Sephardic and Ashkenazi sounds, and letter by letter. Translation needs internet. If the microphone does not work, tap the microphone key on your phone's keyboard instead.</p></div><div id="spC" style="display:none"></div><div id="spE" style="display:none"></div><details id="spV" class="spv"><summary>Voices on this phone</summary><div id="spVL"></div></details></div><div id="phFull"></div>
+<div id="ovLearn" class="ov"><div class="ovh"><h2>Learn</h2><button data-close="ovLearn">Close</button></div><div class="tabs"><button data-lt="enc">Articles</button><button data-lt="time">Timeline</button><button data-lt="alm">Almanac</button><button data-lt="atl">Atlas</button></div><div class="lxrow"><label for="lxLang">Translate terms into</label><select id="lxLang"></select></div><input id="lq" type="search" maxlength="60" placeholder="Search" autocomplete="off"><div id="llist"></div></div>
 <div id="ovNow" class="ov"><div class="ovh"><h2>Today</h2><button data-close="ovNow">Close</button></div><div id="nowBody"></div></div>
 <button id="upd" onclick="location.reload()">✨ A new version is ready. Tap to refresh.</button>
 <div id="toast" role="status"></div>
@@ -3395,9 +3396,11 @@ setTimeout(function(){if(my===speakTok&&!started&&!failed&&!(ss.speaking))fail()
 function natSay(ps,lg,onfail){var i=0;(function nx(){if(my!==speakTok||i>=ps.length)return;var p=ps[i++];
 N.speak({text:p,lang:lg,rate:rate,pitch:1,volume:1}).then(nx).catch(function(){if(i===1)onfail();});})();}
 function engine(ps,lg,onfail){if(N&&N.speak){Promise.resolve(N.stop?N.stop():0).catch(function(){}).then(function(){natSay(ps,lg,function(){webSay(ps,lg,onfail);});});}else webSay(ps,lg,onfail);}
-function viaSpelling(){if(!fb){noSound();return;}toast("No Hebrew voice found, so reading the sounds-like spelling.");engine([fb],"en-US",noSound);}
-engine(parts,lang,lang.slice(0,2)==="he"?viaSpelling:noSound);}
-function say(text,lang,fb){var t=speakClean(text,lang);if(!t){toast("Nothing to read here.");return;}speakAny([t],lang,.85,fb?String(fb).replace(/[^A-Za-z' \-]/g," "):"");}
+function lname(){var c=lang.slice(0,2);for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===c)return LANGS[i][1];return "that language";}
+function viaSpelling(){if(!fb){noVoice();return;}toast("No "+lname()+" voice on this phone, so reading the sounds-like spelling. Open Speak, then Voices, to add one.");engine([fb],"en-US",noSound);}
+function noVoice(){if(lang.slice(0,2)==="en"){noSound();return;}toast("No "+lname()+" voice on this phone. Open Speak, then Voices, to see how to add one.");}
+engine(parts,lang,fb?viaSpelling:noVoice);}
+function say(text,lang,fb){var t=speakClean(text,lang);if(!t){toast("Nothing to read here.");return;}speakAny([t],lang,.85,fb?String(fb).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z' \-]/g," "):"");}
 function sayLong(text,lang){var ps=(String(text).match(/[^.!?]+[.!?]*/g)||[text]).map(function(p){return p.trim();}).filter(Boolean);speakAny(ps,lang,.92,"");}
 try{if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=function(){};}}catch(x){}
 
@@ -3572,12 +3575,18 @@ $("peList").innerHTML=h||'<p class="dnote">No match.</p>';}
 function peGet(v){var a=v.split(",");return PHR[+a[0]][1][+a[1]];}
 $("peList").onclick=function(e){var b=e.target.closest("button");if(!b)return;var th=plg(PE.th),my=plg(PE.my);
 if(b.dataset.pf){var p=peGet(b.dataset.pf);$("phFull").innerHTML='<div class="pfm">'+esc(p[my[3]])+'</div><div class="pft" lang="'+th[0]+'" dir="'+(RTLS[th[0]]?"rtl":"ltr")+'">'+esc(p[th[3]])+'</div>'+(th[4]>=0?'<div class="pfr">'+esc(p[th[4]])+'</div>':'')+'<div class="pfx">Tap anywhere to close</div>';$("phFull").style.display="flex";}
-if(b.dataset.ps){var q=peGet(b.dataset.ps);say(q[th[3]].replace(/___/g," "),th[2],th[4]>=0&&th[0]!=="ar"?q[th[4]]:"");}};
+if(b.dataset.ps){var q=peGet(b.dataset.ps);say(q[th[3]].replace(/___/g," "),th[2],th[4]>=0?q[th[4]]:"");}};
 $("phFull").onclick=function(){this.style.display="none";};
 $("peMy").onchange=function(){PE.my=this.value;lsSet("pe-my",this.value);peRender();};
 $("peTh").onchange=function(){PE.th=this.value;lsSet("pe-th",this.value);peRender();};
 $("peSw").onclick=function(){var a=PE.my;PE.my=PE.th;PE.th=a;$("peMy").value=PE.my;$("peTh").value=PE.th;lsSet("pe-my",PE.my);lsSet("pe-th",PE.th);peRender();};
 $("peQ").oninput=function(){PE.q=this.value.trim();peRender();};
+
+function voicePrefixes(cb){var N=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
+function web(){var vs=[];try{vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];}catch(x){}cb(vs.map(function(v){var c=v.lang.toLowerCase().replace("_","-").slice(0,2);return c==="iw"?"he":c;}));}
+if(N&&N.getSupportedLanguages){N.getSupportedLanguages().then(function(r){var a=(r&&r.languages)||[];if(!a.length)web();else cb(a.map(function(v){var c=String(v).toLowerCase().replace("_","-").slice(0,2);return c==="iw"?"he":c;}));}).catch(web);}else web();}
+function fillVoices(){voicePrefixes(function(have){var h='<p class="dnote">A tick means this phone has a voice for that language. Without a voice, Listen cannot speak that language. Voices are free. You download one once, and then it works with no internet.</p><ul class="vlist">'+LANGS.map(function(l){var ok=have.indexOf(l[0])>=0;return '<li>'+(ok?"✓ ":"✗ ")+esc(l[1])+'</li>';}).join("")+'</ul>'+(have.length?'':'<p class="dnote">This phone did not share its voice list. Tap Listen once on any word, then open this list again.</p>')+'<p class="dnote"><b>To add a voice on Android:</b> open Settings, then General management, then Language, then Text to speech. Tap the gear next to Google (or Samsung) text to speech, choose Install voice data, and pick the language, such as Arabic. If you do not see it, install or update the free Google Text to speech app from the Play Store. Menus differ a little by phone. Come back here and the language should show a tick.</p>';$("spVL").innerHTML=h;});}
+$("spV").addEventListener("toggle",function(){if(this.open)fillVoices();});
 peRender();
 spTab(lsGet("sp-tab","T"));
 $("bSpeak").onclick=function(){openOv("ovSpeak");};
@@ -3822,9 +3831,10 @@ function lItem(k){var i=+k.slice(1);if(k.charAt(0)==="a"){var a=ATLAS[i];return 
 $("llist").addEventListener("click",function(e){var ac=e.target.closest("[data-ac]");if(ac){var hh=document.getElementById("atc"+ac.dataset.ac);if(hh)hh.scrollIntoView({behavior:"smooth",block:"start"});return;}var d=e.target.closest("[data-ad]");if(d){var c=document.getElementById("atl"+d.dataset.ad);if(c)c.scrollIntoView({behavior:"smooth",block:"start"});return;}var b=e.target.closest("button");if(!b)return;if(ltab==="alm"&&almClick(b))return;
 if(b.dataset.ls)sayLong(lItem(b.dataset.ls),"en-US");
 if(b.dataset.lh)say(ENCY[+b.dataset.lh][1],"he-IL");if(b.dataset.lah)say(ATLAS[+b.dataset.lah][1],"he-IL");
-if(b.dataset.lx){var x=b.closest(".art,.tl-i,.atl-card").querySelector(".art-x"),to=st.lang!=="off"?st.lang:"he";x.textContent="Translating into "+LG(to)[1]+"…";x.setAttribute("dir",RTLS[to]?"rtl":"ltr");
+if(b.dataset.lx){var x=b.closest(".art,.tl-i,.atl-card").querySelector(".art-x"),to=st.xl||(st.lang!=="off"?st.lang:"he");x.textContent="Translating into "+LG(to)[1]+"…";x.setAttribute("dir",RTLS[to]?"rtl":"ltr");
 xl(lItem(b.dataset.lx),"en",to).then(function(r){x.textContent=r.t;var sb=document.createElement("button");sb.textContent="🔊 Listen in "+LG(to)[1];sb.onclick=function(){sayLong(r.t,LG(to)[2]);};x.appendChild(document.createElement("br"));x.appendChild(sb);}).catch(function(){x.textContent="Translation needs internet.";});}});
 $("llist").addEventListener("change",function(e){var t=e.target;if(t&&t.id==="atsel"&&t.value!==""){var hh=document.getElementById("atc"+t.value);if(hh)hh.scrollIntoView({behavior:"smooth",block:"start"});t.value="";}});
+(function(){var sel=$("lxLang");sel.innerHTML=LANGS.filter(function(l){return l[0]!=="en";}).map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>';}).join("");sel.value=st.xl||(st.lang!=="off"?st.lang:"he");sel.onchange=function(){st.xl=this.value;save();};})();
 $("lq").oninput=renderLearn;
 document.querySelectorAll("[data-lt]").forEach(function(b){b.onclick=function(){ltab=b.dataset.lt;renderLearn();};});
 $("bLearn").onclick=function(){openOv("ovLearn");renderLearn();};
@@ -3845,7 +3855,7 @@ document.addEventListener("scroll",upd,true);window.addEventListener("resize",up
 b.addEventListener("click",function(){var o=ov();try{(o||window).scrollTo({top:0,behavior:"smooth"});}catch(x){(o||window).scrollTo(0,0);}});})();
 
 /* ===== Update checks ===== */
-(function(){var APP_RELEASE=32,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
+(function(){var APP_RELEASE=33,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
 UPDATE_URL="https://github.com/thelandboss/Alex1stmaariv-app/releases/download/latest-apk/Siddur-on-Screen.apk";
 var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 var vl=$("verline");if(vl)vl.textContent="Version "+APP_VERSION+" (release "+APP_RELEASE+")";

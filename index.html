@@ -117,7 +117,7 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .ov h3{margin:16px 0 6px;font-size:16px;color:var(--accent)}
 .dnote{font-size:14px;color:var(--muted);margin:6px 0}
 #dq{width:100%;box-sizing:border-box;min-height:44px;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 12px;margin:8px 0}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs button{min-width:0;padding:0 2px;font-size:clamp(12px,3.7vw,15px);white-space:nowrap}.tabs button.on,#wcard button.on,.big{border-color:var(--accent)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.tabs button{min-width:0;padding:0 2px;font-size:clamp(12px,3.7vw,15px);white-space:nowrap}.tabs button.on,#wcard button.on,.big{border-color:var(--accent)}
 .ent{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .ent-he{font-size:26px;min-width:84px;text-align:center;line-height:1.3;font-family:"Noto Serif Hebrew","Times New Roman",serif}
 .ent-m{flex:1;min-width:0}.ent-tr{color:var(--accent)}.ent-nt{font-size:13px;color:var(--muted);margin-top:2px}
@@ -129,7 +129,7 @@ header .ib{min-width:42px;padding:0 8px;font-size:18px}
 .tkmsg{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,6vw,30px);line-height:1.3;padding:4px;word-break:break-word}.tkph{font-size:14px;color:var(--muted)}
 .tksaid{font-size:12px;color:var(--muted);min-height:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tkrow{display:flex;gap:6px}.tkrow select{flex:0 0 31%;min-width:0}.tkrow input{flex:1;min-width:0;font-size:16px;min-height:44px;padding:0 10px;color:var(--fg);background:rgba(4,10,32,.5);border:1px solid var(--line);border-radius:10px}.tkrow button{padding:0 10px;min-width:0}.tkrow button.on{background:#b3202e;border-color:#ff9aa4}
-.tkopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
+.tkl{align-self:center;min-height:36px;padding:0 14px;font-size:14px}.tkopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
 .pelb{display:flex;justify-content:space-around;font-size:12px;color:var(--muted);margin:-2px 0 6px}
 .peq{width:100%;box-sizing:border-box;font-size:16px;min-height:44px;padding:0 10px;color:var(--fg);background:rgba(4,10,32,.5);border:1px solid var(--line);border-radius:10px;margin:2px 0 4px}
 .phc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.phm{font-size:14px;color:var(--muted)}.pht{font-size:24px;line-height:1.3;margin:4px 0;font-weight:600}.phr{font-size:15px;color:var(--accent);font-style:italic}
@@ -300,7 +300,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 <div id="wcard" role="dialog" aria-label="Word meaning"></div>
 <div id="ovDict" class="ov"><div class="ovh"><h2>Words</h2><button data-close="ovDict">Close</button></div><div class="tabs"><button data-dt="words">Dictionary</button><button data-dt="alpha">Letters and vowels</button></div><input id="dq" type="search" maxlength="60" placeholder="Search Hebrew, sound or English" autocomplete="off"><div id="dlist"></div></div>
 <div id="ovSpeak" class="ov"><div class="ovh"><h2>Speak and translate</h2><button data-close="ovSpeak">Close</button></div>
-<div class="tabs spTabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-sp="T">Translate</button><button data-sp="C">Talk</button><button data-sp="E">Emergency</button></div><div id="spT"><div class="srow"><select id="sFrom" aria-label="From"></select><button id="sSwap" aria-label="Swap">⇄</button><select id="sTo" aria-label="To"></select></div>
+<div class="tabs spTabs"><button data-sp="T">Translate</button><button data-sp="C">Talk</button><button data-sp="E">Emergency</button></div><div id="spT"><div class="srow"><select id="sFrom" aria-label="From"></select><button id="sSwap" aria-label="Swap">⇄</button><select id="sTo" aria-label="To"></select></div>
 <textarea id="sIn" maxlength="900" placeholder="Speak, or type here" aria-label="Text to translate"></textarea>
 <div class="brow"><button id="sMic">🎤 Speak</button><button id="sGo" class="big">Translate</button><button id="sClr">Clear</button></div>
 <div id="sMsg"></div><div id="sOut" aria-live="polite"></div><div id="sRom"></div><div id="sEn" class="dnote"></div><div id="sLet"></div>
@@ -3547,15 +3547,15 @@ document.querySelectorAll("[data-sp]").forEach(function(b){b.onclick=function(){
 /* Talk: two halves, the top one turned upside down for the other person */
 var TKLANG={a:lsGet("tk-a","en"),b:lsGet("tk-b","he")};
 function tkOpts(sel){return PL.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===sel?" selected":"")+'>'+l[1]+'</option>';}).join("")+LANGS.filter(function(l){return !PL.some(function(p){return p[0]===l[0];});}).map(function(l){return '<option value="'+l[0]+'"'+(l[0]===sel?" selected":"")+'>'+l[1]+'</option>';}).join("");}
-function tkHalf(s,flip){return '<div class="tkh'+(flip?" flip":"")+'" id="tkh'+s+'"><div class="tkmsg" id="tkm'+s+'" aria-live="polite"><span class="tkph">Tap the microphone, or type, then tap Send.</span></div><div class="tksaid" id="tks'+s+'"></div><div class="tkrow"><select id="tkl'+s+'" aria-label="Language">'+tkOpts(TKLANG[s])+'</select><input id="tki'+s+'" maxlength="300" placeholder="Type here" aria-label="Type here"><button id="tkmic'+s+'" aria-label="Speak">🎤</button><button id="tkgo'+s+'">Send</button></div></div>';}
+function tkHalf(s,flip){return '<div class="tkh'+(flip?" flip":"")+'" id="tkh'+s+'"><div class="tkmsg" id="tkm'+s+'" aria-live="polite"><span class="tkph">Tap the microphone, or type, then tap Send.</span></div><div class="tksaid" id="tks'+s+'"></div><button class="tkl" id="tkp'+s+'" style="display:none">🔊 Listen again</button><div class="tkrow"><select id="tkl'+s+'" aria-label="Language">'+tkOpts(TKLANG[s])+'</select><input id="tki'+s+'" maxlength="300" placeholder="Type here" aria-label="Type here"><button id="tkmic'+s+'" aria-label="Speak">🎤</button><button id="tkgo'+s+'">Send</button></div></div>';}
 $("spC").innerHTML='<div id="tkBox">'+tkHalf("b",true)+'<label class="tkopt"><input type="checkbox" id="tkSay" checked> Read the translation aloud</label>'+tkHalf("a",false)+'</div><p class="dnote">Two people, one phone. Each person has a half of the screen, and the top half is turned around so the other person can read it. Needs internet. With no internet, use the Emergency tab.</p>';
 function tkOther(s){return s==="a"?"b":"a";}
 function tkSend(s,text){text=String(text||"").trim();if(!text)return;var o=tkOther(s),from=$("tkl"+s).value,to=$("tkl"+o).value;
 $("tks"+s).textContent="You said: "+text;$("tkm"+o).innerHTML='<span class="tkph">Translating…</span>';
-xl1(text.slice(0,300),from,to).then(function(r){var m=$("tkm"+o);m.textContent=r.t;m.setAttribute("dir",RTLS[to]?"rtl":"ltr");m.setAttribute("lang",to);$("tki"+s).value="";
+xl1(text.slice(0,300),from,to).then(function(r){var m=$("tkm"+o);m.textContent=r.t;m.setAttribute("dir",RTLS[to]?"rtl":"ltr");m.setAttribute("lang",to);m.dataset.t=r.t;m.dataset.l=to;$("tkp"+o).style.display="";$("tki"+s).value="";
 if($("tkSay").checked)say(r.t,LG(to)[2]);}).catch(function(){$("tkm"+o).innerHTML='<span class="tkph">No internet. Use the Emergency tab for core phrases that work offline.</span>';});}
 ["a","b"].forEach(function(s){
-$("tkl"+s).onchange=function(){TKLANG[s]=this.value;lsSet("tk-"+s,this.value);};
+$("tkp"+s).onclick=function(){var m=$("tkm"+s);if(m.dataset.t)say(m.dataset.t,LG(m.dataset.l)[2]);};$("tkl"+s).onchange=function(){TKLANG[s]=this.value;lsSet("tk-"+s,this.value);};
 $("tkgo"+s).onclick=function(){tkSend(s,$("tki"+s).value);};
 $("tki"+s).onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();tkSend(s,this.value);}};
 var live=false;$("tkmic"+s).onclick=function(){var b=this;if(live)return;live=true;b.textContent="…";b.classList.add("on");$("tks"+s).textContent="Listening…";
@@ -3845,7 +3845,7 @@ document.addEventListener("scroll",upd,true);window.addEventListener("resize",up
 b.addEventListener("click",function(){var o=ov();try{(o||window).scrollTo({top:0,behavior:"smooth"});}catch(x){(o||window).scrollTo(0,0);}});})();
 
 /* ===== Update checks ===== */
-(function(){var APP_RELEASE=30,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
+(function(){var APP_RELEASE=31,APP_VERSION="1.3",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json",
 UPDATE_URL="https://github.com/thelandboss/Alex1stmaariv-app/releases/download/latest-apk/Siddur-on-Screen.apk";
 var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 var vl=$("verline");if(vl)vl.textContent="Version "+APP_VERSION+" (release "+APP_RELEASE+")";

@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - index.html
+      - covers/**
+      - atlas/**
       - sw.js
       - manifest.webmanifest
       - "*.png"
@@ -34,6 +36,7 @@ jobs:
         run: |
           mkdir -p android-app/www
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png privacy.html android-app/www/
+          cp -r covers atlas android-app/www/
       - name: Install and create the Android project
         working-directory: android-app
         run: |
@@ -42,6 +45,43 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android || echo "Icon step skipped"
           npx cap sync android
+      - name: Block screenshots in the app
+        run: |
+          F=$(find android-app/android/app/src/main/java -name MainActivity.java | head -1)
+          PKG=$(grep -m1 '^package' "$F")
+          cat > "$F" <<'JAVAEOF'
+          PKGLINE
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              public class SecureBridge {
+                  @JavascriptInterface
+                  public void secure(final boolean on) {
+                      runOnUiThread(new Runnable() {
+                          public void run() {
+                              if (on) {
+                                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                              } else {
+                                  getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                              }
+                          }
+                      });
+                  }
+              }
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                  getBridge().getWebView().addJavascriptInterface(new SecureBridge(), "SiddurNative");
+              }
+          }
+          JAVAEOF
+          sed -i "1s#.*#$PKG#" "$F"
+          cat "$F" | head -8
       - name: Android permissions
         run: |
           M=android-app/android/app/src/main/AndroidManifest.xml

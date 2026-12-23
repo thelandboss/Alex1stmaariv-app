@@ -42,6 +42,9 @@ Choose a background: Mount Carmel, the Temple Mount and Western Wall, Mount Sina
 
 ## Daily tools
 
+- Season-aware rain and dew wording, an Israel or outside Israel setting, city times, Omer count and Yahrzeit reminders
+- Interface buttons in English, Spanish, French, Portuguese, Russian and Hebrew
+
 - Hebrew date, with sunrise, sunset, nightfall and candle-lighting times for your location
 - Suggests the right service for the time of day and the holiday
 - Text size, themes including Royal glass and Night neon, Mount Carmel background, page or whole-service view, portrait and landscape
@@ -57,7 +60,7 @@ Check the Hebrew against a printed siddur, and ask your rabbi about the customs 
 - No accounts, ads, tracking or analytics. Settings stay on your device.
 - Location is used only on the device, only when you ask for it.
 - Text leaves the device only when you press Translate, over HTTPS.
-- A strict Content Security Policy limits the app to its own files and the two translation services.
+- A strict Content Security Policy limits the app to its own files and the translation service.
 - Saved settings are checked before use, and all displayed text is escaped.
 - The Android build turns off WebView debugging, mixed content and cloud backup of app data.
 

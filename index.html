@@ -239,6 +239,10 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 #totop{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 86px);z-index:25;display:none;min-height:46px;padding:0 16px;border-radius:23px;background:var(--accent);color:var(--bg);font-weight:700;font-size:16px;border:0;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 #totop.show{display:block}
 @media (orientation:landscape) and (max-height:560px){#totop{bottom:calc(env(safe-area-inset-bottom) + 58px)}}
+#tools span{white-space:normal!important;text-align:center;line-height:1.15;overflow:visible!important}
+#bNowTop{margin-left:auto}#bNowTop+#gear{margin-left:0}
+@media (max-width:370px){header h1{font-size:15px!important;white-space:normal!important;line-height:1.15}header button{padding:0 9px}}
+.tread b{display:block;font-size:20px}.tread span{display:block}.tread small{color:var(--muted)}.jrow{display:flex;gap:14px;align-items:center}.jrow p{margin:2px 0 6px}
 #copy{margin:18px 12px 6px;text-align:center;font-size:12px;color:var(--muted);opacity:.85;line-height:1.5}
 .tl-i{display:flow-root}.tl-pic{float:right;width:58px;height:58px;margin:0 0 6px 10px;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
 .hero-ic,.ac-ic{color:#fff}.ac-ic{color:color-mix(in srgb,var(--ac) 45%,#fff)}.hero-ic svg,.ac-ic svg{display:block}
@@ -257,6 +261,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;bord
 <header>
 <h1 id="h1">Siddur on Screen</h1>
 
+<button id="bNowTop" aria-label="Today, times and suggestions">Today</button>
 <button id="gear" aria-label="Settings">Settings</button>
 </header>
 <div id="panel">
@@ -1198,7 +1203,7 @@ function rulesFor(sec,x){return RULES.filter(function(R){return (!R.s||R.s.test(
 function hp(s){return s.replace(/\bGod\b/g,"Higher Power");}
 
 /* Settings */
-var st={i:0,sv:"maariv",th:"royal",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true,site:"carmel",sf:"he",stt:"en",cl:18,wbw:true,glang:"en",il:false,ui:""};
+var st={i:0,sv:"maariv",th:"royal",size:18,fit:false,he:true,tr:true,en:true,p:1,e:1,mv:true,lay:"page",den:"normal",bg:"soft",lang:"off",aud:true,site:"carmel",sf:"he",stt:"en",cl:18,wbw:true,glang:"en",il:false,ui:"",todayFirst:true};
 try{var sv=JSON.parse(localStorage.getItem("maariv-state")||"{}");var OK={sv:SVC,th:{royal:1,blue:1,white:1,scarlet:1,purple:1,neon:1},lay:{page:1,scroll:1},den:{normal:1,compact:1},bg:{off:1,soft:1,full:1},site:{carmel:1,temple:1,sinai:1,masada:1,galilee:1,cycle:1}};
 for(var k in sv){if(k==="i"||!Object.prototype.hasOwnProperty.call(st,k)||typeof sv[k]!==typeof st[k])continue;if(OK[k]&&!Object.prototype.hasOwnProperty.call(OK[k],sv[k]))continue;if(typeof sv[k]==="number"&&!isFinite(sv[k]))continue;st[k]=sv[k];}
 st.size=Math.max(12,Math.min(48,st.size));if([1,2,3].indexOf(st.p)<0)st.p=1;if([1,2].indexOf(st.e)<0)st.e=1;}catch(x){}
@@ -3669,10 +3674,11 @@ $("nowBody").innerHTML=b;
 $("nowBody").querySelectorAll("[data-sv2]").forEach(function(x){x.onclick=function(){selSv(x.dataset.sv2);};});
 $("nGeo").onclick=function(){$("nGeo").textContent="Finding you…";if(!navigator.geolocation){$("nGeo").textContent="Not available here";return;}
 navigator.geolocation.getCurrentPosition(function(p){LOC={lat:p.coords.latitude,lon:p.coords.longitude,n:"Your current location"};try{localStorage.setItem("siddur-loc",JSON.stringify(LOC));}catch(x){}renderNow();},function(){$("nGeo").textContent="Could not get location. Using "+LOC.n;},{timeout:12000,maximumAge:3600000});};
-extraToday(now,z,hdte);$("nCity").onchange=function(){if(this.value==="")return;var c=CITIES[+this.value];LOC={lat:c[1],lon:c[2],tz:c[3],n:c[0]};st.il=c[3]==="Asia/Jerusalem";st.cl=c[4];save();lsSet("siddur-loc",JSON.stringify(LOC));applySeason();render();renderNow();};
+extraToday(now,z,hdte);if(window.SiddurToday)SiddurToday.add($("nowBody"),after?new Date(+now+86400000):now,!!st.il,LOC,st.todayFirst!==false,function(v){st.todayFirst=v;save();});$("nCity").onchange=function(){if(this.value==="")return;var c=CITIES[+this.value];LOC={lat:c[1],lon:c[2],tz:c[3],n:c[0]};st.il=c[3]==="Asia/Jerusalem";st.cl=c[4];save();lsSet("siddur-loc",JSON.stringify(LOC));applySeason();render();renderNow();};
 $("nAlm").onclick=function(){closeOv("ovNow");ltab="alm";openOv("ovLearn");renderLearn();};
 $("nCl").onchange=function(){st.cl=Math.max(0,Math.min(90,+this.value||18));save();renderNow();};}
 $("bNow").onclick=function(){openOv("ovNow");renderNow();};
+window.siddurTodayStart=function(){if(st.todayFirst!==false&&!location.hash&&!document.querySelector(".ov.open"))$("bNow").click();};
 
 /* ===== Learn: encyclopedia, timeline, almanac ===== */
 
@@ -3925,7 +3931,7 @@ ru:["Настройки","Сегодня","Слова","Речь","Учёба","
 he:["הגדרות","היום","מילים","דיבור","לימוד","מסך מלא","הקודם","הבא","סגירה","שפת הממשק","מקום השמירה","תפילה","גודל טקסט","תצוגה","ריווח","סימוני תנועה","הצגה","הגייה","אנגלית","צבעים","רקע","אתר היסטורי","תרגום האנגלית אל","מילה במילה","פירוש המילים בשפה","כפתורי השמעה","עדכונים","פרטיות","אודות","שיתוף התפילה","חוץ לארץ","בארץ ישראל","דיבור ותרגום"]};
 function uiLang(){var u=st.ui||String(navigator.language||"en").slice(0,2);if(u==="iw")u="he";return u==="en"||UIT[u]?u:"en";}
 function applyUI(){var u=uiLang();$("ui").value=u;
-document.querySelectorAll("#gear,#tools span,#bk,#nx,[data-close],.row>label,[data-il],#ovSpeak .ovh h2,#ovNow .ovh h2,#ovDict .ovh h2,#ovLearn .ovh h2").forEach(function(el){if(!el.dataset.en)el.dataset.en=el.textContent;var i=UIK.indexOf(el.dataset.en);el.textContent=(u!=="en"&&i>=0)?UIT[u][i]:el.dataset.en;});
+document.querySelectorAll("#gear,#bNowTop,#tools span,#bk,#nx,[data-close],.row>label,[data-il],#ovSpeak .ovh h2,#ovNow .ovh h2,#ovDict .ovh h2,#ovLearn .ovh h2").forEach(function(el){if(!el.dataset.en)el.dataset.en=el.textContent;var i=UIK.indexOf(el.dataset.en);el.textContent=(u!=="en"&&i>=0)?UIT[u][i]:el.dataset.en;});
 ["panel","tools"].forEach(function(id){$(id).setAttribute("dir",u==="he"?"rtl":"ltr");});}
 function setupNew(){$("ui").onchange=function(){st.ui=this.value;save();applyUI();};
 document.querySelectorAll("[data-il]").forEach(function(b){b.onclick=function(){st.il=b.dataset.il==="true";save();applySeason();render();};});
@@ -3941,7 +3947,7 @@ document.addEventListener("scroll",upd,true);window.addEventListener("resize",up
 b.addEventListener("click",function(){var o=ov();try{(o||window).scrollTo({top:0,behavior:"smooth"});}catch(x){(o||window).scrollTo(0,0);}});})();
 
 /* ===== Update checks ===== */
-(function(){var APP_RELEASE=39,APP_VERSION="2.2",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json";
+(function(){var APP_RELEASE=40,APP_VERSION="2.2",REMOTE="https://thelandboss.github.io/Alex1stmaariv-app/version.json";
 var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 var vl=$("verline");if(vl)vl.textContent="Version "+APP_VERSION+" (release "+APP_RELEASE+")";
 function msg(t){var m=$("updmsg");if(m)m.textContent=t;}
@@ -3957,5 +3963,8 @@ var last=0;try{last=+localStorage.getItem("siddur-updchk")||0;}catch(e){}
 setTimeout(function(){if(Date.now()-last>12*3600*1000)check(false);},4000);})();
 </script>
 <script src="games.js"></script>
+<script src="today.js"></script>
+<script>(function(){var t=document.getElementById("bNowTop"),m=document.getElementById("bNow");t.onclick=function(){m.click();};
+if(window.siddurTodayStart)window.siddurTodayStart();})();</script>
 </body>
 </html>

@@ -8,6 +8,7 @@ on:
       - index.html
       - games.js
       - today.js
+      - tools.js
       - covers/**
       - atlas/**
       - sw.js
@@ -37,7 +38,7 @@ jobs:
       - name: Copy the web app into the Android project
         run: |
           mkdir -p android-app/www
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png privacy.html games.js today.js android-app/www/
+          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png privacy.html games.js today.js tools.js android-app/www/
           cp -r covers atlas android-app/www/
       - name: Install and create the Android project
         working-directory: android-app

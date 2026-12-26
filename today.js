@@ -19,8 +19,8 @@ var b=bearing(loc.lat,loc.lon),arrow=body.querySelector("#jarrow"),note=body.que
 function turn(a){arrow.setAttribute("transform","rotate("+a+" 50 50)");}
 turn(b);body.querySelector("#jtext").textContent=Math.round(b)+"\u00b0, toward the "+dirName(b);
 body.querySelector("#jlive").onclick=function(){var got=false;function start(){stop();lis=function(e){var head=null;if(typeof e.webkitCompassHeading==="number")head=e.webkitCompassHeading;else if(e.absolute&&e.alpha!==null)head=(360-e.alpha)%360;if(head===null)return;
-if(!document.body.contains(arrow)||!arrow.closest(".ov.open")){stop();return;}got=true;var so=(screen.orientation&&screen.orientation.angle)||0;head=(head+so)%360;turn(b-head);body.querySelector("#jN").setAttribute("transform","rotate("+(-head)+" 50 50)");note.textContent="Hold the phone flat. The arrow points toward Jerusalem. A phone compass can be off; keep away from metal.";};
+if(!document.body.contains(arrow)||!arrow.closest(".ov.open")){stop();return;}got=true;var so=(screen.orientation&&screen.orientation.angle)||0;head=(head+so+(window.HandyTools?HandyTools.decl(loc.lat,loc.lon):0)+360)%360;turn(b-head);body.querySelector("#jN").setAttribute("transform","rotate("+(-head)+" 50 50)");note.textContent="Hold the phone flat. The arrow points toward Jerusalem. A phone compass can be off; keep away from metal.";};
 window.addEventListener("deviceorientationabsolute",lis,true);window.addEventListener("deviceorientation",lis,true);
 setTimeout(function(){if(!got)note.textContent="No compass reading on this device. Use the direction in degrees.";},2500);}
-if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(start,function(){note.textContent="Compass permission was not given.";});else start();};
+if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(start,start);else start();};
 var c=body.querySelector("#tauto");c.checked=auto;c.onchange=function(){setAuto(c.checked);};}};})();
